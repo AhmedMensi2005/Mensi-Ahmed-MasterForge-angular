@@ -1,4 +1,0 @@
-.stat-tile { display: grid; gap: .4rem; min-width: 9rem; padding: .9rem 1rem; border-left: 3px solid #53736a; background: #f2f6f4; }
-.stat-tile > span { color: #536367; font-size: .77rem; }
-.stat-tile strong { color: #22373d; font-size: 1.5rem; font-variant-numeric: tabular-nums; }
-.stat-tile small { color: #657276; font-size: .72rem; }

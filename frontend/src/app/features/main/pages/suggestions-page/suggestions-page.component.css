@@ -1,0 +1,22 @@
+.back-link { display: inline-block; margin-bottom: 24px; color: var(--mf-secondary-grey); font-size: 11px; text-decoration: none; }
+.back-link:hover { color: var(--mf-graphite); }
+.page-heading { max-width: 680px; margin-bottom: 24px; }
+.eyebrow { margin: 0 0 10px; color: var(--mf-secondary-grey); font-size: 10px; font-weight: 700; letter-spacing: .13em; }
+.page-heading h1 { margin: 0 0 8px; font: 600 clamp(34px, 5vw, 46px)/1.05 var(--mf-font-display); letter-spacing: -.05em; }
+.page-heading p:last-child { margin: 0; color: var(--mf-secondary-grey); font-size: 12px; }
+.suggestion-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.suggestion { display: flex; min-width: 0; flex-direction: column; padding: 14px; border: 1px solid var(--mf-line); background: var(--mf-paper); }
+.suggestion--active { border-color: var(--mf-graphite); border-top: 3px solid var(--mf-electric-lime); padding-top: 12px; }
+.suggestion__heading { display: flex; min-height: 16px; justify-content: space-between; color: var(--mf-secondary-grey); font-size: 9px; font-weight: 700; letter-spacing: .12em; }
+.active-label { color: #52642a; }
+.suggestion__preview { display: grid; min-height: 215px; align-items: center; margin: 12px 0; }
+.suggestion__copy { flex: 1; }
+.suggestion__copy h2 { margin: 0 0 6px; font: 600 18px/1.2 var(--mf-font-display); letter-spacing: -.03em; }
+.suggestion__copy p { margin: 0 0 14px; color: var(--mf-secondary-grey); font-size: 11px; line-height: 1.5; }
+.apply-button { width: 100%; min-height: 36px; border: 1px solid var(--mf-graphite); background: transparent; color: var(--mf-graphite); font-size: 10px; font-weight: 600; cursor: pointer; }
+.apply-button:hover:not(:disabled), .apply-button:focus-visible { background: var(--mf-graphite); color: var(--mf-electric-lime); }
+.apply-button:disabled { border-color: var(--mf-line); color: var(--mf-secondary-grey); cursor: default; }
+.current-style { margin: 16px 0 0; color: var(--mf-secondary-grey); font-size: 10px; text-transform: capitalize; }
+.current-style strong { color: var(--mf-graphite); }
+@media (max-width: 900px) { .suggestion-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .mf-page { width: calc(100% - 32px); }.suggestion-grid { grid-template-columns: 1fr; }.suggestion__preview { min-height: 190px; } }

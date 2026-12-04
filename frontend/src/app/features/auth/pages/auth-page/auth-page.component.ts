@@ -1,4 +1,5 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, DestroyRef, OnInit, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 
@@ -13,6 +14,7 @@ export class AuthPageComponent implements OnInit {
   readonly submitted = signal(false);
   private readonly formBuilder = inject(FormBuilder);
   private readonly route = inject(ActivatedRoute);
+  private readonly destroyRef = inject(DestroyRef);
   readonly form = this.formBuilder.group({
     name: [''],
     email: ['', [Validators.required, Validators.email]],
@@ -20,7 +22,9 @@ export class AuthPageComponent implements OnInit {
   });
 
   ngOnInit(): void {
-    this.setMode(this.route.snapshot.data['mode'] === 'register' ? 'register' : 'login');
+    this.route.data.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((data) => {
+      this.setMode(data['mode'] === 'register' ? 'register' : 'login');
+    });
   }
 
   setMode(mode: 'login' | 'register'): void {

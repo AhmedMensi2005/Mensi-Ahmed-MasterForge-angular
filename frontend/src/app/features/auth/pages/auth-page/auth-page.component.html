@@ -1,5 +1,5 @@
-<main class="auth-shell">
-  <a class="brand" routerLink="/learning/skills" aria-label="MasterForge home"><span class="brand-mark">M</span> MasterForge</a>
+<div class="auth-shell">
+  <a class="brand" routerLink="/main/master" aria-label="MasterForge home">MasterForge</a>
   <section class="auth-panel" aria-labelledby="auth-title">
     <p class="eyebrow">LEARN BY BUILDING</p>
     <h1 id="auth-title">{{ mode() === 'login' ? 'Welcome back' : 'Create your account' }}</h1>
@@ -20,4 +20,4 @@
     <p class="switch-mode" *ngIf="mode() === 'login'">New to MasterForge? <a routerLink="/auth/register">Create an account</a></p>
     <p class="switch-mode" *ngIf="mode() === 'register'">Already registered? <a routerLink="/auth/login">Sign in</a></p>
   </section>
-</main>
+</div>

@@ -1,6 +1,9 @@
-<button class="skill-card" type="button" [class.skill-card--locked]="status === 'locked'" (click)="open.emit(title)">
-  <span class="skill-card__topline"><span class="skill-card__state">{{ status.replace('-', ' ') }}</span><span>{{ xp }} XP</span></span>
-  <strong>{{ title }}</strong>
-  <span class="skill-card__description">{{ description }}</span>
-  <span class="skill-card__action">{{ status === 'locked' ? 'Complete prerequisites' : 'View skill' }}</span>
+<button class="skill-card" type="button" [class.skill-card--completed]="status === 'completed'" [class.skill-card--rows]="variant === 'rows'" [class.skill-card--tiles]="variant === 'tiles'" [disabled]="status === 'locked'" [attr.aria-label]="actionLabel + ' ' + title" (click)="open.emit(title)">
+  <span class="skill-card__meta"><span>{{ category }}</span><span class="skill-card__number">{{ number }}</span></span>
+  <span class="skill-card__content"><strong>{{ title }}</strong><span class="skill-card__description">{{ description }}</span></span>
+  <span class="skill-card__progress">
+    <span class="skill-card__progress-copy"><span>{{ status.replace('-', ' ') }}</span><span>{{ progress }}%</span></span>
+    <span class="skill-card__track" role="progressbar" [attr.aria-label]="title + ' progress'" aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="progress"><span [style.width.%]="progress"></span></span>
+  </span>
+  <span class="skill-card__action">{{ actionLabel }} <span aria-hidden="true">↗</span></span>
 </button>

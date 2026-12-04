@@ -12,6 +12,7 @@
 .account-copy small { display: flex; align-items: center; gap: 5px; color: #bdc5c0; font-size: 9px; }
 .status-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--mf-electric-lime); box-shadow: 0 0 0 2px #c5f46725; }
 .app-main { min-height: calc(100vh - 136px); padding: 38px 0 64px; }
+.app-main--bare { min-height: 0; padding: 0; }
 .site-footer { display: flex; justify-content: space-between; gap: 18px; padding: 18px max(24px, calc((100vw - var(--mf-content-width)) / 2)); border-top: 1px solid var(--mf-line); color: var(--mf-secondary-grey); font-size: 10px; }
 .site-footer span:first-child { font-weight: 700; letter-spacing: .12em; }
 @media (max-width: 720px) { .site-header { flex-wrap: wrap; justify-content: space-between; gap: 0 14px; padding: 12px 20px 0; } .main-nav { order: 3; width: calc(100% + 40px); height: 48px; margin: 0 -20px; justify-content: space-around; } .main-nav a { padding: 0 10px; font-size: 12px; } .app-main { padding-top: 28px; } }

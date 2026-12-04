@@ -1,0 +1,31 @@
+<div class="mf-page suggestions-page">
+  <a class="back-link" routerLink="/main/master">← Back to General Master</a>
+  <header class="page-heading">
+    <p class="eyebrow">MAIN PAGE / SUGGESTIONS</p>
+    <h1>Try a skill style</h1>
+    <p>Compare the same skill in three styles. Choose one to use on General Master.</p>
+  </header>
+
+  <section class="suggestion-grid" aria-label="Main page style suggestions">
+    <article class="suggestion" *ngFor="let suggestion of suggestions" [class.suggestion--active]="isApplied(suggestion.id)">
+      <div class="suggestion__heading"><span>{{ suggestion.label }}</span><span *ngIf="isApplied(suggestion.id)" class="active-label">IN USE</span></div>
+      <div class="suggestion__preview" aria-hidden="true" inert>
+        <app-skill-card
+          [variant]="suggestion.id"
+          title="Critical thinking"
+          description="Break down complex questions and evaluate evidence."
+          category="THINKING"
+          number="01"
+          [progress]="68"
+          status="in-progress">
+        </app-skill-card>
+      </div>
+      <div class="suggestion__copy"><h2>{{ suggestion.title }}</h2><p>{{ suggestion.description }}</p></div>
+      <button type="button" class="apply-button" [disabled]="isApplied(suggestion.id)" (click)="applyStyle(suggestion.id)">
+        {{ isApplied(suggestion.id) ? 'Currently in use' : 'Use on General Master' }}
+      </button>
+    </article>
+  </section>
+
+  <p class="current-style" aria-live="polite">Current General Master style: <strong>{{ appearance.skillCardStyle() }}</strong></p>
+</div>

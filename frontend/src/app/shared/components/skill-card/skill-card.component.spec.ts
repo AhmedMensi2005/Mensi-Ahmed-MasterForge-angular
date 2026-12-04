@@ -11,7 +11,7 @@ describe('SkillCardComponent', () => {
   });
 
   it('renders the supplied skill title', () => {
-    fixture.componentInstance.title = 'Skill trees';
+    fixture.componentRef.setInput('title', 'Skill trees');
     fixture.detectChanges();
     expect(fixture.nativeElement.textContent).toContain('Skill trees');
   });
