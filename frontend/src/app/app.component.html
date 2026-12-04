@@ -5,6 +5,7 @@
   <nav class="main-nav" aria-label="Main navigation">
     <a routerLink="/main/master" routerLinkActive="active">General Master</a>
     <a routerLink="/main/classes" routerLinkActive="active">Classes</a>
+    <a routerLink="/main/myclass" routerLinkActive="active">My Class</a>
     <a routerLink="/main/profile" routerLinkActive="active">Profile</a>
   </nav>
   <a class="account-chip" *ngIf="auth.currentUser() as user" routerLink="/main/profile" [attr.aria-label]="user.name + ' ' + user.lastName + ' profile, signed in'">

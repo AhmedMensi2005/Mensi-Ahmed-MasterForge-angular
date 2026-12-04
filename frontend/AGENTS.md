@@ -27,6 +27,7 @@ Avoid generic dashboards, unnecessary gradients, excessive rounding or shadows, 
 ## Routes
 
 - `/main/master` — General Master.
+- `/main/myclass` — My Class, the authenticated user's owned-class workspace.
 - `/main/classes` — Classes.
 - `/main/profile` — Profile.
 - `/suggestions` — preview and select the General Master card style. It is a root-level lazy-loaded route in `suggestions.module.ts`, outside the `/main` route tree.

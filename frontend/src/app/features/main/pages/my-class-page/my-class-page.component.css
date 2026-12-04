@@ -1,0 +1,345 @@
+.my-class-page {
+  padding-top: 12px;
+}
+
+.page-heading {
+  max-width: 680px;
+  padding-bottom: 38px;
+}
+
+.context-label,
+.section-label {
+  margin: 0;
+  color: var(--mf-secondary-grey);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+
+.page-heading h1 {
+  margin: 12px 0 10px;
+  font: 600 clamp(42px, 6vw, 64px) / 1 var(--mf-font-display);
+  letter-spacing: -0.06em;
+}
+
+.page-description {
+  max-width: 540px;
+  margin: 0;
+  color: var(--mf-secondary-grey);
+  font-size: 14px;
+}
+
+.empty-state,
+.class-workspace,
+.message-panel {
+  border: 1px solid var(--mf-graphite);
+  background: var(--mf-paper);
+}
+
+.empty-state {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+  min-height: 220px;
+  padding: 30px;
+}
+
+.empty-state__mark {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  place-items: center;
+  background: var(--mf-electric-lime);
+  color: var(--mf-graphite);
+  font: 400 38px / 1 var(--mf-font-display);
+}
+
+.empty-state__copy h2,
+.message-panel h2 {
+  margin: 7px 0 8px;
+  font: 600 25px / 1.15 var(--mf-font-display);
+  letter-spacing: -0.04em;
+}
+
+.empty-state__copy > p:last-child {
+  max-width: 490px;
+  margin: 0;
+  color: var(--mf-secondary-grey);
+  font-size: 13px;
+}
+
+.primary-button,
+.secondary-button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 18px;
+  border: 1px solid var(--mf-graphite);
+  font: 600 12px / 1 var(--mf-font-body);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.primary-button {
+  background: var(--mf-electric-lime);
+  color: var(--mf-graphite);
+}
+
+.primary-button:hover:not(:disabled) {
+  background: #d2fa7f;
+}
+
+.secondary-button {
+  background: transparent;
+  color: var(--mf-graphite);
+}
+
+.secondary-button:hover:not(:disabled) {
+  background: var(--mf-off-white);
+}
+
+.primary-button:disabled,
+.secondary-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.page-status {
+  margin: 0;
+  padding: 22px 0;
+  color: var(--mf-secondary-grey);
+  font-size: 13px;
+}
+
+.message-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 26px 30px;
+}
+
+.message-panel h2 {
+  margin-bottom: 0;
+}
+
+.message-panel--error {
+  align-items: flex-start;
+  border-left: 4px solid #a1382e;
+}
+
+.message-panel--error p {
+  margin: 0;
+  color: #7d2821;
+  font-size: 13px;
+}
+
+.text-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--mf-graphite);
+  font: 600 12px / 1.4 var(--mf-font-body);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.class-workspace {
+  min-height: 190px;
+}
+
+.workspace-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 26px;
+  border-bottom: 1px solid var(--mf-line);
+}
+
+.workspace-heading h2 {
+  margin: 6px 0 0;
+  font: 600 25px / 1.15 var(--mf-font-display);
+  letter-spacing: -0.04em;
+}
+
+.visibility-tag {
+  padding: 7px 10px;
+  background: var(--mf-off-white);
+  color: var(--mf-secondary-grey);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.workspace-body {
+  padding: 22px 26px;
+}
+
+.workspace-body p {
+  max-width: 720px;
+  margin: 0;
+  color: var(--mf-secondary-grey);
+  font-size: 13px;
+  white-space: pre-line;
+}
+
+.create-dialog {
+  width: min(520px, calc(100% - 32px));
+  max-width: none;
+  max-height: min(90vh, 760px);
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--mf-graphite);
+  background: var(--mf-off-white);
+  color: var(--mf-graphite);
+}
+
+.create-dialog::backdrop {
+  background: rgb(23 26 28 / 72%);
+}
+
+.dialog-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 24px 26px 20px;
+  border-bottom: 1px solid var(--mf-line);
+}
+
+.dialog-heading h2 {
+  margin: 7px 0 0;
+  font: 600 27px / 1.1 var(--mf-font-display);
+  letter-spacing: -0.045em;
+}
+
+.close-button {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--mf-line);
+  background: transparent;
+  color: var(--mf-graphite);
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.create-dialog form {
+  display: grid;
+  gap: 8px;
+  padding: 22px 26px 26px;
+}
+
+.create-dialog label {
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.create-dialog label span {
+  margin-left: 6px;
+  color: var(--mf-secondary-grey);
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.create-dialog input,
+.create-dialog textarea,
+.create-dialog select {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #aeb6b1;
+  border-radius: 0;
+  background: var(--mf-paper);
+  color: var(--mf-graphite);
+  font-size: 12px;
+}
+
+.create-dialog textarea {
+  resize: vertical;
+}
+
+.field-error,
+.form-error {
+  color: #8b2d26;
+  font-size: 11px;
+}
+
+.form-error {
+  margin: 8px 0 0;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 18px;
+  border-top: 1px solid var(--mf-line);
+}
+
+@media (max-width: 680px) {
+  .my-class-page {
+    width: calc(100% - 32px);
+  }
+
+  .page-heading {
+    padding-bottom: 28px;
+  }
+
+  .empty-state {
+    grid-template-columns: 46px minmax(0, 1fr);
+    gap: 17px;
+    padding: 22px;
+  }
+
+  .empty-state__mark {
+    width: 46px;
+    height: 46px;
+    font-size: 32px;
+  }
+
+  .empty-state__copy h2,
+  .message-panel h2 {
+    font-size: 22px;
+  }
+
+  .empty-state > .primary-button {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
+  .message-panel {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 22px;
+  }
+
+  .workspace-heading,
+  .workspace-body {
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+}
+
+@media (max-width: 420px) {
+  .dialog-heading,
+  .create-dialog form {
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+
+  .dialog-actions {
+    flex-wrap: wrap-reverse;
+  }
+
+  .dialog-actions button {
+    flex: 1;
+  }
+}

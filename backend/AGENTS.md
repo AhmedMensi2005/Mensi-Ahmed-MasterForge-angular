@@ -2,7 +2,7 @@
 
 ## 1. Project Context
 
-MasterForge is an individual university project: a gamified learning platform based on independent learning paths (MasterTrees), skills, QCM exams, XP, badges and verified skills.
+MasterForge is an individual university project: a gamified learning platform based on class learning paths (MasterTrees), skills, QCM exams, XP, badges and verified skills.
 
 The backend exposes a REST API consumed by the Angular frontend.
 
@@ -11,7 +11,7 @@ The backend is responsible for:
 - User registration and management.
 - Class creation and invitations.
 - Class enrollment and membership.
-- Independent MasterTree creation and management.
+- MasterTree creation and management inside the user's owned class.
 - Skill creation and prerequisites.
 - QCM exam creation and evaluation.
 - Student attempts and progress.
@@ -25,14 +25,14 @@ The backend is responsible for:
 
 - Every registered user has the same permissions.
 - There are no STUDENT or PROFESSOR roles.
-- Any user can create classes.
-- Any user can create multiple MasterTrees.
+- Any user can create exactly one class.
+- Any user can create multiple MasterTrees inside their owned class.
 - Users can join classes created by other users.
 - Users manage the resources they own.
 
 **Classes**
 
-- A user can create multiple classes.
+- A user can own at most one class.
 - A class has one owner (its creator).
 - The owner can invite other users to join.
 - Users can participate in multiple classes.
@@ -41,13 +41,12 @@ The backend is responsible for:
 
 **MasterTrees**
 
-- MasterTrees are independent learning paths.
-- A MasterTree can exist without belonging to a class.
-- A user can create multiple MasterTrees.
+- Every MasterTree belongs to a LearningClass.
+- A user can create multiple MasterTrees only inside their owned class.
 - Each MasterTree belongs to one creator.
 - A MasterTree contains multiple skills.
 - Each skill can have prerequisites and an associated QCM exam.
-- A MasterTree can optionally be associated with a class.
+- A MasterTree must always be associated with its class.
 - The final master skill represents completion of the learning path.
 
 ## 2. Technology Stack
@@ -89,7 +88,7 @@ com.masterforge/
 
 Responsibilities:
 
-- Controller: HTTP requests and responses only.
+- Controller: bind HTTP routes, validate request DTOs with `@Valid`, obtain the authenticated principal, delegate to one service operation, and return a response DTO/status code.
 - Service: business logic and validation of business rules.
 - Repository: database access.
 - Entity: JPA persistence model.
@@ -101,7 +100,9 @@ Responsibilities:
 
 Rules:
 
-- Never put business logic in controllers.
+- Never put business rules, ownership checks, repository calls, persistence operations, code generation, or DTO mapping in controllers. Keep these in services, repositories, generators, or mappers according to their responsibility.
+- A controller may read `Authentication` to pass its principal identity to a service; it must not use client-supplied user IDs to determine ownership.
+- Keep controller methods short and free of branching except for HTTP-level concerns. Services own authorization and business decisions.
 - Never expose JPA entities directly in API responses.
 - Use constructor injection.
 - Use DTOs for incoming and outgoing data.
@@ -119,7 +120,6 @@ Use the approved MasterForge class diagram as a reference, but adapt it to the u
 
 - User
 - LearningClass
-- ClassInvitation
 - ClassEnrollment
 
 **Learning paths**
@@ -150,7 +150,7 @@ Do not invent additional entities without explaining why they are necessary.
 
 **User and LearningClass**
 
-- A User can create multiple LearningClass records.
+- A User can create at most one LearningClass record.
 - Each LearningClass has exactly one owner (creator).
 - A User can join multiple classes.
 - A LearningClass has multiple enrolled users.
@@ -160,16 +160,20 @@ Do not invent additional entities without explaining why they are necessary.
 
 **User and MasterTree**
 
-- A User can create multiple MasterTrees.
+- A User can create multiple MasterTrees only inside their owned class.
 - Each MasterTree has exactly one creator.
-- A MasterTree can exist independently of a LearningClass.
-- A MasterTree can optionally belong to one LearningClass.
+- Every MasterTree belongs to one LearningClass.
 - A LearningClass can contain multiple MasterTrees.
 - A MasterTree contains multiple Skills.
 
 **Skills**
 
 - A MasterTree contains multiple Skill records.
+- A Skill has a title, description, difficulty, XP reward, unique roadmap position, final-skill flag and timestamps.
+- Position numbers start at 1 and are unique inside a MasterTree.
+- A MasterTree can have at most one final master skill, enforced by PostgreSQL and the service.
+- The final master skill must be the skill with the highest roadmap position.
+- Only the owner of the containing class can create, update or delete its Skills.
 - Skills can have multiple prerequisites.
 - A Skill can have one QCM Quiz.
 - UserSkill tracks a user's progress for a Skill.
@@ -193,12 +197,15 @@ Do not invent additional entities without explaining why they are necessary.
 - UserSkill must have a unique combination of user_id and skill_id.
 - UserBadge must have a unique combination of user_id and badge_id.
 - SkillPrerequisite must prevent duplicate prerequisite links.
+- Skill positions must be unique within a MasterTree.
+- Each MasterTree may have at most one skill marked final.
 - A Skill cannot be its own prerequisite.
 - Every MasterTree must have one creator.
-- A MasterTree can have a nullable class_id.
+- A MasterTree must have a non-null class_id.
 - A LearningClass must have exactly one owner.
+- A user's owner_id can appear on at most one LearningClass.
+- Every LearningClass has exactly one unique active join code.
 - ClassEnrollment must prevent duplicate memberships.
-- ClassInvitation codes must be unique.
 - Prevent duplicate rewards for the same achievement or attempt.
 
 Use appropriate foreign keys, indexes, nullability and deletion rules.
@@ -215,12 +222,6 @@ Suggested enums:
 
 - PUBLIC
 - PRIVATE
-
-**EnrollmentStatus**
-
-- PENDING
-- ACCEPTED
-- REJECTED
 
 **Difficulty**
 
@@ -278,37 +279,46 @@ Minimum two complete CRUD resources:
 - POST /api/classes
 - PUT /api/classes/{id}
 - DELETE /api/classes/{id}
-
-### Class invitations and enrollment
-
-- POST /api/classes/{id}/invitations
-- POST /api/classes/join
+- GET /api/classes/my-class
+- GET /api/classes/joined
+- POST /api/classes/join (request body contains joinCode)
 - GET /api/classes/{id}/members
-- DELETE /api/classes/{id}/members/{userId}
+- GET /api/classes/{id}/join-code
+- POST /api/classes/{id}/regenerate-join-code
+- DELETE /api/classes/{id}/members/me
 
 ### MasterTrees
 
 - GET /api/mastertrees
 - GET /api/mastertrees/{id}
-- POST /api/mastertrees
+- POST /api/classes/{classId}/mastertrees
 - PUT /api/mastertrees/{id}
 - DELETE /api/mastertrees/{id}
+- GET /api/classes/{classId}/mastertrees
 
-Allow filtering MasterTrees by:
+Only the class owner can create a MasterTree in that class. Class members may
+read its trees when authorized by the class visibility and membership rules.
 
-- Creator.
-- Class.
-- Visibility.
-
-A MasterTree without a class must remain accessible as an independent learning path.
+Every MasterTree belongs to a class and is accessible to authorized class members.
 
 ### Skills
 
-- GET /api/skills
+- GET /api/mastertrees/{masterTreeId}/skills
 - GET /api/skills/{id}
-- POST /api/skills
+- POST /api/mastertrees/{masterTreeId}/skills
 - PUT /api/skills/{id}
 - DELETE /api/skills/{id}
+
+Skill collections are paginated and ordered by roadmap position. Final-skill
+uniqueness is enforced by a partial unique index; prerequisite structure and
+cycle validation are implemented in the later prerequisite stage.
+
+### Skill prerequisites
+
+- GET /api/skills/{skillId}/prerequisites
+- GET /api/skills/{skillId}/dependents
+- POST /api/skills/{skillId}/prerequisites/{prerequisiteSkillId}
+- DELETE /api/skills/{skillId}/prerequisites/{prerequisiteSkillId}
 
 ### QCM exams
 
@@ -384,7 +394,7 @@ Verify Swagger UI by opening it and checking that the endpoints and schemas are 
 
 - All users have equal permissions by default.
 - There are no user roles.
-- A user can create multiple classes and MasterTrees.
+- A user can create at most one class and multiple MasterTrees within that owned class.
 - A user owns the classes and MasterTrees they create.
 - Only the owner can modify or delete their resources.
 - Other users can access resources according to their visibility and membership.
@@ -393,29 +403,36 @@ Verify Swagger UI by opening it and checking that the endpoints and schemas are 
 
 ### Classes
 
-- Any authenticated user can create a class.
+- Any authenticated user can create their one class only.
+- Enforce the one-class-per-owner rule in the service and with a unique owner_id constraint.
+- Generate a unique eight-character class join code server-side. Exclude ambiguous characters and enforce code uniqueness in PostgreSQL.
+- Every class has exactly one active join code; do not accept a join code in a class creation or update request.
+- Normalize submitted join codes by trimming whitespace and uppercasing before lookup.
+- Only the owner can view or regenerate a class join code. Regeneration invalidates the old code without changing enrollments.
+- Omit joinCode from class responses to anyone except that class's owner.
+- Do not allow the class owner to join their own class as a member.
 - The creator automatically becomes the class owner.
 - A class can be public or private.
-- Private classes use invitation codes.
-- The owner can invite other users.
+- Private classes use the class join code for invitations.
+- The owner shares the active join code with other users.
 - Students and professors are not separate roles; all participants are simply class members.
 - Users can join eligible classes.
 - Prevent duplicate enrollment.
-- Only the owner can manage class settings and invitations.
+- Only the owner can manage class settings and its join code.
 - Class membership does not automatically grant permission to edit the class.
 
 ### MasterTrees
 
-- Any authenticated user can create MasterTrees.
-- A user can create multiple MasterTrees.
-- A MasterTree can exist independently of a class.
-- A MasterTree can optionally belong to a class.
+- Only a class owner can create or manage MasterTrees in their class.
+- A user can create multiple MasterTrees in their owned class.
+- A MasterTree must belong to exactly one LearningClass.
 - A MasterTree must have one creator.
-- The creator manages its skills, prerequisites and quizzes.
-- Other users can follow public MasterTrees.
-- Private MasterTrees require appropriate access.
-- Deleting a class must not automatically delete independent MasterTrees or historical learning progress.
-- Define an explicit policy for MasterTrees associated with a deleted class.
+- The class owner manages its skills, prerequisites and quizzes.
+- Read access follows the parent class visibility: public classes are readable, while private classes require ownership or enrollment.
+- MasterTree visibility is descriptive and does not bypass private class membership.
+- Only the class owner can modify or delete a MasterTree.
+- Deleting a class must not automatically delete MasterTrees or historical learning progress.
+- A class with MasterTrees cannot be deleted until its trees are explicitly removed.
 
 ### Skills
 
@@ -512,13 +529,13 @@ Test:
 - User registration and authentication.
 - Class CRUD.
 - Class ownership.
-- Class invitations.
+- Class join code generation, normalization, ownership, regeneration and collision retry.
 - Class enrollment.
 - Duplicate enrollment prevention.
 - MasterTree CRUD.
-- Independent MasterTree creation.
-- Multiple MasterTrees per user.
-- MasterTree-class association.
+- Class-scoped MasterTree creation.
+- Multiple MasterTrees per owned class.
+- Required MasterTree-class association.
 - Skill CRUD.
 - Skill unlocking.
 - Circular prerequisite prevention.
@@ -597,8 +614,7 @@ Therefore:
 3. Configure Spring Boot, PostgreSQL and Flyway.
 4. Implement User and authentication without roles.
 5. Implement LearningClass and ClassEnrollment.
-6. Implement ClassInvitation.
-7. Implement MasterTree CRUD, supporting independent and class-associated MasterTrees.
+6. Implement MasterTree CRUD inside owned classes.
 8. Implement Skill CRUD.
 9. Implement prerequisites and unlocking.
 10. Implement QCM Quiz, Question and AnswerOption.
@@ -615,8 +631,9 @@ Therefore:
 - Start with project inspection and planning.
 - Do not generate all entities or features at once.
 - Do not introduce user roles.
-- Do not assume MasterTrees must belong to classes.
-- Do not assume classes can only contain one MasterTree.
+- Enforce one owned class per user.
+- Require every MasterTree to belong to a class.
+- A class can contain multiple MasterTrees.
 - Do not confuse class ownership with user roles.
 - Do not confuse class membership with resource ownership.
 - Do not implement exams other than QCM.

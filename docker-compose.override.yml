@@ -1,0 +1,25 @@
+services:
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    command:
+      - npm
+      - run
+      - ng
+      - --
+      - serve
+      - --host
+      - 0.0.0.0
+      - --poll
+      - "1000"
+      - --proxy-config
+      - proxy.docker.conf.json
+    ports: !override
+      - "${FRONTEND_PORT:-4200}:4200"
+    volumes:
+      - ./frontend:/workspace
+      - frontend_node_modules:/workspace/node_modules
+
+volumes:
+  frontend_node_modules:

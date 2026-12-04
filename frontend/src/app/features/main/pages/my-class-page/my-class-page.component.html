@@ -1,0 +1,87 @@
+<div class="mf-page my-class-page">
+  <header class="page-heading">
+    <p class="context-label">CLASSROOM / OWNER SPACE</p>
+    <h1>My Class</h1>
+    <p class="page-description">Create and manage the class where your learning paths take shape.</p>
+  </header>
+
+  <ng-container *ngIf="auth.isAuthenticated(); else signedOut">
+    <p *ngIf="loading()" class="page-status" role="status">Loading your class…</p>
+
+    <section *ngIf="loadError()" class="message-panel message-panel--error" role="alert">
+      <p>{{ loadError() }}</p>
+      <button class="text-button" type="button" (click)="loadMyClass()">Try again</button>
+    </section>
+
+    <section *ngIf="!loading() && !loadError() && !ownedClass()" class="empty-state" aria-labelledby="empty-title">
+      <div class="empty-state__mark" aria-hidden="true">+</div>
+      <div class="empty-state__copy">
+        <p class="section-label">YOUR CLASSROOM</p>
+        <h2 id="empty-title">Start with a class</h2>
+        <p>You haven’t created a class yet. Set up a space for your learners and the paths you’ll build together.</p>
+      </div>
+      <button class="primary-button" type="button" (click)="openCreateDialog()">Create your class</button>
+    </section>
+
+    <section *ngIf="!loading() && ownedClass() as classroom" class="class-workspace" aria-labelledby="workspace-title">
+      <div class="workspace-heading">
+        <div>
+          <p class="section-label">YOUR CLASSROOM</p>
+          <h2 id="workspace-title">{{ classroom.name }}</h2>
+        </div>
+        <span class="visibility-tag">{{ classroom.visibility === 'PRIVATE' ? 'Private' : 'Public' }}</span>
+      </div>
+      <div class="workspace-body">
+        <p>{{ classroom.description || 'No class description has been added.' }}</p>
+      </div>
+    </section>
+  </ng-container>
+
+  <ng-template #signedOut>
+    <section class="message-panel" aria-labelledby="signed-out-title">
+      <div>
+        <p class="section-label">ACCOUNT REQUIRED</p>
+        <h2 id="signed-out-title">Sign in to manage your class</h2>
+      </div>
+      <a class="primary-button" routerLink="/auth/login">Sign in</a>
+    </section>
+  </ng-template>
+
+  <dialog #createDialog class="create-dialog" aria-labelledby="create-title" (click)="onDialogClick($event)" (close)="onDialogClose()">
+    <div class="dialog-heading">
+      <div>
+        <p class="section-label">NEW CLASS</p>
+        <h2 id="create-title">Create your class</h2>
+      </div>
+      <button class="close-button" type="button" aria-label="Close dialog" (click)="closeCreateDialog()">×</button>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="createClass()" novalidate>
+      <label for="class-name">Class name</label>
+      <input id="class-name" type="text" formControlName="name" maxlength="150" autocomplete="off" placeholder="e.g. Web Development" />
+      <small class="field-error" *ngIf="form.controls.name.invalid && (form.controls.name.touched || submitted())">
+        <ng-container *ngIf="form.controls.name.hasError('required') || form.controls.name.hasError('pattern')">Enter a class name.</ng-container>
+        <ng-container *ngIf="form.controls.name.hasError('maxlength')">Use 150 characters or fewer.</ng-container>
+      </small>
+
+      <label for="class-description">Description <span>Optional</span></label>
+      <textarea id="class-description" rows="4" formControlName="description" maxlength="2000" placeholder="What will learners work on together?"></textarea>
+      <small class="field-error" *ngIf="form.controls.description.hasError('maxlength') && (form.controls.description.touched || submitted())">Use 2,000 characters or fewer.</small>
+
+      <label for="class-visibility">Who can find this class?</label>
+      <select id="class-visibility" formControlName="visibility">
+        <option value="PRIVATE">Private — invite learners with a join code</option>
+        <option value="PUBLIC">Public — visible to everyone</option>
+      </select>
+
+      <p *ngIf="formError()" class="form-error" role="alert">{{ formError() }}</p>
+
+      <div class="dialog-actions">
+        <button class="secondary-button" type="button" [disabled]="saving()" (click)="closeCreateDialog()">Cancel</button>
+        <button class="primary-button" type="submit" [disabled]="saving()">
+          {{ saving() ? 'Creating…' : 'Create class' }}
+        </button>
+      </div>
+    </form>
+  </dialog>
+</div>
