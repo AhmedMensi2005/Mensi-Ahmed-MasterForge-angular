@@ -59,6 +59,36 @@ Deleting a skill transfers its prerequisites to each direct dependent, avoiding
 duplicate links, before removing the skill. The owner can delete a roadmap skill
 without first editing its prerequisite relationships.
 
+## QCM authoring API
+
+A Skill can have one Quiz. The class owner creates and manages it through the
+`/api/skills/{skillId}/quizzes` and `/api/quizzes/{id}` routes. Quiz payloads
+contain ordered questions, each with exactly four ordered options and at least
+one correct option. Multiple correct options are supported. The management
+response includes `isCorrect`; this API is for authoring only and must not be
+used to serve Quiz content to learners.
+
+After starting the stack, open Swagger UI at
+<http://localhost:8080/swagger-ui/index.html>. The OpenAPI document is available
+at <http://localhost:8080/api-docs>.
+
+![Swagger UI showing the Quiz management endpoints](docs/swagger-ui-screenshot.png)
+
+To inspect the Quiz endpoints in Swagger UI:
+
+1. Use `POST /api/auth/login` to obtain an access token.
+2. Select **Authorize** and enter the access token (without the `Bearer ` prefix).
+3. Expand **Quizzes**. Use the nested creation example on
+   `POST /api/skills/{skillId}/quizzes` with a Skill owned by the authenticated
+   user.
+4. Use the two `GET` operations to inspect the Quiz and its ordered content.
+   The management response includes `isCorrect` for the owner.
+5. Use `PUT /api/quizzes/{id}` to replace the complete Quiz content. The Quiz
+   and Skill IDs remain unchanged; question and option IDs are recreated.
+6. `DELETE /api/quizzes/{id}` removes the Quiz and its questions/options while
+   preserving the Skill. Non-owners receive `403`; invalid payloads receive
+   `400`; missing Skills or Quizzes receive `404`.
+
 ## VS Code development
 
 Open the repository folder in VS Code. The workspace recommends the Angular,

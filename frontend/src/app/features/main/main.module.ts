@@ -12,6 +12,8 @@ import { SkillTreeFormComponent } from './components/skill-tree-form/skill-tree-
 import { SkillTreeWorkspacePageComponent } from './pages/skill-tree-workspace-page/skill-tree-workspace-page.component';
 import { SkillRoadmapComponent } from './components/skill-roadmap/skill-roadmap.component';
 import { SkillFormComponent } from './components/skill-form/skill-form.component';
+import { QcmTestListComponent } from '../qcm/components/qcm-test-list/qcm-test-list.component';
+import { QcmTestFormComponent } from '../qcm/components/qcm-test-form/qcm-test-form.component';
 
 @NgModule({
   declarations: [
@@ -24,6 +26,8 @@ import { SkillFormComponent } from './components/skill-form/skill-form.component
     SkillTreeWorkspacePageComponent,
     SkillRoadmapComponent,
     SkillFormComponent,
+    QcmTestListComponent,
+    QcmTestFormComponent,
   ],
   imports: [
     CommonModule,
@@ -37,6 +41,7 @@ import { SkillFormComponent } from './components/skill-form/skill-form.component
         path: 'myclass',
         children: [
           { path: '', pathMatch: 'full', component: MyClassPageComponent },
+          { path: 'skill-trees/:id/qcm/:skillId', component: SkillTreeWorkspacePageComponent },
           { path: 'skill-trees/:id', component: SkillTreeWorkspacePageComponent },
         ],
       },

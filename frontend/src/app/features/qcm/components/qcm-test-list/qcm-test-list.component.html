@@ -1,0 +1,55 @@
+<p *ngIf="loading()" class="list-status" role="status">Loading QCM tests…</p>
+
+<section *ngIf="error()" class="list-error" role="alert">
+  <p>{{ error() }}</p>
+  <button type="button" (click)="loadTests()">Try again</button>
+</section>
+
+<div *ngIf="!loading() && !error() && tests().length === 0" class="list-empty" role="status">
+  <h2>No QCM test yet</h2>
+  <p>This skill does not have a test associated with it.</p>
+  <button type="button" class="create-test" (click)="createRequested.emit()">Create QCM</button>
+</div>
+
+<section *ngIf="!loading() && !error() && tests().length > 0" class="test-list" aria-label="QCM tests">
+  <article *ngFor="let test of tests()" class="test-item">
+    <div class="test-summary">
+      <div>
+        <h2>{{ test.title }}</h2>
+        <p>{{ test.description || 'No description provided.' }}</p>
+      </div>
+      <span>{{ test.questions.length }} {{ test.questions.length === 1 ? 'question' : 'questions' }}</span>
+    </div>
+    <div class="test-actions">
+      <button type="button" (click)="editRequested.emit(test.id)">Open/Edit</button>
+      <button type="button" class="delete-action" (click)="openDelete(test)">Delete</button>
+    </div>
+  </article>
+</section>
+
+<dialog
+  #deleteDialog
+  class="delete-dialog"
+  aria-labelledby="delete-quiz-title"
+  (click)="onDeleteDialogClick($event)"
+  (cancel)="onDeleteDialogCancel($event)"
+  (close)="onDeleteDialogClose()"
+>
+  <header class="delete-dialog-heading">
+    <div>
+      <p class="context-label">QCM TEST / REMOVE</p>
+      <h2 id="delete-quiz-title">Delete this QCM test?</h2>
+    </div>
+    <button class="delete-dialog-close" type="button" aria-label="Close confirmation" [disabled]="deleting()" (click)="closeDelete()">×</button>
+  </header>
+  <div class="delete-dialog-body">
+    <p><strong>{{ deleteTarget()?.title }}</strong> and its questions and answer options will be deleted. The Skill will remain.</p>
+    <p *ngIf="deleteError()" class="delete-dialog-error" role="alert">{{ deleteError() }}</p>
+    <footer class="delete-dialog-actions">
+      <button type="button" [disabled]="deleting()" (click)="closeDelete()">Cancel</button>
+      <button type="button" class="delete-confirm-button" [disabled]="deleting()" (click)="confirmDelete()">
+        {{ deleting() ? 'Deleting…' : 'Delete QCM' }}
+      </button>
+    </footer>
+  </div>
+</dialog>

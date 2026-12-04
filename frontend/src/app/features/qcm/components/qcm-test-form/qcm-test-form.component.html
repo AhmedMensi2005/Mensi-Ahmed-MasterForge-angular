@@ -1,0 +1,93 @@
+<form class="qcm-form" [formGroup]="form" (ngSubmit)="submitForm()" novalidate>
+  <div class="form-heading">
+    <div>
+      <p class="context-label">{{ skillTitle }} / {{ mode === 'edit' ? 'EDIT TEST' : 'NEW TEST' }}</p>
+      <h2>{{ mode === 'edit' ? 'Edit QCM test' : 'Create a QCM test' }}</h2>
+    </div>
+    <button class="close-button" type="button" aria-label="Close form" [disabled]="saving" (click)="cancelled.emit()">×</button>
+  </div>
+
+  <p *ngIf="error" class="form-error" role="alert">{{ error }}</p>
+
+  <label class="field-label" for="qcm-title">Test title <span>Required</span></label>
+  <input id="qcm-title" type="text" formControlName="title" maxlength="150" autocomplete="off" [readOnly]="saving" />
+  <p *ngIf="form.controls.title.touched && form.controls.title.hasError('required')" class="field-error" role="alert">
+    Enter a test title.
+  </p>
+  <p *ngIf="form.controls.title.touched && form.controls.title.hasError('maxlength')" class="field-error" role="alert">
+    The title cannot exceed 150 characters.
+  </p>
+
+  <label class="field-label" for="qcm-description">Description <span>Optional</span></label>
+  <textarea id="qcm-description" formControlName="description" maxlength="5000" rows="3" [readOnly]="saving"></textarea>
+
+  <section class="questions-section" aria-labelledby="questions-title" formArrayName="questions">
+    <div class="section-heading">
+      <div>
+        <p class="context-label">TEST CONTENT</p>
+        <h3 id="questions-title">Questions</h3>
+      </div>
+      <button type="button" class="add-question" [disabled]="saving" (click)="addQuestion()">Add question</button>
+    </div>
+
+    <p *ngIf="reviewAttempted() && questions.hasError('minlength')" class="field-error" role="alert">
+      Add at least one question to the test.
+    </p>
+
+    <article *ngFor="let question of questions.controls; let questionIndex = index" class="question-editor" [formGroupName]="questionIndex">
+      <div class="question-heading">
+        <h4>Question {{ questionIndex + 1 }}</h4>
+        <button type="button" class="remove-question" [disabled]="saving" (click)="removeQuestion(questionIndex)" [attr.aria-label]="'Remove question ' + (questionIndex + 1)">
+          Remove
+        </button>
+      </div>
+
+      <label class="field-label" [for]="'question-' + questionIndex">Question text</label>
+      <textarea [id]="'question-' + questionIndex" formControlName="content" rows="2" [readOnly]="saving"></textarea>
+      <p *ngIf="question.controls.content.hasError('required') && (question.controls.content.touched || reviewAttempted())" class="field-error" role="alert">
+        Enter the question text.
+      </p>
+      <p *ngIf="question.controls.content.hasError('maxlength') && question.controls.content.touched" class="field-error" role="alert">
+        The question cannot exceed 5,000 characters.
+      </p>
+
+      <fieldset class="options-fieldset" formArrayName="options">
+        <legend>Answer options <span>Exactly four · select every correct answer</span></legend>
+        <div *ngFor="let option of question.controls.options.controls; let optionIndex = index" class="option-row" [formGroupName]="optionIndex">
+          <span class="option-number" aria-hidden="true">{{ optionIndex + 1 }}</span>
+          <div class="option-field">
+            <input
+              type="text"
+              formControlName="content"
+              [readOnly]="saving"
+              [attr.aria-label]="'Question ' + (questionIndex + 1) + ', option ' + (optionIndex + 1)"
+            />
+            <p *ngIf="option.controls.content.hasError('required') && (option.controls.content.touched || reviewAttempted())" class="field-error" role="alert">
+              Enter option {{ optionIndex + 1 }}.
+            </p>
+            <p *ngIf="option.controls.content.hasError('maxlength') && option.controls.content.touched" class="field-error" role="alert">
+              An option cannot exceed 1,000 characters.
+            </p>
+          </div>
+          <label class="correct-option">
+            <input type="checkbox" formControlName="isCorrect" [disabled]="saving" />
+            <span>Correct</span>
+          </label>
+        </div>
+      </fieldset>
+      <p *ngIf="question.hasError('noCorrectOption') && (question.controls.options.touched || reviewAttempted())" class="field-error" role="alert">
+        Select at least one correct option.
+      </p>
+    </article>
+  </section>
+
+  <p *ngIf="formReady()" class="form-status" role="status">
+    The test is valid and ready to create.
+  </p>
+  <footer class="form-actions">
+    <button type="button" class="cancel-button" [disabled]="saving" (click)="cancelled.emit()">Cancel</button>
+    <button type="submit" class="review-button" [disabled]="saving">
+      {{ saving ? (mode === 'edit' ? 'Updating…' : 'Creating…') : (mode === 'edit' ? 'Update QCM' : 'Create QCM') }}
+    </button>
+  </footer>
+</form>

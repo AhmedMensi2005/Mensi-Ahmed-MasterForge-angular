@@ -1,10 +1,12 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, DestroyRef, ElementRef, OnInit, ViewChild, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { finalize } from 'rxjs';
 import { ApiService } from '../../../../core/services/api.service';
+import { TestService } from '../../../../core/services/test.service';
 import { MasterTreeResponse } from '../../models/master-tree.model';
+import { CreateQuizRequest, QuizResponse } from '../../models/quiz.model';
 import { SkillPrerequisiteLink, SkillRequest, SkillResponse } from '../../models/skill.model';
 import { MyClassService } from '../../services/my-class.service';
 import { SkillService } from '../../services/skill.service';
@@ -20,8 +22,10 @@ export class SkillTreeWorkspacePageComponent implements OnInit {
   @ViewChild('deleteSkillDialog') private deleteSkillDialog?: ElementRef<HTMLDialogElement>;
 
   private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
   private readonly api = inject(ApiService);
+  private readonly testService = inject(TestService);
   private readonly myClassService = inject(MyClassService);
   private readonly skillService = inject(SkillService);
 
@@ -38,8 +42,19 @@ export class SkillTreeWorkspacePageComponent implements OnInit {
   readonly savingSkill = signal(false);
   readonly skillFormError = signal('');
   readonly selectedSkill = signal<SkillResponse | null>(null);
+  readonly qcmManagementOpen = signal(false);
+  readonly qcmFormOpen = signal(false);
+  readonly qcmFormMode = signal<'create' | 'edit'>('create');
+  readonly editingQcm = signal<QuizResponse | null>(null);
+  readonly loadingQcmEdit = signal(false);
+  readonly qcmEditError = signal('');
+  readonly qcmEditId = signal<number | null>(null);
+  readonly savingQcm = signal(false);
+  readonly qcmFormError = signal('');
+  readonly qcmSuccess = signal('');
   readonly deletingSkill = signal(false);
   readonly deleteSkillError = signal('');
+  private qcmEditRequestVersion = 0;
 
   ngOnInit(): void {
     this.route.paramMap
@@ -52,6 +67,16 @@ export class SkillTreeWorkspacePageComponent implements OnInit {
           this.error.set('This SkillTree address is not valid.');
           return;
         }
+        this.qcmManagementOpen.set(params.has('skillId'));
+        this.qcmFormOpen.set(false);
+        this.qcmFormMode.set('create');
+        this.editingQcm.set(null);
+        this.loadingQcmEdit.set(false);
+        this.qcmEditError.set('');
+        this.qcmEditId.set(null);
+        this.qcmEditRequestVersion += 1;
+        this.qcmFormError.set('');
+        this.qcmSuccess.set('');
         this.loadTree(id);
       });
   }
@@ -59,6 +84,7 @@ export class SkillTreeWorkspacePageComponent implements OnInit {
   loadTree(id: number): void {
     this.loading.set(true);
     this.error.set('');
+    this.qcmManagementOpen.set(this.route.snapshot.paramMap.has('skillId'));
     this.myClassService.getMasterTree(id)
       .pipe(
         finalize(() => this.loading.set(false)),
@@ -68,7 +94,8 @@ export class SkillTreeWorkspacePageComponent implements OnInit {
         next: (tree) => {
           this.tree.set(tree);
           this.selectedSkill.set(null);
-          this.loadRoadmap(tree.id);
+          const skillId = Number(this.route.snapshot.paramMap.get('skillId'));
+          this.loadRoadmap(tree.id, Number.isSafeInteger(skillId) && skillId > 0 ? skillId : undefined);
         },
         error: (error: unknown) => {
           const fallback = error instanceof HttpErrorResponse && error.status === 404
@@ -97,6 +124,10 @@ export class SkillTreeWorkspacePageComponent implements OnInit {
       )
       .subscribe({
         next: (roadmap) => {
+          const currentTreeId = Number(this.route.snapshot.paramMap.get('id'));
+          const currentQcmSkillId = Number(this.route.snapshot.paramMap.get('skillId'));
+          if (currentTreeId !== treeId || (this.route.snapshot.paramMap.has('skillId')
+            && preserveSelectedId !== currentQcmSkillId)) return;
           this.skills.set(roadmap.skills);
           this.prerequisiteLinks.set(roadmap.links);
           const selected = preserveSelectedId === undefined
@@ -240,6 +271,141 @@ export class SkillTreeWorkspacePageComponent implements OnInit {
 
   selectSkill(skill: SkillResponse): void {
     this.selectedSkill.set(skill);
+    this.qcmManagementOpen.set(false);
+  }
+
+  openQcmManagement(): void {
+    const tree = this.tree();
+    const skill = this.selectedSkill();
+    if (!tree || !skill) return;
+    void this.router.navigate(['/main/myclass/skill-trees', tree.id, 'qcm', skill.id]);
+  }
+
+  closeQcmManagement(): void {
+    const tree = this.tree();
+    if (!tree) return;
+    void this.router.navigate(['/main/myclass/skill-trees', tree.id]);
+  }
+
+  openQcmForm(): void {
+    this.qcmFormMode.set('create');
+    this.editingQcm.set(null);
+    this.qcmFormError.set('');
+    this.qcmSuccess.set('');
+    this.qcmFormOpen.set(true);
+  }
+
+  closeQcmForm(): void {
+    if (this.savingQcm()) return;
+    this.qcmFormOpen.set(false);
+    this.editingQcm.set(null);
+    this.qcmFormMode.set('create');
+  }
+
+  clearQcmFormError(): void {
+    this.qcmFormError.set('');
+  }
+
+  openQcmEdit(quizId: number): void {
+    const skillId = this.selectedSkill()?.id;
+    if (skillId === undefined || this.savingQcm()) return;
+
+    const requestVersion = ++this.qcmEditRequestVersion;
+    this.qcmEditId.set(quizId);
+    this.qcmEditError.set('');
+    this.qcmFormError.set('');
+    this.qcmSuccess.set('');
+    this.qcmFormOpen.set(false);
+    this.loadingQcmEdit.set(true);
+    this.testService.getById(quizId)
+      .pipe(
+        finalize(() => {
+          if (requestVersion === this.qcmEditRequestVersion) this.loadingQcmEdit.set(false);
+        }),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe({
+        next: (quiz) => {
+          if (requestVersion !== this.qcmEditRequestVersion || skillId !== this.selectedSkill()?.id) return;
+          if (quiz.skillId !== skillId) {
+            this.qcmEditError.set('This test is not associated with the selected skill.');
+            return;
+          }
+          this.qcmFormMode.set('edit');
+          this.editingQcm.set(quiz);
+          this.qcmFormOpen.set(true);
+        },
+        error: (error: unknown) => {
+          if (requestVersion === this.qcmEditRequestVersion) {
+            this.qcmEditError.set(this.api.getErrorMessage(error, 'Unable to load this QCM test.'));
+          }
+        },
+      });
+  }
+
+  retryQcmEdit(): void {
+    const quizId = this.qcmEditId();
+    if (quizId !== null) this.openQcmEdit(quizId);
+  }
+
+  saveQcm(request: CreateQuizRequest): void {
+    if (this.savingQcm()) return;
+    if (this.qcmFormMode() === 'edit') {
+      this.updateQcm(request);
+      return;
+    }
+    this.createQcm(request);
+  }
+
+  private createQcm(request: CreateQuizRequest): void {
+    const skillId = this.selectedSkill()?.id;
+    if (skillId === undefined || this.savingQcm()) return;
+
+    this.savingQcm.set(true);
+    this.qcmFormError.set('');
+    this.testService.createForSkill(skillId, request)
+      .pipe(
+        finalize(() => this.savingQcm.set(false)),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe({
+        next: (created) => {
+          this.qcmFormOpen.set(false);
+          this.qcmFormMode.set('create');
+          this.qcmSuccess.set(`“${created.title}” was created successfully.`);
+        },
+        error: (error: unknown) => {
+          this.qcmFormError.set(this.api.getErrorMessage(error, 'Unable to create this QCM test. Check the form and try again.'));
+        },
+      });
+  }
+
+  private updateQcm(request: CreateQuizRequest): void {
+    const quizId = this.editingQcm()?.id;
+    if (quizId === undefined || this.savingQcm()) return;
+
+    this.savingQcm.set(true);
+    this.qcmFormError.set('');
+    this.testService.update(quizId, request)
+      .pipe(
+        finalize(() => this.savingQcm.set(false)),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe({
+        next: (updated) => {
+          this.qcmFormOpen.set(false);
+          this.qcmFormMode.set('create');
+          this.editingQcm.set(null);
+          this.qcmSuccess.set(`“${updated.title}” was updated successfully.`);
+        },
+        error: (error: unknown) => {
+          this.qcmFormError.set(this.api.getErrorMessage(error, 'Unable to update this QCM test. Check the form and try again.'));
+        },
+      });
+  }
+
+  onQcmDeleted(title: string): void {
+    this.qcmSuccess.set(`“${title}” was deleted successfully.`);
   }
 
   openDeleteSkillDialog(): void {

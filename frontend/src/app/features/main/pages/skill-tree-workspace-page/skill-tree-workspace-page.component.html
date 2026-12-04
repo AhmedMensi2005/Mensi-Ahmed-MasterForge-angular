@@ -9,6 +9,42 @@
   </section>
 
   <ng-container *ngIf="!loading() && tree() as skillTree">
+    <section *ngIf="qcmManagementOpen() && selectedSkill() as qcmSkill; else skillTreeWorkspace" class="qcm-management" aria-labelledby="qcm-management-title">
+      <button class="qcm-back-button" type="button" [disabled]="savingQcm()" (click)="closeQcmManagement()">
+        <span aria-hidden="true">←</span> Back to SkillTree
+      </button>
+      <p class="context-label">{{ skillTree.title }} / {{ qcmSkill.title }}</p>
+      <h1 id="qcm-management-title">QCM Test</h1>
+      <p class="qcm-management-intro">Manage the test associated with this skill.</p>
+      <p *ngIf="qcmSuccess()" class="qcm-success" role="status">{{ qcmSuccess() }}</p>
+      <p *ngIf="loadingQcmEdit()" class="workspace-status" role="status">Loading test details…</p>
+      <section *ngIf="qcmEditError()" class="workspace-error" role="alert">
+        <p>{{ qcmEditError() }}</p>
+        <button type="button" (click)="retryQcmEdit()">Try again</button>
+      </section>
+      <ng-container *ngIf="!loadingQcmEdit() && !qcmEditError()">
+        <app-qcm-test-form
+          *ngIf="qcmFormOpen(); else qcmTestListing"
+          [skillTitle]="qcmSkill.title"
+          [mode]="qcmFormMode()"
+          [test]="editingQcm()"
+          [saving]="savingQcm()"
+          [error]="qcmFormError()"
+          (cancelled)="closeQcmForm()"
+          (submitted)="saveQcm($event)"
+          (formChanged)="clearQcmFormError()"
+        ></app-qcm-test-form>
+        <ng-template #qcmTestListing>
+          <app-qcm-test-list
+            [skillId]="qcmSkill.id"
+            (createRequested)="openQcmForm()"
+            (editRequested)="openQcmEdit($event)"
+            (deleted)="onQcmDeleted($event)"
+          ></app-qcm-test-list>
+        </ng-template>
+      </ng-container>
+    </section>
+    <ng-template #skillTreeWorkspace>
     <header class="workspace-heading">
       <div>
         <p class="context-label">MY CLASS / SKILLTREE WORKSPACE</p>
@@ -74,6 +110,14 @@
             <ul><li *ngFor="let dependent of dependentsFor(selected)">{{ dependent.title }}</li></ul>
           </div>
           <p *ngIf="selected.finalMasterSkill" class="final-skill-note">Final master skill</p>
+          <section class="qcm-entry" aria-labelledby="qcm-entry-title">
+            <div>
+              <p class="context-label">ASSESSMENT</p>
+              <h3 id="qcm-entry-title">QCM Test</h3>
+              <p>Manage the test associated with this skill.</p>
+            </div>
+            <button type="button" (click)="openQcmManagement()">Manage QCM</button>
+          </section>
           <div class="skill-detail-actions">
             <button type="button" (click)="openEditSkillForm()">Edit skill</button>
             <button type="button" class="delete-skill-action" (click)="openDeleteSkillDialog()">Delete skill</button>
@@ -82,6 +126,7 @@
         <ng-template #noSkillSelected><p>Select a skill to see its details.</p></ng-template>
       </aside>
     </div>
+    </ng-template>
   </ng-container>
 
   <app-skill-form

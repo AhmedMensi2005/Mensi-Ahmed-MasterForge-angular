@@ -35,7 +35,18 @@ describe('SkillTreeWorkspacePageComponent deletion', () => {
     };
     TestBed.configureTestingModule({
       providers: [
-        { provide: ActivatedRoute, useValue: { paramMap: EMPTY } },
+        {
+          provide: ActivatedRoute,
+          useValue: {
+            paramMap: EMPTY,
+            snapshot: {
+              paramMap: {
+                get: (name: string) => name === 'id' ? '7' : null,
+                has: () => false,
+              },
+            },
+          },
+        },
         { provide: ApiService, useValue: { getErrorMessage: (_error: unknown, fallback: string) => fallback } },
         { provide: MyClassService, useValue: {} },
         { provide: SkillService, useValue: skillService },
