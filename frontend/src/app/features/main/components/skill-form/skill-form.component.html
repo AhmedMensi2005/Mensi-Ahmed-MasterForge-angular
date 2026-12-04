@@ -1,0 +1,68 @@
+<dialog #skillDialog class="skill-dialog" aria-labelledby="skill-form-title" (click)="onDialogClick($event)" (cancel)="onDialogCancel($event)" (close)="closed.emit()">
+  <header class="dialog-heading">
+    <div>
+      <p class="section-label">ROADMAP / {{ mode === 'edit' ? 'EDIT ENTRY' : 'NEW ENTRY' }}</p>
+      <h2 id="skill-form-title">{{ mode === 'edit' ? 'Edit skill' : 'Add a skill' }}</h2>
+    </div>
+    <button class="close-button" type="button" aria-label="Close dialog" [disabled]="saving" (click)="closeDialog()">×</button>
+  </header>
+
+  <form [formGroup]="form" (ngSubmit)="submitForm()" novalidate>
+    <label for="skill-title">Skill title</label>
+    <input id="skill-title" type="text" formControlName="title" maxlength="150" autocomplete="off" placeholder="e.g. Build accessible forms" />
+    <small class="field-error" *ngIf="form.controls.title.invalid && (form.controls.title.touched || attemptedSubmit())">
+      <ng-container *ngIf="form.controls.title.hasError('required') || form.controls.title.hasError('pattern')">Enter a skill title.</ng-container>
+      <ng-container *ngIf="form.controls.title.hasError('maxlength')">Use 150 characters or fewer.</ng-container>
+    </small>
+
+    <label for="skill-description">Description <span>Optional</span></label>
+    <textarea id="skill-description" rows="3" formControlName="description" maxlength="5000" placeholder="What will learners be able to do?"></textarea>
+
+    <div class="field-pair">
+      <div>
+        <label for="skill-difficulty">Difficulty</label>
+        <select id="skill-difficulty" formControlName="difficulty">
+          <option value="BEGINNER">Beginner</option>
+          <option value="INTERMEDIATE">Intermediate</option>
+          <option value="ADVANCED">Advanced</option>
+        </select>
+      </div>
+      <div>
+        <label for="skill-xp">XP reward</label>
+        <input id="skill-xp" type="number" min="0" step="1" formControlName="xpReward" />
+        <small class="field-error" *ngIf="form.controls.xpReward.invalid && form.controls.xpReward.touched">Enter a whole number of zero or more.</small>
+      </div>
+    </div>
+
+    <fieldset class="prerequisites-fieldset">
+      <legend>Prerequisites <span>Optional</span></legend>
+      <p *ngIf="skills.length === 0" class="field-hint">This is the first skill in the roadmap.</p>
+      <p *ngIf="hasFinalMasterSkill" class="field-hint field-hint--warning">This tree already has a final master skill. The backend currently blocks adding more skills.</p>
+      <label *ngFor="let skill of skills" class="prerequisite-option" [hidden]="skill.id === this.skill?.id">
+        <input
+          type="checkbox"
+          [checked]="form.controls.prerequisiteIds.value.includes(skill.id)"
+          [disabled]="skill.finalMasterSkill || (hasFinalMasterSkill && !this.skill?.finalMasterSkill) || saving"
+          (change)="togglePrerequisite(skill.id, $any($event.target).checked)"
+        />
+        <span>{{ skill.title }}<small>{{ skill.difficulty }}</small></span>
+        <em *ngIf="skill.finalMasterSkill">Final</em>
+      </label>
+      <small *ngIf="prerequisitesError()" class="field-error" role="alert">{{ prerequisitesError() }}</small>
+    </fieldset>
+
+    <label class="final-option" [class.final-option--unavailable]="hasFinalMasterSkill && !this.skill?.finalMasterSkill">
+      <input type="checkbox" formControlName="finalMasterSkill" />
+      <span><strong>{{ mode === 'edit' && skill?.finalMasterSkill ? 'Keep this as the final master skill' : 'Make this the final master skill' }}</strong><small>It must be last, and its prerequisite paths must include every skill in the roadmap.</small></span>
+    </label>
+
+    <p *ngIf="error" class="form-error" role="alert">{{ error }}</p>
+
+    <footer class="dialog-actions">
+      <button class="secondary-button" type="button" [disabled]="saving" (click)="closeDialog()">Cancel</button>
+      <button class="primary-button" type="submit" [disabled]="saving || (hasFinalMasterSkill && mode === 'create')">
+        {{ saving ? (mode === 'edit' ? 'Saving…' : 'Adding…') : (mode === 'edit' ? 'Save changes' : 'Add skill') }}
+      </button>
+    </footer>
+  </form>
+</dialog>

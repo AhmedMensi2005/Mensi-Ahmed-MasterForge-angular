@@ -1,0 +1,17 @@
+:host { display: block; min-width: 0; }
+.roadmap-scroll { max-width: 100%; max-height: 72vh; overflow: auto; background: #f8f9f6; }
+.roadmap-svg { display: block; max-width: none; }
+.roadmap-edges path { fill: none; stroke: #78847f; stroke-width: 2; }
+.edge-arrow { fill: #78847f; }
+.roadmap-node rect { fill: var(--mf-paper); stroke: var(--mf-graphite); stroke-width: 1.5; }
+.roadmap-node { cursor: pointer; }
+.roadmap-node:focus-visible rect { stroke: #71803f; stroke-width: 4; }
+.roadmap-node--final rect { fill: var(--mf-graphite); stroke: var(--mf-electric-lime); stroke-width: 2; }
+.roadmap-node--selected rect { stroke: #71803f; stroke-width: 4; }
+.node-position { fill: #71803f; font: 700 8px var(--mf-font-body); letter-spacing: 1px; }
+.node-title { fill: var(--mf-graphite); font: 600 14px var(--mf-font-display); }
+.node-meta { fill: var(--mf-secondary-grey); font: 500 9px var(--mf-font-body); }
+.roadmap-node--final .node-position, .roadmap-node--final .node-title { fill: var(--mf-electric-lime); }
+.roadmap-node--final .node-meta { fill: #d3d9d3; }
+.graph-message { min-height: 230px; display: grid; place-items: center; padding: 24px; color: var(--mf-secondary-grey); font-size: 12px; text-align: center; }
+.graph-message--error { color: #8b2d26; }

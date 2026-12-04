@@ -1,0 +1,47 @@
+<div *ngIf="skills.length === 0" class="graph-message">
+  This SkillTree has no skills yet.
+</div>
+
+<div *ngIf="hasCycle" class="graph-message graph-message--error" role="alert">
+  The prerequisite data contains a cycle, so the roadmap cannot be laid out safely.
+</div>
+
+<div *ngIf="skills.length > 0 && !hasCycle" class="roadmap-scroll" role="region" aria-label="Scrollable SkillTree roadmap">
+  <svg
+    class="roadmap-svg"
+    role="img"
+    aria-label="Skill prerequisite roadmap, arranged from starting skills to the final master skill"
+    [attr.viewBox]="'0 0 ' + layout.width + ' ' + layout.height"
+    [attr.width]="layout.width"
+    [attr.height]="layout.height"
+    preserveAspectRatio="xMidYMin"
+  >
+    <defs>
+      <marker id="roadmap-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 0 L 10 5 L 0 10 z" class="edge-arrow"></path>
+      </marker>
+    </defs>
+
+    <g class="roadmap-edges" aria-hidden="true">
+      <path *ngFor="let edge of layout.edges; trackBy: trackEdge" [attr.d]="edge.path" marker-end="url(#roadmap-arrow)"></path>
+    </g>
+
+    <g
+      *ngFor="let node of layout.nodes; trackBy: trackNode"
+      class="roadmap-node"
+      [class.roadmap-node--final]="node.skill.finalMasterSkill"
+      [class.roadmap-node--selected]="node.skill.id === selectedSkillId"
+      role="button"
+      tabindex="0"
+      [attr.aria-label]="node.skill.title + (node.skill.finalMasterSkill ? ', final master skill' : ', ' + node.skill.difficulty)"
+      [attr.aria-pressed]="node.skill.id === selectedSkillId"
+      (click)="skillSelected.emit(node.skill)"
+      (keydown)="onNodeKeydown($event, node.skill)"
+    >
+      <rect [attr.x]="node.x" [attr.y]="node.y" [attr.width]="node.width" [attr.height]="node.height"></rect>
+      <text class="node-position" [attr.x]="node.x + 13" [attr.y]="node.y + 18">{{ node.skill.finalMasterSkill ? 'FINAL MASTER SKILL' : 'SKILL / ' + node.skill.position }}</text>
+      <text class="node-title" [attr.x]="node.x + 13" [attr.y]="node.y + 43">{{ node.skill.title }}</text>
+      <text class="node-meta" [attr.x]="node.x + 13" [attr.y]="node.y + 63">{{ node.skill.difficulty }} · {{ node.skill.xpReward }} XP</text>
+    </g>
+  </svg>
+</div>

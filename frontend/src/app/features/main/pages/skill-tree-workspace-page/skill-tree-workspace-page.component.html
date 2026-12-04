@@ -1,0 +1,120 @@
+<div class="workspace-page">
+  <a class="back-link" routerLink="/main/myclass">Back to My Class</a>
+
+  <p *ngIf="loading()" class="workspace-status" role="status">Loading SkillTree…</p>
+
+  <section *ngIf="error()" class="workspace-error" role="alert">
+    <p>{{ error() }}</p>
+    <button type="button" (click)="retry()">Try again</button>
+  </section>
+
+  <ng-container *ngIf="!loading() && tree() as skillTree">
+    <header class="workspace-heading">
+      <div>
+        <p class="context-label">MY CLASS / SKILLTREE WORKSPACE</p>
+        <h1>{{ skillTree.title }}</h1>
+        <p class="workspace-description">{{ skillTree.description || 'No description provided.' }}</p>
+      </div>
+      <button
+        class="add-skill-button"
+        type="button"
+        [disabled]="roadmapLoading() || !!roadmapError() || hasFinalMasterSkill()"
+        [title]="hasFinalMasterSkill() ? 'The backend blocks adding skills after a final master skill is set' : 'Add a skill to this roadmap'"
+        (click)="openSkillForm()"
+      >
+        Add Skill
+      </button>
+    </header>
+    <p *ngIf="hasFinalMasterSkill()" class="final-master-lock" role="status">
+      This roadmap already has a final master skill. The backend currently blocks adding more skills after it is set.
+    </p>
+
+    <div class="workspace-layout">
+      <section class="roadmap-panel" aria-labelledby="roadmap-title">
+        <div class="panel-heading">
+          <div>
+            <p class="context-label">ROADMAP</p>
+            <h2 id="roadmap-title">Skill map</h2>
+          </div>
+          <span class="visibility-tag">{{ skillTree.visibility === 'PRIVATE' ? 'Private' : 'Public' }}</span>
+        </div>
+        <div class="roadmap-viewport">
+          <p *ngIf="roadmapLoading()" class="roadmap-status" role="status">Loading skills and prerequisites…</p>
+          <div *ngIf="roadmapError()" class="roadmap-error" role="alert">
+            <p>{{ roadmapError() }}</p>
+            <button type="button" (click)="loadRoadmap()">Try again</button>
+          </div>
+          <app-skill-roadmap
+            *ngIf="!roadmapLoading() && !roadmapError()"
+            [skills]="skills()"
+            [links]="prerequisiteLinks()"
+            [selectedSkillId]="selectedSkill()?.id ?? null"
+            (skillSelected)="selectSkill($event)"
+          ></app-skill-roadmap>
+        </div>
+      </section>
+
+      <aside class="details-panel" aria-labelledby="details-title">
+        <p class="context-label">SELECTION</p>
+        <h2 id="details-title">Skill details</h2>
+        <ng-container *ngIf="selectedSkill() as selected; else noSkillSelected">
+          <h3 class="selected-skill-title">{{ selected.title }}</h3>
+          <p>{{ selected.description || 'No description provided.' }}</p>
+          <dl class="selected-skill-meta">
+            <div><dt>Difficulty</dt><dd>{{ selected.difficulty }}</dd></div>
+            <div><dt>XP reward</dt><dd>{{ selected.xpReward }} XP</dd></div>
+            <div><dt>Position</dt><dd>{{ selected.position }}</dd></div>
+          </dl>
+          <div *ngIf="prerequisitesFor(selected).length > 0" class="selected-prerequisites">
+            <h3>Prerequisites</h3>
+            <ul><li *ngFor="let prerequisite of prerequisitesFor(selected)">{{ prerequisite.title }}</li></ul>
+          </div>
+          <div *ngIf="dependentsFor(selected).length > 0" class="selected-prerequisites">
+            <h3>Required by</h3>
+            <ul><li *ngFor="let dependent of dependentsFor(selected)">{{ dependent.title }}</li></ul>
+          </div>
+          <p *ngIf="selected.finalMasterSkill" class="final-skill-note">Final master skill</p>
+          <div class="skill-detail-actions">
+            <button type="button" (click)="openEditSkillForm()">Edit skill</button>
+            <button type="button" class="delete-skill-action" (click)="openDeleteSkillDialog()">Delete skill</button>
+          </div>
+        </ng-container>
+        <ng-template #noSkillSelected><p>Select a skill to see its details.</p></ng-template>
+      </aside>
+    </div>
+  </ng-container>
+
+  <app-skill-form
+    *ngIf="showSkillForm()"
+    [mode]="skillFormMode()"
+    [skill]="editingSkill()"
+    [skills]="skills()"
+    [prerequisiteLinks]="prerequisiteLinks()"
+    [hasFinalMasterSkill]="hasFinalMasterSkill()"
+    [saving]="savingSkill()"
+    [error]="skillFormError()"
+    (closed)="closeSkillForm()"
+    (submitted)="addSkill($event)"
+  ></app-skill-form>
+
+  <dialog #deleteSkillDialog class="delete-skill-dialog" aria-labelledby="delete-skill-title" (click)="onDeleteSkillDialogClick($event)" (cancel)="onDeleteSkillDialogCancel($event)" (close)="onDeleteSkillDialogClose()">
+    <header class="delete-dialog-heading">
+      <div>
+        <p class="context-label">ROADMAP / REMOVE SKILL</p>
+        <h2 id="delete-skill-title">Delete this skill?</h2>
+      </div>
+      <button class="delete-dialog-close" type="button" aria-label="Close dialog" [disabled]="deletingSkill()" (click)="closeDeleteSkillDialog()">×</button>
+    </header>
+    <div class="delete-dialog-body">
+      <p><strong>{{ selectedSkill()?.title }}</strong> will be removed from this SkillTree.</p>
+      <p class="delete-dialog-note">Skills that require this one will inherit its prerequisites. The deleted skill's other prerequisite links will be removed.</p>
+      <p *ngIf="deleteSkillError()" class="delete-dialog-error" role="alert">{{ deleteSkillError() }}</p>
+      <footer class="delete-dialog-actions">
+        <button type="button" (click)="closeDeleteSkillDialog()" [disabled]="deletingSkill()">Cancel</button>
+        <button type="button" class="delete-confirm-button" (click)="confirmDeleteSkill()" [disabled]="deletingSkill()">
+          {{ deletingSkill() ? 'Deleting…' : 'Delete skill' }}
+        </button>
+      </footer>
+    </div>
+  </dialog>
+</div>

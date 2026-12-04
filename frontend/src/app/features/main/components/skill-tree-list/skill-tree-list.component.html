@@ -1,0 +1,26 @@
+<p *ngIf="loading" class="page-status" role="status">Loading SkillTrees…</p>
+
+<section *ngIf="error" class="message-panel message-panel--error" role="alert">
+  <p>{{ error }}</p>
+  <button class="text-button" type="button" (click)="retry.emit()">Try again</button>
+</section>
+
+<p *ngIf="!loading && !error && trees.length === 0" class="skill-trees-placeholder">
+  There are no SkillTrees in this class yet.
+</p>
+
+<div *ngIf="!loading && !error && trees.length > 0" class="skill-tree-list">
+  <article *ngFor="let tree of trees; let index = index; trackBy: trackById" class="register-row">
+    <div class="register-title">
+      <span>ENTRY / {{ entryNumber(index) }}</span>
+      <h3>{{ tree.title }}</h3>
+    </div>
+    <p class="register-description">{{ tree.description || 'No description provided.' }}</p>
+    <span class="register-visibility">{{ tree.visibility === 'PRIVATE' ? 'PRIVATE' : 'PUBLIC' }}</span>
+    <div class="skill-tree-actions" aria-label="SkillTree actions">
+      <a class="row-action" [routerLink]="['/main/myclass/skill-trees', tree.id]">Open</a>
+      <button class="row-action" type="button" (click)="editRequested.emit(tree)">Edit</button>
+      <button class="row-action row-action--delete" type="button" (click)="deleteRequested.emit(tree)">Delete</button>
+    </div>
+  </article>
+</div>

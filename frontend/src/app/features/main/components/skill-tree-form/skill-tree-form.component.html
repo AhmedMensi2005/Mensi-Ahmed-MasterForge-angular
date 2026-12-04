@@ -1,0 +1,37 @@
+<dialog #formDialog class="skill-tree-dialog" aria-labelledby="skill-tree-form-title" (click)="onDialogClick($event)" (cancel)="onDialogCancel($event)" (close)="closed.emit()">
+  <header class="dialog-heading">
+    <div>
+      <p class="section-label">{{ mode === 'create' ? 'NEW LEARNING PATH' : 'EDIT LEARNING PATH' }}</p>
+      <h2 id="skill-tree-form-title">{{ mode === 'create' ? 'Create SkillTree' : 'Edit SkillTree' }}</h2>
+    </div>
+    <button class="close-button" type="button" aria-label="Close dialog" [disabled]="saving" (click)="closeDialog()">×</button>
+  </header>
+
+  <form [formGroup]="form" (ngSubmit)="submitForm()" novalidate>
+    <label for="skill-tree-title">Title</label>
+    <input id="skill-tree-title" type="text" formControlName="title" maxlength="150" autocomplete="off" placeholder="e.g. Frontend Foundations" />
+    <small class="field-error" *ngIf="form.controls.title.invalid && (form.controls.title.touched || attemptedSubmit())">
+      <ng-container *ngIf="form.controls.title.hasError('required') || form.controls.title.hasError('pattern')">Enter a title.</ng-container>
+      <ng-container *ngIf="form.controls.title.hasError('maxlength')">Use 150 characters or fewer.</ng-container>
+    </small>
+
+    <label for="skill-tree-description">Description <span>Optional</span></label>
+    <textarea id="skill-tree-description" rows="4" formControlName="description" maxlength="5000" placeholder="Describe what this learning path covers."></textarea>
+    <small class="field-error" *ngIf="form.controls.description.hasError('maxlength') && (form.controls.description.touched || attemptedSubmit())">Use 5,000 characters or fewer.</small>
+
+    <label for="skill-tree-visibility">Visibility</label>
+    <select id="skill-tree-visibility" formControlName="visibility">
+      <option value="PRIVATE">Private</option>
+      <option value="PUBLIC">Public</option>
+    </select>
+
+    <p class="form-error" *ngIf="error" role="alert">{{ error }}</p>
+
+    <footer class="dialog-actions">
+      <button class="secondary-button" type="button" [disabled]="saving" (click)="closeDialog()">Cancel</button>
+      <button class="primary-button" type="submit" [disabled]="saving">
+        {{ saving ? (mode === 'create' ? 'Creating…' : 'Saving…') : (mode === 'create' ? 'Create SkillTree' : 'Save changes') }}
+      </button>
+    </footer>
+  </form>
+</dialog>

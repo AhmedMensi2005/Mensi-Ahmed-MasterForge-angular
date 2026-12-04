@@ -3,7 +3,7 @@ import { computed, inject, Injectable, signal } from '@angular/core';
 import { catchError, Observable, tap, throwError } from 'rxjs';
 import { ApiService } from './api.service';
 import { AuthTokenStorageService } from './auth-token-storage.service';
-import { AuthResponse, LoginRequest, RegisterRequest, UserProfile } from './auth.models';
+import { AuthResponse, LoginRequest, RegisterRequest, UserProfile } from '../models/auth.model';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {

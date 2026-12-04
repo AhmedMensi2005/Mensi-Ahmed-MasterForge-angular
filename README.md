@@ -44,8 +44,20 @@ it still has members or MasterTrees.
 
 Skills are managed under `/api/mastertrees/{masterTreeId}/skills`; roadmap
 positions are unique per tree, and at most one final mastery skill can be set.
-The final mastery skill must occupy the last position. Prerequisite rules are
-handled in the subsequent backend stage.
+The final mastery skill must occupy the last position. Prerequisite links use
+`GET /api/skills/{skillId}/prerequisites` to list requirements,
+`GET /api/skills/{skillId}/dependents` to list skills that require it, and
+`POST` or `DELETE /api/skills/{skillId}/prerequisites/{prerequisiteSkillId}`
+to add or remove a link. Here, `skillId` depends on
+`prerequisiteSkillId`. Only the class owner can change links. The backend
+rejects duplicate, cross-tree, self-referential, and circular links. If a final
+skill is set, every roadmap skill must be reachable through its prerequisite
+chain, and the final skill cannot be a prerequisite of another skill. See
+Swagger for path parameters and response schemas.
+
+Deleting a skill transfers its prerequisites to each direct dependent, avoiding
+duplicate links, before removing the skill. The owner can delete a roadmap skill
+without first editing its prerequisite relationships.
 
 ## VS Code development
 

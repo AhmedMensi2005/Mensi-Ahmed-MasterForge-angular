@@ -2,6 +2,7 @@ package com.masterforge.controller;
 
 import com.masterforge.dto.request.SkillRequest;
 import com.masterforge.dto.response.SkillResponse;
+import com.masterforge.dto.response.SkillPrerequisiteResponse;
 import com.masterforge.service.SkillService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -80,12 +81,59 @@ public class SkillController {
 
     @DeleteMapping("/skills/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @Operation(summary = "Delete a skill", description = "Only the class owner can delete the skill.")
+    @Operation(summary = "Delete a skill", description = "Only the class owner can delete the skill. Its dependents inherit its prerequisites before links to the deleted skill are removed.")
     @ApiResponses({@ApiResponse(responseCode = "204", description = "Skill deleted."),
         @ApiResponse(responseCode = "403", description = "Only the class owner can manage skills."),
-        @ApiResponse(responseCode = "404", description = "Skill not found."),
-        @ApiResponse(responseCode = "409", description = "The skill is referenced by a prerequisite or learning record.")})
+        @ApiResponse(responseCode = "404", description = "Skill not found.")})
     public void delete(@Parameter(description = "Skill ID") @PathVariable Long id, Authentication auth) {
         service.delete(id, auth.getName());
+    }
+
+    @GetMapping("/skills/{skillId}/prerequisites")
+    @Operation(summary = "List skill prerequisites", description = "Lists the skills that must be completed before this skill.")
+    @ApiResponses({@ApiResponse(responseCode = "200", description = "Page of prerequisite skills."),
+        @ApiResponse(responseCode = "403", description = "The MasterTree is not accessible."),
+        @ApiResponse(responseCode = "404", description = "Skill not found.")})
+    public Page<SkillResponse> listPrerequisites(@Parameter(description = "Skill ID") @PathVariable Long skillId,
+            Authentication auth, @ParameterObject @PageableDefault(size = 50) Pageable pageable) {
+        return service.listPrerequisites(skillId, auth.getName(), pageable);
+    }
+
+    @GetMapping("/skills/{skillId}/dependents")
+    @Operation(summary = "List dependent skills", description = "Lists skills that require this skill as a prerequisite.")
+    @ApiResponses({@ApiResponse(responseCode = "200", description = "Page of dependent skills."),
+        @ApiResponse(responseCode = "403", description = "The MasterTree is not accessible."),
+        @ApiResponse(responseCode = "404", description = "Skill not found.")})
+    public Page<SkillResponse> listDependents(@Parameter(description = "Skill ID") @PathVariable Long skillId,
+            Authentication auth, @ParameterObject @PageableDefault(size = 50) Pageable pageable) {
+        return service.listDependents(skillId, auth.getName(), pageable);
+    }
+
+    @PostMapping("/skills/{skillId}/prerequisites/{prerequisiteSkillId}")
+    @ResponseStatus(HttpStatus.CREATED)
+    @Operation(summary = "Add a prerequisite", description = "Adds a same-MasterTree prerequisite, rejecting duplicates, cycles, and invalid final-skill dependencies.")
+    @ApiResponses({@ApiResponse(responseCode = "201", description = "Prerequisite link created."),
+        @ApiResponse(responseCode = "403", description = "Only the class owner can edit prerequisites."),
+        @ApiResponse(responseCode = "404", description = "A skill was not found."),
+        @ApiResponse(responseCode = "409", description = "The link is duplicate, cross-tree, circular, or violates final-skill rules.")})
+    public SkillPrerequisiteResponse addPrerequisite(
+            @Parameter(description = "Skill that depends on the prerequisite") @PathVariable Long skillId,
+            @Parameter(description = "Skill required first") @PathVariable Long prerequisiteSkillId,
+            Authentication auth) {
+        return service.addPrerequisite(skillId, prerequisiteSkillId, auth.getName());
+    }
+
+    @DeleteMapping("/skills/{skillId}/prerequisites/{prerequisiteSkillId}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @Operation(summary = "Remove a prerequisite", description = "Removes a prerequisite link unless doing so would leave a skill outside the final roadmap path.")
+    @ApiResponses({@ApiResponse(responseCode = "204", description = "Prerequisite link removed."),
+        @ApiResponse(responseCode = "403", description = "Only the class owner can edit prerequisites."),
+        @ApiResponse(responseCode = "404", description = "Prerequisite link or skill not found."),
+        @ApiResponse(responseCode = "409", description = "Removal would make the final roadmap invalid.")})
+    public void removePrerequisite(
+            @Parameter(description = "Skill that depends on the prerequisite") @PathVariable Long skillId,
+            @Parameter(description = "Skill required first") @PathVariable Long prerequisiteSkillId,
+            Authentication auth) {
+        service.removePrerequisite(skillId, prerequisiteSkillId, auth.getName());
     }
 }

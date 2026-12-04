@@ -13,7 +13,7 @@ as responsible; set deadlines only when an actual deadline is agreed.
 | MF-03 | Define database model and migrations | Model users/roles, classes, skills/prerequisites, QCMs/attempts, XP and badges; add Flyway migrations. | Backlog |
 | MF-04 | Create Spring Boot API foundation | Maven app, environment configuration, validation, OpenAPI and health endpoint. | Backlog |
 | MF-05 | Implement class CRUD | PostgreSQL REST CRUD, validation, documented responses and tests. | Backlog |
-| MF-06 | Implement skills and prerequisite tree | Skill CRUD and prerequisite relationships; reject cycles; expose ordered path data. | Backlog |
+| MF-06 | Implement skills and prerequisite tree | Skill CRUD and prerequisite relationships; reject cycles; expose ordered path data. Backend skill/prerequisite API and roadmap deletion rewiring are implemented; full acceptance review remains pending. | En cours |
 | MF-07 | Implement QCM and attempt flows | Manage questions and attempts; validate answers; return score and completion result. | Backlog |
 | MF-08 | Implement XP and achievement rules | Award XP and badges from verified completion; cover rules with tests. | Backlog |
 | MF-09 | Implement authentication and roles | Registration/sign-in, password handling, student/professor authorization, guards and API security. | Backlog |

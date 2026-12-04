@@ -173,6 +173,10 @@ Do not invent additional entities without explaining why they are necessary.
 - Position numbers start at 1 and are unique inside a MasterTree.
 - A MasterTree can have at most one final master skill, enforced by PostgreSQL and the service.
 - The final master skill must be the skill with the highest roadmap position.
+- Prerequisite links are unique, cannot self-reference, and must stay within the same MasterTree.
+- Prerequisite graphs must remain acyclic.
+- If a final skill is designated, every skill in its MasterTree must be reachable through its prerequisite chain, and it cannot be a prerequisite of another skill.
+- Deleting a skill is not blocked by prerequisite or final-skill reachability rules. Transfer the deleted skill's prerequisites to each direct dependent (skipping duplicate links) before removing links to the deleted skill.
 - Only the owner of the containing class can create, update or delete its Skills.
 - Skills can have multiple prerequisites.
 - A Skill can have one QCM Quiz.
@@ -310,8 +314,8 @@ Every MasterTree belongs to a class and is accessible to authorized class member
 - DELETE /api/skills/{id}
 
 Skill collections are paginated and ordered by roadmap position. Final-skill
-uniqueness is enforced by a partial unique index; prerequisite structure and
-cycle validation are implemented in the later prerequisite stage.
+uniqueness is enforced by a partial unique index. Prerequisite routes are
+owner-managed and preserve an acyclic graph and final-skill reachability.
 
 ### Skill prerequisites
 
@@ -319,6 +323,13 @@ cycle validation are implemented in the later prerequisite stage.
 - GET /api/skills/{skillId}/dependents
 - POST /api/skills/{skillId}/prerequisites/{prerequisiteSkillId}
 - DELETE /api/skills/{skillId}/prerequisites/{prerequisiteSkillId}
+
+In this API, `skillId` depends on `prerequisiteSkillId`. Only the class owner
+may add or remove links. Keep links within one MasterTree, reject duplicates,
+self-links and cycles, and preserve final-skill reachability whenever a final
+skill exists. Use the SkillService for these rules; controllers should delegate
+to services. V5 enforces same-tree membership, uniqueness and no-self-links in
+PostgreSQL as a second line of defense.
 
 ### QCM exams
 
