@@ -1,7 +1,8 @@
-import { Component, signal } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs';
+import { AuthService } from './services/auth.service';
 
 @Component({
   selector: 'app-root',
@@ -9,10 +10,13 @@ import { filter } from 'rxjs';
   styleUrl: './app.component.css',
   templateUrl: './app.component.html',
 })
-export class AppComponent {
+export class AppComponent implements OnInit {
   readonly showAppShell = signal(true);
+  readonly auth = inject(AuthService);
+  private readonly router = inject(Router);
 
-  constructor(router: Router) {
+  constructor() {
+    const router = this.router;
     this.showAppShell.set(!router.url.startsWith('/auth'));
     router.events
       .pipe(
@@ -24,4 +28,12 @@ export class AppComponent {
       });
   }
 
+  ngOnInit(): void {
+    this.auth.restoreSession();
+  }
+
+  signOut(): void {
+    this.auth.logout();
+    void this.router.navigateByUrl('/auth/login');
+  }
 }

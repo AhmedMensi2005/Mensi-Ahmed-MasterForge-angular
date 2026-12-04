@@ -1,1 +1,1 @@
-﻿package com.masterforge.dto;
+package com.masterforge.dto;

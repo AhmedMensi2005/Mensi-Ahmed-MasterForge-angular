@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { AuthService } from '../../../../services/auth.service';
 
 interface ProfileStatistic {
   label: string;
@@ -13,6 +14,7 @@ interface ProfileStatistic {
   styleUrl: './profile-page.component.css',
 })
 export class ProfilePageComponent {
+  readonly auth = inject(AuthService);
   readonly statistics: ProfileStatistic[] = [
     { label: 'SKILLS IN PROGRESS', value: '02', detail: 'Keep building your momentum' },
     { label: 'SKILLS COMPLETED', value: '01', detail: 'Your progress, one step at a time' },

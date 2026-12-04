@@ -4,11 +4,19 @@
     <h1>Profile</h1>
     <p>Your learning identity and a snapshot of what you’ve built so far.</p>
   </header>
-  <section class="profile-card" aria-label="Student profile">
-    <div class="profile-avatar" aria-hidden="true">AM</div>
-    <div class="profile-main"><p class="eyebrow">STUDENT PROFILE</p><h2>Alex Morgan</h2><p>alex.morgan@example.com</p><span class="member-pill"><i aria-hidden="true"></i> Active student</span></div>
-    <div class="profile-since"><span>MEMBER SINCE</span><strong>September 2025</strong></div>
-  </section>
+  <ng-container *ngIf="auth.currentUser() as user; else profileUnavailable">
+    <section class="profile-card" aria-label="Student profile">
+      <div class="profile-avatar" aria-hidden="true">{{ auth.initials() }}</div>
+      <div class="profile-main"><p class="eyebrow">STUDENT PROFILE</p><h2>{{ auth.displayName() }}</h2><p>{{ user.email }}</p><span class="member-pill"><i aria-hidden="true"></i> Signed in</span></div>
+      <div class="profile-since"><span>MEMBER SINCE</span><strong>{{ user.createdAt | date:'MMMM y' }}</strong></div>
+    </section>
+  </ng-container>
+  <ng-template #profileUnavailable>
+    <aside class="profile-note" role="status">
+      <span class="note-mark" aria-hidden="true">i</span>
+      <p>{{ auth.isAuthenticated() ? 'Loading your profile…' : 'Sign in to view your profile.' }} <a *ngIf="!auth.isAuthenticated()" routerLink="/auth/login">Sign in</a></p>
+    </aside>
+  </ng-template>
   <section class="profile-stats" aria-label="Learning statistics">
     <article *ngFor="let statistic of statistics"><span>{{ statistic.label }}</span><strong>{{ statistic.value }}</strong><small>{{ statistic.detail }}</small></article>
   </section>

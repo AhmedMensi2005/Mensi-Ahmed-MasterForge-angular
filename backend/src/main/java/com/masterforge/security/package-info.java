@@ -1,1 +1,1 @@
-﻿package com.masterforge.security;
+package com.masterforge.security;

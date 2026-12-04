@@ -7,15 +7,21 @@
     <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
       <label *ngIf="mode() === 'register'" for="name">Name</label>
       <input *ngIf="mode() === 'register'" id="name" type="text" formControlName="name" autocomplete="name" placeholder="Your name" />
-      <small class="field-error" *ngIf="mode() === 'register' && form.controls.name.touched && form.controls.name.invalid">Enter at least 2 characters.</small>
+      <small class="field-error" *ngIf="mode() === 'register' && form.controls.name.touched && form.controls.name.invalid">Enter a name (up to 100 characters).</small>
+      <label *ngIf="mode() === 'register'" for="lastName">Last name</label>
+      <input *ngIf="mode() === 'register'" id="lastName" type="text" formControlName="lastName" autocomplete="family-name" placeholder="Your last name" />
+      <small class="field-error" *ngIf="mode() === 'register' && form.controls.lastName.touched && form.controls.lastName.invalid">Enter a last name (up to 100 characters).</small>
+      <label *ngIf="mode() === 'register'" for="username">Username</label>
+      <input *ngIf="mode() === 'register'" id="username" type="text" formControlName="username" autocomplete="username" placeholder="3–50 letters, numbers, dots, underscores or hyphens" />
+      <small class="field-error" *ngIf="mode() === 'register' && form.controls.username.touched && form.controls.username.invalid">Use 3–50 letters, numbers, dots, underscores or hyphens.</small>
       <label for="email">Email</label>
       <input id="email" type="email" formControlName="email" autocomplete="email" placeholder="you@example.com" />
       <small class="field-error" *ngIf="form.controls.email.touched && form.controls.email.invalid">Enter a valid email address.</small>
       <label for="password">Password</label>
       <input id="password" type="password" formControlName="password" [attr.autocomplete]="mode() === 'login' ? 'current-password' : 'new-password'" placeholder="At least 8 characters" />
       <small class="field-error" *ngIf="form.controls.password.touched && form.controls.password.invalid">Use at least 8 characters.</small>
-      <button class="primary-button" type="submit">{{ mode() === 'login' ? 'Sign in' : 'Create account' }}</button>
-      <p class="notice" *ngIf="submitted()">{{ form.invalid ? 'Check the highlighted fields to continue.' : 'Authentication will be connected to the API in a later feature.' }}</p>
+      <button class="primary-button" type="submit" [disabled]="loading()">{{ loading() ? 'Please wait…' : mode() === 'login' ? 'Sign in' : 'Create account' }}</button>
+      <p class="notice notice--error" *ngIf="requestError()" role="alert">{{ requestError() }}</p>
     </form>
     <p class="switch-mode" *ngIf="mode() === 'login'">New to MasterForge? <a routerLink="/auth/register">Create an account</a></p>
     <p class="switch-mode" *ngIf="mode() === 'register'">Already registered? <a routerLink="/auth/login">Sign in</a></p>

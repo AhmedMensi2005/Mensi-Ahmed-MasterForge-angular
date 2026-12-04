@@ -1,1 +1,1 @@
-﻿package com.masterforge.dto.response;
+package com.masterforge.dto.response;

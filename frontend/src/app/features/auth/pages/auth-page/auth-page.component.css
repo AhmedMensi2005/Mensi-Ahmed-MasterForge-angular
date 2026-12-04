@@ -11,7 +11,9 @@ input:focus { outline: 2px solid var(--mf-graphite); outline-offset: 1px; border
 .field-error { color: #a33e34; }
 .primary-button { margin-top: 8px; padding: 12px; border: 0; background: var(--mf-graphite); color: var(--mf-electric-lime); font: inherit; font-weight: 700; cursor: pointer; }
 .primary-button:hover { background: var(--mf-dark-surface); }
+.primary-button:disabled { opacity: .65; cursor: wait; }
 .notice { margin: 4px 0 0; color: var(--mf-secondary-grey); font-size: 12px; }
+.notice--error { color: #a33e34; }
 .switch-mode { margin: 22px 0 0; font-size: 13px; }
 a { color: #53672d; }
 @media (max-width: 520px) { .auth-shell { padding: 22px; }.auth-panel { margin-top: 6vh; padding: 26px 22px; } }

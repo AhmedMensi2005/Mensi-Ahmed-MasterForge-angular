@@ -1,1 +1,1 @@
-﻿package com.masterforge.exception;
+package com.masterforge.exception;

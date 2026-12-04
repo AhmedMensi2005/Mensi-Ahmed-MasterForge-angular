@@ -20,7 +20,13 @@ Open `http://localhost:4200`.
 - `/main/classes` — joined classes.
 - `/main/profile` — profile.
 - `/main/suggestions` — preview and select the General Master skill-card style.
-- `/auth/login` and `/auth/register` — form validation previews. Authentication is not connected to the API yet.
+- `/auth/login` and `/auth/register` — login and registration forms connected to the backend API.
+
+## Authentication API
+
+The login and registration pages call `POST /api/auth/login` and `POST /api/auth/register`. The returned bearer token is kept in `sessionStorage`; the auth interceptor sends it to `GET /api/auth/me` to restore the current profile and populate the navbar/profile page. Signing out clears the token.
+
+For local development, `npm start` proxies `/api` to `http://localhost:8080` using `proxy.conf.json`. The production Nginx configuration proxies `/api` to the backend container.
 
 ## Build and tests
 

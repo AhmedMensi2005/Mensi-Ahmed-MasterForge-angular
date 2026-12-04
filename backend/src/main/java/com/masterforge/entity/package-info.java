@@ -1,1 +1,1 @@
-﻿package com.masterforge.entity;
+package com.masterforge.entity;

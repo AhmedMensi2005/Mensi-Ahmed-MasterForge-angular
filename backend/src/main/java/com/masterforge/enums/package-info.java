@@ -1,1 +1,1 @@
-﻿package com.masterforge.enums;
+package com.masterforge.enums;

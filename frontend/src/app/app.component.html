@@ -7,10 +7,13 @@
     <a routerLink="/main/classes" routerLinkActive="active">Classes</a>
     <a routerLink="/main/profile" routerLinkActive="active">Profile</a>
   </nav>
-  <a class="account-chip" routerLink="/main/profile" aria-label="Alex Morgan profile, signed in">
-    <span class="account-avatar" aria-hidden="true">AM</span>
-    <span class="account-copy"><strong>Alex Morgan</strong><small><i class="status-dot" aria-hidden="true"></i>Signed in</small></span>
+  <a class="account-chip" *ngIf="auth.currentUser() as user" routerLink="/main/profile" [attr.aria-label]="user.name + ' ' + user.lastName + ' profile, signed in'">
+    <span class="account-avatar" aria-hidden="true">{{ auth.initials() }}</span>
+    <span class="account-copy"><strong>{{ auth.displayName() }}</strong><small><i class="status-dot" aria-hidden="true"></i>Signed in</small></span>
   </a>
+  <span class="account-loading" *ngIf="auth.isAuthenticated() && !auth.currentUser()" aria-live="polite">Loading profile…</span>
+  <a class="sign-in-link" *ngIf="!auth.isAuthenticated()" routerLink="/auth/login">Sign in</a>
+  <button class="sign-out-button" *ngIf="auth.isAuthenticated()" type="button" (click)="signOut()">Sign out</button>
 </header>
 <main class="app-main" [class.app-main--bare]="!showAppShell()"><router-outlet></router-outlet></main>
 <footer class="site-footer" *ngIf="showAppShell()"><span>MASTERFORGE</span><span>Learn with intent. Build with proof.</span></footer>

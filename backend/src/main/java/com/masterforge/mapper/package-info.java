@@ -1,1 +1,1 @@
-﻿package com.masterforge.mapper;
+package com.masterforge.mapper;
