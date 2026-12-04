@@ -1,0 +1,6 @@
+<button class="skill-card" type="button" [class.skill-card--locked]="status === 'locked'" (click)="open.emit(title)">
+  <span class="skill-card__topline"><span class="skill-card__state">{{ status.replace('-', ' ') }}</span><span>{{ xp }} XP</span></span>
+  <strong>{{ title }}</strong>
+  <span class="skill-card__description">{{ description }}</span>
+  <span class="skill-card__action">{{ status === 'locked' ? 'Complete prerequisites' : 'View skill' }}</span>
+</button>

@@ -1,0 +1,9 @@
+.skill-card { display: grid; gap: .65rem; width: 100%; min-height: 10.5rem; padding: 1rem; border: 1px solid #c8d5d2; border-radius: .5rem; background: #fff; color: #24383e; text-align: left; cursor: pointer; }
+.skill-card:hover { border-color: #53736a; background: #f7faf8; }
+.skill-card:focus-visible { outline: 3px solid #3d7590; outline-offset: 3px; }
+.skill-card__topline { display: flex; justify-content: space-between; gap: 1rem; color: #596c70; font-size: .72rem; }
+.skill-card__state { color: #3d6c5f; font-weight: 700; text-transform: capitalize; }
+.skill-card strong { font-size: 1rem; }
+.skill-card__description { color: #58666b; font-size: .84rem; line-height: 1.45; }
+.skill-card__action { color: #376b7e; font-size: .78rem; font-weight: 700; }
+.skill-card--locked { border-style: dashed; color: #647276; background: #f5f7f7; }

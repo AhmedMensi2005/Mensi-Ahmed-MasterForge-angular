@@ -1,0 +1,8 @@
+.badge { display: flex; align-items: center; gap: .75rem; min-width: 13rem; padding: .7rem .85rem; border: 1px solid #c6a65b; border-radius: .45rem; background: #fffdf5; color: #26333a; }
+.badge__seal { display: grid; place-items: center; width: 2rem; height: 2rem; flex: 0 0 auto; border: 1px solid #b9994f; border-radius: 50%; color: #5e5537; font-weight: 700; }
+.badge__copy { display: grid; gap: .15rem; }
+.badge__copy strong { font-size: .86rem; }
+.badge__copy span { color: #58666b; font-size: .75rem; }
+.badge--locked { border-color: #cdd5d6; background: #f3f6f5; color: #667478; }
+.badge--locked .badge__seal { border-color: #aab7b8; color: #6a797d; }
+.badge--rare { border-color: #6b8c82; background: #f1f7f4; }

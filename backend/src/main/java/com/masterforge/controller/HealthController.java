@@ -1,4 +1,4 @@
-package com.masterforge.health;
+package com.masterforge.controller;
 
 import java.util.Map;
 import org.springframework.web.bind.annotation.GetMapping;

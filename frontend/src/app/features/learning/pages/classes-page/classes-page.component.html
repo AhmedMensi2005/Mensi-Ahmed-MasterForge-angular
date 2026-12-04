@@ -1,0 +1,22 @@
+<div class="mf-page section-page">
+  <header class="page-intro">
+    <p class="eyebrow">YOUR LEARNING SPACE <span>/</span> COMMUNITY</p>
+    <h1>Classes</h1>
+    <p>Learn alongside your classmates and keep track of each shared journey.</p>
+  </header>
+  <section aria-labelledby="joined-classes-heading">
+    <div class="section-heading">
+      <div><p class="eyebrow">CURRENT ENROLLMENTS</p><h2 id="joined-classes-heading">Joined classes</h2></div>
+      <span class="section-count">{{ classes.length }} ACTIVE</span>
+    </div>
+    <div class="class-grid">
+      <article class="class-card" *ngFor="let classItem of classes">
+        <div class="class-card__top"><span>{{ classItem.code }}</span><span class="class-status"><i aria-hidden="true"></i> In progress</span></div>
+        <div><h3>{{ classItem.name }}</h3><p>{{ classItem.teacher }}</p></div>
+        <div class="class-card__bottom"><span>{{ classItem.learners }} learners</span><span>{{ classItem.progress }}% complete</span></div>
+        <div class="class-track" role="progressbar" [attr.aria-label]="classItem.name + ' completion'" aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="classItem.progress"><span [style.width.%]="classItem.progress"></span></div>
+      </article>
+    </div>
+    <p class="empty-hint">Your teacher’s class will appear here when you join with an invitation.</p>
+  </section>
+</div>

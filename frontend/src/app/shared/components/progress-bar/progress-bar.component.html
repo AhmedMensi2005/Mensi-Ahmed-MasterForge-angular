@@ -1,0 +1,4 @@
+<div class="progress">
+  <div class="progress__heading"><span>{{ label }}</span><strong>{{ percentage }}%</strong></div>
+  <progress [attr.aria-label]="label" [max]="total" [value]="current">{{ percentage }}%</progress>
+</div>

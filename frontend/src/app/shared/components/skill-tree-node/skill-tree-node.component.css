@@ -1,0 +1,10 @@
+.tree-node { display: grid; justify-items: center; gap: .35rem; width: 9.5rem; min-height: 6.4rem; padding: .8rem; border: 1.5px solid #53736a; border-radius: 1rem; background: #fff; color: #293d42; cursor: pointer; }
+.tree-node:focus-visible { outline: 3px solid #34738d; outline-offset: 3px; }
+.tree-node__step { display: grid; place-items: center; width: 1.35rem; height: 1.35rem; border-radius: 50%; background: #e5efea; color: #355d50; font-size: .68rem; font-weight: 700; }
+.tree-node strong { font-size: .84rem; }
+.tree-node__status { color: #596c70; font-size: .7rem; text-transform: capitalize; }
+.tree-node--done { border-color: #5574a5; background: #f2f5fa; }
+.tree-node--locked { border-style: dashed; border-color: #b9c4c6; color: #68777a; background: #f5f7f7; }
+.tree-node--badge { border-radius: 50%; border-width: 2px; border-color: #b9994f; background: #fffdf5; }
+.tree-node--badge .tree-node__step { background: #f2e7c7; color: #695a35; }
+.tree-node:disabled { cursor: not-allowed; }

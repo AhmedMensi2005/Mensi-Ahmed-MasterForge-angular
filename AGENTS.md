@@ -1,8 +1,7 @@
 # MasterForge — Project Instructions
 
 ## Project
-MasterForge is an individual university project: a gamified learning
-platform based on skill trees, QCMs, XP, badges and verified skills.
+**MasterForge** est une plateforme d’apprentissage gamifiée qui permet aux étudiants de développer et valider leurs compétences à travers des parcours interactifs sous forme d’arbres de compétences. Grâce à des QCM, les étudiants débloquent de nouvelles compétences, gagnent des points XP et obtiennent des badges selon leurs performances. Les enseignants peuvent créer des classes, organiser les parcours d’apprentissage et suivre la progression des étudiants à travers des tableaux de bord. La plateforme permet également d’exporter les compétences validées dans un CV.
 
 ## Stack
 - Frontend: Angular (use NgModules, not standalone components).
@@ -130,8 +129,6 @@ Verify the complete deployment before considering it finished.
 
 ## 6. Git and GitHub Rules
 
-Repository:
-- Use the university GitHub organization: https://github.com/Angluar-ICE4
 - Repository naming convention: nom-prenom-projet-angular.
 - Add the professor as a repository collaborator.
 

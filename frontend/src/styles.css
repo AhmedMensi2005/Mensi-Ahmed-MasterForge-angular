@@ -1,1 +1,26 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  color-scheme: light;
+  --mf-graphite: #171A1C;
+  --mf-dark-surface: #292F32;
+  --mf-secondary-grey: #596368;
+  --mf-electric-lime: #C5F467;
+  --mf-off-white: #F2F4EF;
+  --mf-paper: #ffffff;
+  --mf-line: #d6dad4;
+  --mf-font-display: 'Space Grotesk', sans-serif;
+  --mf-font-body: 'Inter', sans-serif;
+  --mf-content-width: 1240px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { min-width: 320px; background: var(--mf-off-white); }
+body { margin: 0; color: var(--mf-graphite); background: var(--mf-off-white); font: 15px/1.5 var(--mf-font-body); }
+button, input, select, textarea { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+a { color: inherit; }
+img, svg { display: block; max-width: 100%; }
+:focus-visible { outline: 3px solid var(--mf-electric-lime); outline-offset: 3px; }
+::selection { color: var(--mf-graphite); background: var(--mf-electric-lime); }
+
+.mf-page { width: min(var(--mf-content-width), 100% - 48px); margin: 0 auto; }
+.mf-display { font-family: var(--mf-font-display); }

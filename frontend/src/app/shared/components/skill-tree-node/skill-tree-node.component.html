@@ -1,0 +1,5 @@
+<button class="tree-node" type="button" [class.tree-node--locked]="status === 'locked'" [class.tree-node--done]="status === 'completed'" [class.tree-node--badge]="kind === 'badge'" [disabled]="status === 'locked'" (click)="selected.emit(title)">
+  <span class="tree-node__step">{{ step }}</span>
+  <strong>{{ title }}</strong>
+  <span class="tree-node__status">{{ kind === 'badge' ? (status === 'completed' ? 'Earned' : 'Badge reward') : status.replace('-', ' ') }}</span>
+</button>
