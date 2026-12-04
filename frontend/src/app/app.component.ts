@@ -23,4 +23,5 @@ export class AppComponent {
         this.showAppShell.set(!event.urlAfterRedirects.startsWith('/auth'));
       });
   }
+
 }
