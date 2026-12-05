@@ -1,7 +1,7 @@
 import { Component, DestroyRef, EventEmitter, Input, OnInit, Output, inject, signal } from '@angular/core';
 import { AbstractControl, FormArray, FormControl, FormGroup, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { CreateQuizRequest, QuizOptionResponse, QuizResponse } from '../../../main/models/quiz.model';
+import { CreateQuizRequest, QuizOptionResponse, QuizResponse } from '../../models/quiz.model';
 
 type QuestionControls = {
   content: FormControl<string>;
@@ -28,6 +28,9 @@ const atLeastOneCorrectOption: ValidatorFn = (control: AbstractControl): Validat
     ? null
     : { noCorrectOption: true };
 };
+
+const atLeastOneQuestion: ValidatorFn = (control: AbstractControl): ValidationErrors | null =>
+  control instanceof FormArray && control.length > 0 ? null : { noQuestions: true };
 
 @Component({
   selector: 'app-qcm-test-form',
@@ -59,7 +62,7 @@ export class QcmTestFormComponent implements OnInit {
       nonNullable: true,
       validators: [Validators.maxLength(5000)],
     }),
-    questions: new FormArray<FormGroup<QuestionControls>>([], Validators.minLength(1)),
+    questions: new FormArray<FormGroup<QuestionControls>>([], atLeastOneQuestion),
   });
 
   constructor() {

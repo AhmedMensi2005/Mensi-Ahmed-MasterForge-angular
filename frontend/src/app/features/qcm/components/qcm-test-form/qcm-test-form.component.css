@@ -21,11 +21,12 @@
 .option-row { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: start; gap: 8px; }
 .option-number { display: grid; width: 22px; height: 22px; place-items: center; background: #e9eddf; color: var(--mf-graphite); font-size: 9px; font-weight: 600; }
 .option-field { display: grid; gap: 4px; }
-.correct-option { display: inline-flex; align-items: center; gap: 5px; min-height: 38px; color: var(--mf-secondary-grey); font-size: 9px; cursor: pointer; }
+.correct-option { display: inline-flex; align-items: center; gap: 5px; min-height: 38px; padding: 0 8px; border: 1px solid transparent; color: var(--mf-secondary-grey); font-size: 9px; cursor: pointer; }
+.correct-option-selected { border-color: var(--mf-graphite); background: var(--mf-electric-lime); color: var(--mf-graphite); }
 .correct-option input { width: 15px; min-height: 15px; margin: 0; padding: 0; accent-color: var(--mf-graphite); }
 .form-status { margin: 4px 0 0; color: #36531a; font-size: 10px; }
 .form-actions { justify-content: flex-end; margin-top: 8px; padding-top: 14px; border-top: 1px solid var(--mf-line); }
 .form-actions button { min-height: 38px; padding: 0 13px; border: 1px solid var(--mf-graphite); background: transparent; color: var(--mf-graphite); font: 600 10px var(--mf-font-body); cursor: pointer; }
 .form-actions .review-button { background: var(--mf-electric-lime); }
 .form-actions button:disabled, .close-button:disabled, .add-question:disabled, .remove-question:disabled { cursor: wait; opacity: .6; }
-@media (max-width: 620px) { .qcm-form { padding: 15px; }.form-heading, .section-heading { align-items: flex-start; }.section-heading { flex-direction: column; }.add-question { width: 100%; }.form-actions button { flex: 1; } }
+@media (max-width: 620px) { .qcm-form { padding: 15px; }.form-heading, .section-heading { align-items: flex-start; }.section-heading { flex-direction: column; }.add-question { width: 100%; }.option-row { grid-template-columns: 24px minmax(0, 1fr); }.correct-option { grid-column: 2; justify-self: start; min-height: 32px; }.form-actions button { flex: 1; } }

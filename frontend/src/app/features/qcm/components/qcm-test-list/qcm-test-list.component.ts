@@ -4,7 +4,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { finalize } from 'rxjs';
 import { ApiService } from '../../../../core/services/api.service';
 import { TestService } from '../../../../core/services/test.service';
-import { QuizResponse } from '../../../main/models/quiz.model';
+import { QuizResponse } from '../../models/quiz.model';
 
 @Component({
   selector: 'app-qcm-test-list',

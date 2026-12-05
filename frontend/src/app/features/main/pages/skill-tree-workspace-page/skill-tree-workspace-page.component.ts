@@ -6,7 +6,7 @@ import { finalize } from 'rxjs';
 import { ApiService } from '../../../../core/services/api.service';
 import { TestService } from '../../../../core/services/test.service';
 import { MasterTreeResponse } from '../../models/master-tree.model';
-import { CreateQuizRequest, QuizResponse } from '../../models/quiz.model';
+import { CreateQuizRequest, QuizResponse } from '../../../qcm/models/quiz.model';
 import { SkillPrerequisiteLink, SkillRequest, SkillResponse } from '../../models/skill.model';
 import { MyClassService } from '../../services/my-class.service';
 import { SkillService } from '../../services/skill.service';

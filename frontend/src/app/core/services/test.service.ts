@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { ApiService } from './api.service';
-import { CreateQuizRequest, QuizResponse } from '../../features/main/models/quiz.model';
+import { CreateQuizRequest, QuizResponse } from '../../features/qcm/models/quiz.model';
 
 @Injectable({ providedIn: 'root' })
 export class TestService {

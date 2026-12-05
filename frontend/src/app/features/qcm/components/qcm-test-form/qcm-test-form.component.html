@@ -30,7 +30,7 @@
       <button type="button" class="add-question" [disabled]="saving" (click)="addQuestion()">Add question</button>
     </div>
 
-    <p *ngIf="reviewAttempted() && questions.hasError('minlength')" class="field-error" role="alert">
+    <p *ngIf="reviewAttempted() && questions.hasError('noQuestions')" class="field-error" role="alert">
       Add at least one question to the test.
     </p>
 
@@ -43,11 +43,18 @@
       </div>
 
       <label class="field-label" [for]="'question-' + questionIndex">Question text</label>
-      <textarea [id]="'question-' + questionIndex" formControlName="content" rows="2" [readOnly]="saving"></textarea>
-      <p *ngIf="question.controls.content.hasError('required') && (question.controls.content.touched || reviewAttempted())" class="field-error" role="alert">
+      <textarea
+        [id]="'question-' + questionIndex"
+        formControlName="content"
+        rows="2"
+        [readOnly]="saving"
+        [attr.aria-invalid]="question.controls.content.invalid && (question.controls.content.touched || reviewAttempted()) ? 'true' : null"
+        [attr.aria-describedby]="question.controls.content.invalid && (question.controls.content.touched || reviewAttempted()) ? 'question-error-' + questionIndex : null"
+      ></textarea>
+      <p *ngIf="question.controls.content.hasError('required') && (question.controls.content.touched || reviewAttempted())" [id]="'question-error-' + questionIndex" class="field-error" role="alert">
         Enter the question text.
       </p>
-      <p *ngIf="question.controls.content.hasError('maxlength') && question.controls.content.touched" class="field-error" role="alert">
+      <p *ngIf="question.controls.content.hasError('maxlength') && question.controls.content.touched" [id]="'question-error-' + questionIndex" class="field-error" role="alert">
         The question cannot exceed 5,000 characters.
       </p>
 
@@ -60,7 +67,7 @@
               type="text"
               formControlName="content"
               [readOnly]="saving"
-              [attr.aria-label]="'Question ' + (questionIndex + 1) + ', option ' + (optionIndex + 1)"
+              [attr.aria-label]="'Question ' + (questionIndex + 1) + ', option ' + (optionIndex + 1) + ' text'"
             />
             <p *ngIf="option.controls.content.hasError('required') && (option.controls.content.touched || reviewAttempted())" class="field-error" role="alert">
               Enter option {{ optionIndex + 1 }}.
@@ -69,9 +76,14 @@
               An option cannot exceed 1,000 characters.
             </p>
           </div>
-          <label class="correct-option">
-            <input type="checkbox" formControlName="isCorrect" [disabled]="saving" />
-            <span>Correct</span>
+          <label class="correct-option" [class.correct-option-selected]="option.controls.isCorrect.value">
+            <input
+              type="checkbox"
+              formControlName="isCorrect"
+              [disabled]="saving"
+              [attr.aria-label]="'Mark option ' + (optionIndex + 1) + ' for question ' + (questionIndex + 1) + ' as correct'"
+            />
+            <span>Correct answer</span>
           </label>
         </div>
       </fieldset>
@@ -82,7 +94,7 @@
   </section>
 
   <p *ngIf="formReady()" class="form-status" role="status">
-    The test is valid and ready to create.
+    {{ mode === 'edit' ? 'The test is valid and ready to update.' : 'The test is valid and ready to create.' }}
   </p>
   <footer class="form-actions">
     <button type="button" class="cancel-button" [disabled]="saving" (click)="cancelled.emit()">Cancel</button>
