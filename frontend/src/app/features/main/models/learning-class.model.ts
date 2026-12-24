@@ -16,3 +16,7 @@ export interface CreateLearningClassRequest {
   description: string;
   visibility: ClassVisibility;
 }
+
+export interface JoinLearningClassRequest {
+  joinCode: string;
+}

@@ -1,0 +1,110 @@
+<div class="mf-page joined-classes-page">
+  <header class="page-heading">
+    <div>
+      <p class="page-context">Your learning</p>
+      <h1>Joined classes</h1>
+      <p class="page-description">Pick up where you left off, or join a learning space with a class code.</p>
+    </div>
+    <button class="join-button" type="button" (click)="openJoinDialog()">Join a class</button>
+  </header>
+
+  <p *ngIf="joinSuccess()" class="join-success" role="status">{{ joinSuccess() }}</p>
+
+  <section class="class-list" aria-label="Your joined classes" aria-live="polite">
+    <p *ngIf="loadingClasses()" class="page-status" role="status">Loading your classes…</p>
+
+    <section *ngIf="classesError()" class="message-panel" role="alert">
+      <p>{{ classesError() }}</p>
+      <button type="button" class="text-button" (click)="loadJoinedClasses()">Try again</button>
+    </section>
+
+    <section *ngIf="!loadingClasses() && !classesError() && classes().length === 0" class="empty-state">
+      <p class="empty-state__label">NO ENROLLMENTS YET</p>
+      <h2>Your next learning space starts with a code.</h2>
+      <p>Ask your class owner for an invite code, then join to see its SkillTrees here.</p>
+      <button class="join-button" type="button" (click)="openJoinDialog()">Enter a class code</button>
+    </section>
+
+    <ng-container *ngIf="!loadingClasses() && !classesError() && classes().length > 0">
+      <article class="class-card" *ngFor="let classItem of classes(); let index = index">
+        <header class="class-card__header">
+          <span class="class-card__number">{{ index + 1 }}</span>
+          <span class="class-card__eyebrow">LEARNING SPACE</span>
+          <span class="member-state"><i aria-hidden="true"></i> Joined</span>
+        </header>
+
+        <div class="class-card__body">
+          <div class="class-card__copy">
+            <h2>{{ classItem.classroom.name }}</h2>
+            <p class="class-card__description">{{ classItem.classroom.description || 'No description has been added for this class.' }}</p>
+          </div>
+
+          <section class="class-card__progress" aria-label="SkillTree progress">
+            <div class="progress-heading"><h3>Learning paths</h3><span>{{ classItem.skillTrees === null ? '—' : classItem.skillTrees.length }}</span></div>
+            <ng-container *ngIf="classItem.skillTrees as skillTrees; else treeListUnavailable">
+              <p *ngIf="skillTrees.length === 0" class="class-card__no-trees">No SkillTrees in this class yet.</p>
+              <div class="tree-progress-list" *ngIf="skillTrees.length > 0">
+                <div class="tree-progress-row" *ngFor="let item of skillTrees">
+                  <div class="tree-progress-row__meta">
+                    <span>{{ item.tree.title }}</span>
+                    <span *ngIf="item.progress as progress">{{ progress.earnedSkillCount }} / {{ progress.totalSkills }} skills · {{ progress.progressPercentage }}%</span>
+                    <span *ngIf="!item.progress">Progress unavailable</span>
+                  </div>
+                  <div *ngIf="item.progress as progress" class="progress-track" role="progressbar" [attr.aria-label]="item.tree.title + ' progress'" aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="progress.progressPercentage">
+                    <span [style.width.%]="progress.progressPercentage"></span>
+                  </div>
+                </div>
+              </div>
+            </ng-container>
+            <ng-template #treeListUnavailable><p class="class-card__no-trees">SkillTree details are unavailable right now.</p></ng-template>
+          </section>
+        </div>
+
+        <footer class="class-card__footer">
+          <span>{{ classItem.classroom.visibility === 'PRIVATE' ? 'Private class' : 'Public class' }}</span>
+          <a class="open-button" [routerLink]="['/main/classes', classItem.classroom.id]">Open class</a>
+        </footer>
+      </article>
+    </ng-container>
+  </section>
+
+  <dialog #joinDialog class="join-dialog" aria-labelledby="join-dialog-title" (click)="onJoinDialogClick($event)" (cancel)="onJoinDialogCancel($event)" (close)="onJoinDialogClose()">
+    <div class="dialog-heading">
+      <div>
+        <p class="page-context">NEW LEARNING SPACE</p>
+        <h2 id="join-dialog-title">Join a class</h2>
+      </div>
+      <button class="close-button" type="button" aria-label="Close dialog" [disabled]="joining()" (click)="closeJoinDialog()">×</button>
+    </div>
+
+    <form [formGroup]="joinForm" (ngSubmit)="joinClass()" novalidate>
+      <label for="join-code">Class code</label>
+      <input
+        id="join-code"
+        type="text"
+        formControlName="joinCode"
+        maxlength="32"
+        autocomplete="off"
+        autocapitalize="characters"
+        spellcheck="false"
+        placeholder="Enter the code from your class owner"
+        [attr.aria-invalid]="joinForm.controls.joinCode.invalid && (joinForm.controls.joinCode.touched || submitted())"
+        aria-describedby="join-code-help join-code-error"
+      />
+      <small id="join-code-help" class="field-hint">Spaces at the beginning or end are removed. Letters are converted to uppercase.</small>
+      <small id="join-code-error" class="field-error" *ngIf="joinForm.controls.joinCode.invalid && (joinForm.controls.joinCode.touched || submitted())">
+        <ng-container *ngIf="joinForm.controls.joinCode.hasError('required')">Enter a class code.</ng-container>
+        <ng-container *ngIf="joinForm.controls.joinCode.hasError('maxlength')">Use 32 characters or fewer.</ng-container>
+      </small>
+
+      <p *ngIf="joinError()" class="form-error" role="alert">{{ joinError() }}</p>
+
+      <div class="dialog-actions">
+        <button class="cancel-button" type="button" [disabled]="joining()" (click)="closeJoinDialog()">Cancel</button>
+        <button class="join-button" type="submit" [disabled]="joining()">
+          {{ joining() ? 'Joining…' : 'Join class' }}
+        </button>
+      </div>
+    </form>
+  </dialog>
+</div>

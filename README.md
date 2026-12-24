@@ -59,6 +59,26 @@ Deleting a skill transfers its prerequisites to each direct dependent, avoiding
 duplicate links, before removing the skill. The owner can delete a roadmap skill
 without first editing its prerequisite relationships.
 
+The General Master catalog reads `GET /api/mastertrees/public`. It returns
+paginated PUBLIC roadmaps with their skill count, earned skill count, completion
+percentage, and progress status (`NOT_STARTED`, `IN_PROGRESS`, `COMPLETED`):
+PUBLIC trees in PUBLIC classes plus PUBLIC trees in classes owned or joined by
+the current user. The catalog is ordered by most completed first by default and
+supports `search` over title/description, `minSkills`/`maxSkills` bounds,
+`status` filtering, and `sort` on `progress`, `title`, `createdAt`, `updatedAt`,
+or `id`. Invalid skill ranges, unknown statuses, and unsupported sort fields
+return HTTP 400. Migration V9 seeds five realistic IT roadmaps in a public
+"MasterForge Library" class owned by a non-loginable system account: Modern
+Frontend Development, Java Backend with Spring Boot, SQL & Data Foundations,
+DevOps & Containers, and Cybersecurity Essentials. Each seeded roadmap contains
+five skills, prerequisite links, a final MasterSkill badge, and one QCM per
+skill. The General Master page at `/main/master` lists these roadmaps with a
+progress bar on each card and opens each one on a dedicated playable page at
+`/main/master/roadmaps/:masterTreeId`. Authenticated learners can view their
+progress, unlock skills, open and submit QCM attempts, and earn badges without
+joining the class that owns the public roadmap. Private-class roadmaps remain
+restricted to their owner and enrolled members.
+
 ## QCM authoring API
 
 A Skill can have one Quiz. The class owner creates and manages it through the
@@ -67,6 +87,43 @@ contain ordered questions, each with exactly four ordered options and at least
 one correct option. Multiple correct options are supported. The management
 response includes `isCorrect`; this API is for authoring only and must not be
 used to serve Quiz content to learners.
+
+## Learner attempts and badges API
+
+Enrolled learners and learners on public General Master roadmaps retrieve safe
+Quiz content at `GET /api/skills/{skillId}/quiz` and submit answers to
+`POST /api/quizzes/{quizId}/attempts`. A PUBLIC tree in a PUBLIC class, or in a
+class the user owns or joined, is playable without enrollment; private-class
+trees still require membership. The backend
+calculates the score and awards the skill only when the score is strictly above
+90%. It awards the associated MasterSkill badge only when that final skill is
+earned. Quiz content cannot be edited or deleted after an attempt has been
+recorded, so historical scores remain interpretable.
+
+A skill becomes `AVAILABLE` as soon as all of its prerequisites are earned; a
+Quiz is not required to unlock the roadmap node. If a skill has no Quiz yet, the
+learner QCM page reports that clearly instead of exposing a broken assessment.
+The learner interface is available at
+`/main/classes/:classId/skill-trees/:masterTreeId/skills/:skillId/quiz` for
+joined classes and at
+`/main/master/roadmaps/:masterTreeId/skills/:skillId/quiz` from General Master.
+It loads
+only the learner-safe Quiz payload, supports multiple selected options per
+question, shows question progress and a submission confirmation, and disables
+submission while the attempt request is in flight.
+
+Learners can review their own attempts, including failed retakes, using
+`GET /api/skills/{skillId}/attempts` or
+`GET /api/quizzes/{quizId}/attempts/me`. These endpoints return paginated results
+in newest-first order and require class enrollment or public General Master
+roadmap access.
+The authenticated learner can retrieve their earned badges with
+`GET /api/badges/me`; this response includes the badge, associated MasterSkill,
+and earned date, and never includes badges that have not been awarded to them.
+All three endpoints require a bearer access token. Request and response schemas
+are documented in Swagger UI.
+
+## Swagger UI
 
 After starting the stack, open Swagger UI at
 <http://localhost:8080/swagger-ui/index.html>. The OpenAPI document is available
@@ -88,6 +145,21 @@ To inspect the Quiz endpoints in Swagger UI:
 6. `DELETE /api/quizzes/{id}` removes the Quiz and its questions/options while
    preserving the Skill. Non-owners receive `403`; invalid payloads receive
    `400`; missing Skills or Quizzes receive `404`.
+
+## Profile API
+
+The authenticated profile page at `/main/profile` is backed by
+`GET /api/profile/me`, which returns the user's account details alongside real
+learning KPIs (earned skills, earned badges, classes joined), experience
+progression and the list of earned badges. Total XP is derived from the
+`xpReward` of each earned skill, and every 100 XP increases the level by one.
+`PATCH /api/profile/me` updates the first name, last name and username with
+validation and rejects usernames that are already taken (`409`), while
+`PATCH /api/profile/me/password` verifies the current password and replaces it
+with a new one. Email remains the sign-in address and is read-only in the
+settings form. The page also displays the earned badges section and shows a
+clear empty state and roadmap link until the learner earns their first
+MasterSkill badge.
 
 ## VS Code development
 

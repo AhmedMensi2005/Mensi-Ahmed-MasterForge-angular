@@ -1,0 +1,113 @@
+<div class="mf-page learner-quiz-page">
+  <a class="back-link" [routerLink]="backLink()">Back to roadmap</a>
+
+  <p *ngIf="loading()" class="page-status" role="status">Loading your QCM…</p>
+
+  <section *ngIf="error()" class="message-panel" role="alert">
+    <p>{{ error() }}</p>
+    <a class="secondary-button" [routerLink]="backLink()">Back to roadmap</a>
+  </section>
+
+  <ng-container *ngIf="!loading() && !error() && quiz() as currentQuiz">
+    <header class="quiz-heading">
+      <div>
+        <p class="page-context">{{ generalMaster ? 'GENERAL MASTER' : classroom()?.name }} / {{ tree()?.title }} / SKILL CHECK</p>
+        <h1>{{ skill()?.title || currentQuiz.title }}</h1>
+        <p class="quiz-description">{{ currentQuiz.description || 'Answer every question, then submit your attempt.' }}</p>
+      </div>
+      <div class="quiz-progress">
+        <strong>{{ answeredCount() }}<span>/{{ totalQuestions() }}</span></strong>
+        <small>questions answered</small>
+        <div class="progress-track" role="progressbar" aria-label="Answered questions" aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="progressPercentage()">
+          <span [style.width.%]="progressPercentage()"></span>
+        </div>
+      </div>
+    </header>
+
+    <section *ngIf="result() as attemptResult" class="result-panel" [class.result-panel--passed]="attemptResult.passed" role="status">
+      <p class="page-context">ATTEMPT RESULT</p>
+      <h2>{{ attemptResult.passed ? 'Skill check passed' : 'Skill check not passed' }}</h2>
+      <div class="result-score">
+        <strong>{{ attemptResult.scorePercentage }}%</strong>
+        <span>{{ attemptResult.correctQuestions }} / {{ attemptResult.totalQuestions }} questions correct</span>
+      </div>
+      <p *ngIf="attemptResult.newSkillAwarded" class="result-note">This skill is now earned on your roadmap.</p>
+      <p *ngIf="attemptResult.newBadgeAwarded" class="result-note">A new badge was added to your profile.</p>
+      <p *ngIf="!attemptResult.passed" class="result-note">Review the questions and try again when you are ready.</p>
+      <div class="result-actions">
+        <a class="primary-button" [routerLink]="backLink()">Back to roadmap</a>
+        <button class="secondary-button" type="button" [disabled]="submitting()" (click)="retake()">Retake QCM</button>
+      </div>
+    </section>
+
+    <div *ngIf="!result()" class="quiz-layout">
+      <section class="quiz-main" aria-live="polite">
+        <app-quiz-question-card
+          *ngIf="currentQuestion() as question"
+          [question]="question"
+          [selectedOptionIds]="currentAnswer()"
+          [disabled]="submitting()"
+          (optionToggled)="toggleOption($event)"
+        ></app-quiz-question-card>
+
+        <div class="question-nav">
+          <button class="secondary-button" type="button" [disabled]="isFirstQuestion() || submitting()" (click)="previousQuestion()">Previous</button>
+          <span class="question-position">Question {{ currentIndex() + 1 }} of {{ totalQuestions() }}</span>
+          <button *ngIf="!isLastQuestion()" class="primary-button" type="button" [disabled]="submitting()" (click)="nextQuestion()">Next</button>
+          <button *ngIf="isLastQuestion()" class="primary-button" type="button" [disabled]="submitting()" (click)="openSubmitDialog()">Review and submit</button>
+        </div>
+      </section>
+
+      <aside class="quiz-sidebar">
+        <section class="sidebar-panel" aria-labelledby="question-map-title">
+          <p class="page-context">QUESTION MAP</p>
+          <h2 id="question-map-title">Your progress</h2>
+          <div class="question-map">
+            <button
+              *ngFor="let question of currentQuiz.questions; let i = index; trackBy: trackQuestion"
+              type="button"
+              class="map-button"
+              [class.map-button--answered]="isAnswered(question.id)"
+              [class.map-button--current]="i === currentIndex()"
+              [attr.aria-label]="'Go to question ' + (i + 1)"
+              [attr.aria-current]="i === currentIndex() ? 'step' : null"
+              [disabled]="submitting()"
+              (click)="selectQuestion(i)"
+            >{{ i + 1 }}</button>
+          </div>
+          <p class="map-legend"><i class="legend-dot legend-dot--answered"></i>Answered <i class="legend-dot"></i>Unanswered</p>
+        </section>
+
+        <section class="sidebar-panel sidebar-panel--submit" aria-labelledby="submit-title">
+          <p class="page-context">READY?</p>
+          <h2 id="submit-title">Submit attempt</h2>
+          <p>You answered {{ answeredCount() }} of {{ totalQuestions() }} questions.</p>
+          <p *ngIf="unansweredQuestions().length > 0" class="unanswered-note">{{ unansweredQuestions().length }} unanswered question{{ unansweredQuestions().length === 1 ? '' : 's' }} will be marked incorrect.</p>
+          <button class="primary-button primary-button--full" type="button" [disabled]="submitting()" (click)="openSubmitDialog()">
+            {{ submitting() ? 'Submitting…' : 'Review and submit' }}
+          </button>
+        </section>
+      </aside>
+    </div>
+
+    <dialog #submitDialog class="submit-dialog" aria-labelledby="submit-dialog-title" (click)="onSubmitDialogClick($event)" (cancel)="onSubmitDialogCancel($event)">
+      <div class="dialog-heading">
+        <div>
+          <p class="page-context">FINAL CHECK</p>
+          <h2 id="submit-dialog-title">Submit your answers?</h2>
+        </div>
+        <button class="close-button" type="button" aria-label="Close dialog" [disabled]="submitting()" (click)="closeSubmitDialog()">×</button>
+      </div>
+      <p>You answered <strong>{{ answeredCount() }} of {{ totalQuestions() }}</strong> questions.</p>
+      <p *ngIf="unansweredQuestions().length > 0" class="dialog-warning">Unanswered questions will be marked incorrect.</p>
+      <p>Your score is calculated by MasterForge after submission.</p>
+      <p *ngIf="submitError()" class="form-error" role="alert">{{ submitError() }}</p>
+      <div class="dialog-actions">
+        <button class="secondary-button" type="button" [disabled]="submitting()" (click)="closeSubmitDialog()">Keep answering</button>
+        <button class="primary-button" type="button" [disabled]="submitting()" (click)="submitAttempt()">
+          {{ submitting() ? 'Submitting…' : 'Submit attempt' }}
+        </button>
+      </div>
+    </dialog>
+  </ng-container>
+</div>

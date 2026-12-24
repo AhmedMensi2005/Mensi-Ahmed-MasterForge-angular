@@ -136,7 +136,7 @@ public class QuizController {
     }
 
     @PutMapping("/quizzes/{id}")
-    @Operation(summary = "Replace a Quiz's complete content", description = "Replaces the title, description, questions, and options with the submitted payload. Omitted existing questions/options are deleted; submitted questions/options receive new IDs. The Quiz ID and Skill association remain unchanged. Only the class owner can update the Quiz.")
+    @Operation(summary = "Replace a Quiz's complete content", description = "Replaces the title, description, questions, and options with the submitted payload. Omitted existing questions/options are deleted; submitted questions/options receive new IDs. The Quiz ID and Skill association remain unchanged. Only the class owner can update the Quiz, and content is immutable once attempts exist.")
     @io.swagger.v3.oas.annotations.parameters.RequestBody(
             description = "Complete replacement content. Every question must include exactly four options and at least one correct option.",
             required = true,
@@ -150,7 +150,7 @@ public class QuizController {
         @ApiResponse(responseCode = "401", description = "Authentication is required."),
         @ApiResponse(responseCode = "403", description = "Only the owner of the containing class can update the Quiz."),
         @ApiResponse(responseCode = "404", description = "Quiz not found."),
-        @ApiResponse(responseCode = "409", description = "Quiz content conflicts with an existing constraint.")})
+        @ApiResponse(responseCode = "409", description = "Quiz content conflicts with an existing constraint or already has attempts and must remain immutable.")})
     public QuizResponse update(@Parameter(description = "ID of the Quiz to replace.", example = "42", required = true) @PathVariable Long id,
             @Valid @RequestBody UpdateQuizRequest request, Authentication auth) {
         return service.update(id, request, auth.getName());
@@ -171,12 +171,13 @@ public class QuizController {
 
     @DeleteMapping("/quizzes/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @Operation(summary = "Delete a Quiz", description = "Deletes the Quiz and its Questions and AnswerOptions. The associated Skill is preserved. Only the class owner can delete it.")
+    @Operation(summary = "Delete a Quiz", description = "Deletes the Quiz and its Questions and AnswerOptions only when no attempts exist. The associated Skill is preserved. Only the class owner can delete it.")
     @ApiResponses({
         @ApiResponse(responseCode = "204", description = "Quiz and its nested content deleted."),
         @ApiResponse(responseCode = "401", description = "Authentication is required."),
         @ApiResponse(responseCode = "403", description = "Only the owner of the containing class can delete the Quiz."),
-        @ApiResponse(responseCode = "404", description = "Quiz not found.")})
+        @ApiResponse(responseCode = "404", description = "Quiz not found."),
+        @ApiResponse(responseCode = "409", description = "Quiz content cannot be deleted after attempts have been recorded.")})
     public void delete(@Parameter(description = "ID of the Quiz to delete.", example = "42", required = true) @PathVariable Long id, Authentication auth) {
         service.delete(id, auth.getName());
     }

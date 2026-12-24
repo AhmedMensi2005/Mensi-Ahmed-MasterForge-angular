@@ -4,8 +4,8 @@ import { EMPTY, of, throwError } from 'rxjs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ApiService } from '../../../../core/services/api.service';
 import { SkillResponse } from '../../models/skill.model';
-import { MyClassService } from '../../services/my-class.service';
-import { SkillService } from '../../services/skill.service';
+import { MyClassService } from '../../../../core/services/my-class.service';
+import { SkillService } from '../../../../core/services/skill.service';
 import { SkillTreeWorkspacePageComponent } from './skill-tree-workspace-page.component';
 
 describe('SkillTreeWorkspacePageComponent deletion', () => {

@@ -38,6 +38,7 @@ public class SkillController {
     @GetMapping("/mastertrees/{masterTreeId}/skills")
     @Operation(summary = "List a MasterTree's skills", description = "Returns skills in roadmap position order.")
     @ApiResponses({@ApiResponse(responseCode = "200", description = "Page of skills."),
+        @ApiResponse(responseCode = "401", description = "Authentication is required."),
         @ApiResponse(responseCode = "403", description = "The MasterTree is not accessible."),
         @ApiResponse(responseCode = "404", description = "MasterTree not found.")})
     public Page<SkillResponse> list(@Parameter(description = "MasterTree ID") @PathVariable Long masterTreeId,
@@ -46,8 +47,9 @@ public class SkillController {
     }
 
     @GetMapping("/skills/{id}")
-    @Operation(summary = "Get a skill")
+    @Operation(summary = "Get a skill", description = "Returns one skill, including its final-master-skill marker.")
     @ApiResponses({@ApiResponse(responseCode = "200", description = "Skill details."),
+        @ApiResponse(responseCode = "401", description = "Authentication is required."),
         @ApiResponse(responseCode = "403", description = "The MasterTree is not accessible."),
         @ApiResponse(responseCode = "404", description = "Skill not found.")})
     public SkillResponse get(@Parameter(description = "Skill ID") @PathVariable Long id, Authentication auth) {
@@ -92,6 +94,7 @@ public class SkillController {
     @GetMapping("/skills/{skillId}/prerequisites")
     @Operation(summary = "List skill prerequisites", description = "Lists the skills that must be completed before this skill.")
     @ApiResponses({@ApiResponse(responseCode = "200", description = "Page of prerequisite skills."),
+        @ApiResponse(responseCode = "401", description = "Authentication is required."),
         @ApiResponse(responseCode = "403", description = "The MasterTree is not accessible."),
         @ApiResponse(responseCode = "404", description = "Skill not found.")})
     public Page<SkillResponse> listPrerequisites(@Parameter(description = "Skill ID") @PathVariable Long skillId,
@@ -102,6 +105,7 @@ public class SkillController {
     @GetMapping("/skills/{skillId}/dependents")
     @Operation(summary = "List dependent skills", description = "Lists skills that require this skill as a prerequisite.")
     @ApiResponses({@ApiResponse(responseCode = "200", description = "Page of dependent skills."),
+        @ApiResponse(responseCode = "401", description = "Authentication is required."),
         @ApiResponse(responseCode = "403", description = "The MasterTree is not accessible."),
         @ApiResponse(responseCode = "404", description = "Skill not found.")})
     public Page<SkillResponse> listDependents(@Parameter(description = "Skill ID") @PathVariable Long skillId,
