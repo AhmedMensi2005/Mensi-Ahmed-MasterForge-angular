@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>MasterForge – Rapport de projet</title>
+<style>
+@page{size:A4;margin:0} @page land{size:A4 landscape;margin:0}
+*{box-sizing:border-box} body{margin:0;font:11.2pt/1.48 "Segoe UI",Arial,sans-serif;color:#1f2937;background:#ddd;counter-reset:p;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;padding:17mm 18mm 18mm;position:relative;overflow:hidden;background:#fff;break-after:page;counter-increment:p;margin:0 auto}
+.page:last-child{break-after:auto}
+.land{page:land;width:297mm;height:210mm;padding:12mm 16mm 14mm}
+.page::after{content:"MasterForge – Rapport de projet";position:absolute;left:18mm;bottom:8mm;font-size:8pt;color:#64748b}
+.page::before{content:counter(p);position:absolute;right:18mm;bottom:8mm;font-size:8.5pt;color:#64748b}
+.cover::after,.cover::before{content:none}
+h1{font-size:20pt;line-height:1.2;margin:0 0 5mm;font-weight:600} h1 span{color:#4d7c0f;margin-right:3mm}
+h2{font-size:13pt;margin:5mm 0 1.8mm;font-weight:600} h3{font-size:10.8pt;margin:3.2mm 0 1mm;font-weight:600}
+h1+h2,.page>h2:first-child{margin-top:0}
+p{margin:0 0 2.2mm} ul,ol{margin:0 0 2.2mm;padding-left:5.5mm} li{margin-bottom:.9mm}
+table{width:100%;border-collapse:collapse;font-size:9.8pt;line-height:1.4;margin:1.5mm 0 3.5mm} th,td{border:1px solid #cbd5e1;padding:1.25mm 1.8mm;text-align:left;vertical-align:top} th{background:#eef2e6;font-weight:600}
+td.c,th.c{text-align:center} td:first-child{white-space:nowrap} .w td:first-child{white-space:normal}
+.todo{background:#fef08a;padding:0 .8mm}
+figure{margin:2mm 0 3mm;text-align:center} figure img{max-width:100%;display:block;margin:0 auto} figcaption{font-size:8.6pt;color:#475569;margin-top:1.2mm}
+.shot{border:1px solid #94a3b8;overflow:hidden} .shot img{width:100%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:5mm} .two figure{margin:0 0 3mm}
+.goal{background:#eef2e6;padding:3mm 4mm;margin:2mm 0 3mm} .goal p{margin:0}
+.toc{list-style:none;padding:0;font-size:10.2pt;line-height:1.3} .toc li{display:flex;gap:2mm;margin:0 0 .75mm} .toc li i{flex:1;border-bottom:1px dotted #94a3b8;margin-bottom:1.4mm} .toc .s{padding-left:9mm;font-size:9.3pt;color:#475569} .toc .m{font-weight:600;margin-top:2.6mm}
+code{font-family:Consolas,monospace;font-size:.92em}
+</style></head><body>
+
+<section class="page cover" style="padding:26mm 24mm">
+<p style="font-size:11pt">Faculté des Sciences de Tunis<br>PNT1 / IGL3, 2026–2027</p>
+<div style="margin-top:62mm"><p style="font-size:42pt;font-weight:600;line-height:1.1;margin:0 0 4mm">MasterForge</p>
+<p style="font-size:16pt;line-height:1.35;margin:0">Plateforme d'apprentissage par arbres de compétences</p>
+<p style="font-size:12pt;margin-top:10mm;color:#475569">Rapport de projet</p></div>
+<div style="position:absolute;bottom:28mm;left:24mm;right:24mm"><table style="font-size:10.5pt"><tr><th style="width:42mm">Membres du groupe</th><td>Ahmed Mensi<br><span class="todo">[à compléter : autres membres, ou « projet individuel »]</span></td></tr><tr><th>Enseignant</th><td>Faouzi Moussa</td></tr><tr><th>Date de remise</th><td><span class="todo">[à compléter]</span></td></tr><tr><th>Dépôt GitHub</th><td><span class="todo">[à compléter : lien du dépôt]</span></td></tr></table></div>
+</section>
+
+<section class="page"><h1>Sommaire</h1><ul class="toc" id="toc"></ul>
+<p style="margin-top:9mm;font-size:9.4pt;color:#475569">Version décrite : branche <code>main</code> du dépôt GitHub au 24 décembre 2026 (commit <code>0f6de51</code>). Les passages <span class="todo">surlignés</span> restent à compléter par le groupe.</p></section>
+
+<!-- 1 -->
+<section class="page"><h1 data-t="Présentation du projet et problématique"><span>1</span>Présentation du projet et problématique</h1>
+<h2>1.1 Contexte</h2>
+<p>MasterForge est une application web réalisée dans le module PNT1. Elle permet à un enseignant de structurer un cours sous forme d'<b>arbre de compétences</b>, appelé MasterTree, et à un étudiant de progresser dans cet arbre en validant chaque compétence par un QCM.</p>
+<p>Le projet applique les technologies du module : une interface Angular, une API REST documentée, une base PostgreSQL et un déploiement avec Docker Compose.</p>
+<h2>1.2 Problématique</h2>
+<p>Un cours est souvent distribué comme une suite de documents. Cette forme laisse trois questions sans réponse :</p>
+<ul><li><b>Pour l'étudiant, l'ordre.</b> Que faut-il maîtriser avant d'aborder une notion ? Rien n'empêche de sauter une étape nécessaire.</li><li><b>Pour l'étudiant, la preuve.</b> Avoir ouvert un document ne montre pas que la notion est acquise.</li><li><b>Pour l'enseignant, la structure.</b> Les dépendances entre notions existent dans sa tête, mais pas dans les supports.</li></ul>
+<div class="goal"><p><b>Problématique.</b> Comment proposer un parcours dont l'ordre est explicite, où chaque étape est validée par une évaluation, et qui donne à l'étudiant une vue claire de sa progression ?</p></div>
+<h2>1.3 Objectif du produit (Product Goal)</h2>
+<div class="goal"><p>Permettre à un enseignant de construire un parcours de compétences complet, et à un étudiant de le suivre du premier QCM jusqu'au badge final, avec des règles de progression garanties par le serveur.</p></div>
+<p>Cet objectif se décline en quatre objectifs vérifiables :</p>
+<ol><li>créer une classe et la partager avec un code ;</li><li>construire un arbre de compétences avec des prérequis cohérents, sans boucle ;</li><li>débloquer une compétence seulement quand ses prérequis sont acquis ;</li><li>récompenser la réussite par des points d'expérience (XP), un niveau et un badge.</li></ol></section>
+
+<section class="page"><h2>1.4 Utilisateurs cibles et besoins</h2>
+<p>L'application n'attribue pas de rôle fixe à un compte. Le rôle dépend de la relation avec une classe : la même personne peut enseigner dans la sienne et apprendre dans une autre.</p>
+<table class="w"><tr><th style="width:32mm">Utilisateur</th><th>Besoins identifiés</th></tr>
+<tr><td><b>Enseignant</b><br>propriétaire d'une classe</td><td>Regrouper ses étudiants ; organiser son cours en compétences liées ; écrire l'évaluation de chaque compétence ; choisir si un parcours est privé ou public.</td></tr>
+<tr><td><b>Étudiant</b><br>membre d'une classe</td><td>Rejoindre une classe simplement ; savoir ce qui est accessible maintenant ; s'évaluer et recommencer en cas d'échec ; voir ce qui est déjà acquis.</td></tr>
+<tr><td><b>Autodidacte</b><br>sans classe</td><td>Trouver un parcours public et commencer sans invitation.</td></tr></table>
+<h2>1.5 Solution proposée</h2>
+<table class="w"><tr><th style="width:55mm">Besoin</th><th>Réponse de MasterForge</th></tr>
+<tr><td>Connaître l'ordre des notions</td><td>Un arbre où chaque lien est un prérequis. Une compétence est acquise, disponible ou verrouillée.</td></tr>
+<tr><td>Prouver l'acquisition</td><td>Un QCM par compétence, corrigé par le serveur. Il faut un score <b>strictement supérieur à 90 %</b>.</td></tr>
+<tr><td>Structurer un cours</td><td>Un espace de travail pour ajouter les compétences, leurs prérequis et leurs QCM.</td></tr>
+<tr><td>Accéder à une classe</td><td>Un code d'invitation de 8 caractères, généré par le serveur.</td></tr>
+<tr><td>Apprendre sans classe</td><td>Un catalogue public, « General Master », livré avec 5 parcours d'informatique.</td></tr>
+<tr><td>Rester motivé</td><td>Des XP par compétence, un niveau tous les 100 XP et un badge pour la compétence finale.</td></tr></table>
+<h2>1.6 Vocabulaire</h2>
+<table class="w"><tr><th style="width:42mm">Terme</th><th>Signification</th></tr>
+<tr><td>MasterTree (SkillTree)</td><td>Un parcours complet, composé de compétences reliées. L'interface l'appelle « SkillTree ».</td></tr>
+<tr><td>Compétence (Skill)</td><td>Une étape du parcours, avec une difficulté, des XP et un QCM.</td></tr>
+<tr><td>Compétence finale</td><td>La dernière étape. Elle dépend, directement ou non, de toutes les autres et donne le badge.</td></tr>
+<tr><td>Tentative</td><td>Un envoi de réponses à un QCM. Chaque tentative est conservée, réussie ou non.</td></tr></table></section>
+
+<!-- 2 -->
+<section class="page"><h1 data-t="Analyse des besoins et planification agile"><span>2</span>Analyse des besoins et planification agile</h1>
+<h2>2.1 Product Backlog initial</h2>
+<p>Le backlog compte 16 User Stories. Elles viennent du fichier <code>docs/PROJECT_BACKLOG.md</code>, dont les tâches techniques ont été reformulées du point de vue de l'utilisateur. La valeur va de 1 à 5. L'effort est estimé en points (2, 3, 5 ou 8).</p>
+<table><tr><th>ID</th><th>En tant que…</th><th>je veux…</th><th>afin de…</th><th class="c">MoSCoW</th><th class="c">Valeur</th><th class="c">Effort</th></tr>
+<tr><td>US1</td><td>visiteur</td><td>m'inscrire et me connecter</td><td>accéder à mon espace</td><td class="c">Must</td><td class="c">5</td><td class="c">3</td></tr>
+<tr><td>US2</td><td>enseignant</td><td>créer ma classe</td><td>inviter mes étudiants avec un code</td><td class="c">Must</td><td class="c">5</td><td class="c">3</td></tr>
+<tr><td>US3</td><td>enseignant</td><td>gérer mes MasterTrees</td><td>organiser mon cours en parcours</td><td class="c">Must</td><td class="c">5</td><td class="c">3</td></tr>
+<tr><td>US4</td><td>enseignant</td><td>gérer les compétences et leurs prérequis</td><td>imposer un ordre logique</td><td class="c">Must</td><td class="c">5</td><td class="c">8</td></tr>
+<tr><td>US5</td><td>enseignant</td><td>gérer le QCM d'une compétence</td><td>évaluer son acquisition</td><td class="c">Must</td><td class="c">5</td><td class="c">5</td></tr>
+<tr><td>US6</td><td>étudiant</td><td>rejoindre une classe avec un code</td><td>accéder à ses parcours</td><td class="c">Must</td><td class="c">4</td><td class="c">3</td></tr>
+<tr><td>US7</td><td>étudiant</td><td>passer un QCM</td><td>valider une compétence</td><td class="c">Must</td><td class="c">5</td><td class="c">8</td></tr>
+<tr><td>US8</td><td>étudiant</td><td>voir ma progression dans l'arbre</td><td>savoir quoi faire ensuite</td><td class="c">Must</td><td class="c">5</td><td class="c">5</td></tr>
+<tr><td>US9</td><td>étudiant</td><td>gagner des XP et des niveaux</td><td>rester motivé</td><td class="c">Should</td><td class="c">3</td><td class="c">2</td></tr>
+<tr><td>US10</td><td>étudiant</td><td>recevoir un badge final</td><td>garder une trace du parcours terminé</td><td class="c">Should</td><td class="c">3</td><td class="c">3</td></tr>
+<tr><td>US11</td><td>utilisateur</td><td>parcourir un catalogue public</td><td>apprendre sans invitation</td><td class="c">Should</td><td class="c">4</td><td class="c">5</td></tr>
+<tr><td>US12</td><td>utilisateur</td><td>gérer mon profil</td><td>voir mes résultats et changer mes données</td><td class="c">Should</td><td class="c">3</td><td class="c">3</td></tr>
+<tr><td>US13</td><td>étudiant</td><td>quitter une classe</td><td>ne garder que les classes utiles</td><td class="c">Could</td><td class="c">2</td><td class="c">2</td></tr>
+<tr><td>US14</td><td>enseignant</td><td>administrer ma classe</td><td>la modifier, voir ses membres, changer le code</td><td class="c">Could</td><td class="c">3</td><td class="c">3</td></tr>
+<tr><td>US15</td><td>enseignant</td><td>suivre la progression des étudiants</td><td>repérer les difficultés</td><td class="c">Should</td><td class="c">4</td><td class="c">8</td></tr>
+<tr><td>US16</td><td>étudiant</td><td>exporter mes compétences dans un CV</td><td>les présenter à un recruteur</td><td class="c">Could</td><td class="c">3</td><td class="c">5</td></tr></table>
+<p><span class="todo">[À valider par le groupe : les valeurs, les efforts et les priorités MoSCoW ont été reconstitués pour ce rapport. Le dépôt ne contient pas d'estimation d'origine.]</span></p></section>
+
+<section class="page"><h2>2.2 Critères d'acceptation</h2>
+<p>Les critères des stories principales sont écrits sous une forme vérifiable. Ils servent de base à la validation du chapitre 4.</p>
+<table class="w"><tr><th style="width:36mm">Story</th><th>Critères d'acceptation</th></tr>
+<tr><td><b>US1</b> S'inscrire et se connecter</td><td>L'adresse e-mail et le nom d'utilisateur sont uniques.<br>Le mot de passe est enregistré haché, jamais en clair.<br>Une connexion réussie renvoie un jeton d'accès.</td></tr>
+<tr><td><b>US2</b> Créer sa classe</td><td>Un utilisateur possède une seule classe.<br>Le serveur génère un code de 8 caractères.<br>Seul le propriétaire voit ce code.</td></tr>
+<tr><td><b>US3</b> Gérer ses MasterTrees</td><td>Seul le propriétaire de la classe crée, modifie ou supprime un arbre.<br>Un arbre qui contient des compétences ne peut pas être supprimé.</td></tr>
+<tr><td><b>US4</b> Gérer les compétences et les prérequis</td><td>Un prérequis appartient au même arbre et n'est pas la compétence elle-même.<br>Un doublon ou une boucle est refusé (code 409).<br>Un arbre a une seule compétence finale, placée en dernière position et reliée à toutes les autres.</td></tr>
+<tr><td><b>US5</b> Gérer un QCM</td><td>Une compétence a au plus un QCM, avec au moins une question.<br>Chaque question a exactement 4 options, dont au moins une correcte.<br>Un QCM déjà tenté ne peut plus être modifié ni supprimé.</td></tr>
+<tr><td><b>US6</b> Rejoindre une classe</td><td>Un code valide inscrit l'étudiant, même saisi en minuscules ou avec des espaces.<br>Un code inconnu est refusé (404), une double inscription aussi (409).<br>Le propriétaire ne peut pas rejoindre sa propre classe.</td></tr>
+<tr><td><b>US7</b> Passer un QCM</td><td>Une compétence verrouillée est refusée (403).<br>Les bonnes réponses ne sont pas envoyées à l'étudiant avec le QCM.<br>Une question est juste si l'ensemble des options choisies est exact.<br>Le QCM est réussi au-dessus de 90 % : 90 % exactement est un échec.</td></tr>
+<tr><td><b>US8</b> Voir sa progression</td><td>Chaque compétence est acquise, disponible ou verrouillée.<br>Une compétence devient disponible quand tous ses prérequis sont acquis.</td></tr>
+<tr><td><b>US9–US10</b> XP et badge</td><td>Refaire un QCM réussi ne donne ni XP ni badge en double.<br>Le badge est donné à la réussite de la compétence finale.</td></tr>
+<tr><td><b>US11</b> Catalogue public</td><td>Seuls les arbres publics d'une classe publique sont listés.<br>La liste se filtre par texte, statut et nombre de compétences.</td></tr>
+<tr><td><b>US12</b> Gérer son profil</td><td>Un nom d'utilisateur déjà pris est refusé.<br>Le changement de mot de passe exige l'ancien mot de passe.</td></tr></table></section>
+
+<section class="page"><h2>2.3 Priorisation MoSCoW</h2>
+<table class="w"><tr><th style="width:24mm">Priorité</th><th style="width:44mm">Stories</th><th>Justification</th></tr>
+<tr><td><b>Must</b></td><td>US1 à US8</td><td>Elles forment une boucle complète : l'enseignant construit un parcours, l'étudiant le rejoint, passe les QCM et avance. Sans l'une d'elles, le produit ne répond plus à la problématique.</td></tr>
+<tr><td><b>Should</b></td><td>US9 à US12, US15</td><td>Elles augmentent nettement la motivation, l'accès ou le suivi, mais la boucle fonctionne sans elles.</td></tr>
+<tr><td><b>Could</b></td><td>US13, US14, US16</td><td>Confort d'administration et valorisation externe.</td></tr>
+<tr><td><b>Won't</b></td><td>Messagerie, vidéo, application mobile</td><td>Hors du périmètre du projet.</td></tr></table>
+<h2>2.4 Matrice valeur / effort</h2>
+<figure><img src="../docs/uml/matrice-valeur-effort.svg" style="width:158mm" alt="Matrice valeur effort"><figcaption>Figure 1. Matrice valeur / effort. En pointillés : stories non réalisées.</figcaption></figure>
+<h3>Lecture de la matrice et choix retenus</h3>
+<ul><li><b>Gains rapides (US1, US2, US3, US6).</b> Ils sont faits en premier, car les autres stories en dépendent.</li>
+<li><b>Projets majeurs (US4, US5, US7, US8, US11, US15).</b> US4 et US7 portent le risque technique : contrôle des boucles pour l'une, correction et déblocage pour l'autre. US15 a la même taille mais n'est pas nécessaire à la boucle : elle passe après.</li>
+<li><b>Compléments (US9, US10, US12, US13, US14).</b> Ils réutilisent des données déjà enregistrées. US9 coûte peu, car les XP se calculent à partir des compétences acquises.</li>
+<li><b>À différer (US16).</b> L'export demande de générer un document et n'aide pas à valider le reste.</li></ul></section>
+
+<section class="page"><h2>2.5 Découpage initial en deux versions</h2>
+<p>Le découpage suit le flux de valeur : il faut un parcours avant de pouvoir le suivre. La V1 couvre donc l'enseignant, la V2 l'étudiant.</p>
+<table class="w"><tr><th style="width:20mm"></th><th>V1 : construire un parcours</th><th>V2 : suivre un parcours</th></tr>
+<tr><td><b>Objectif</b></td><td>Un enseignant crée une classe, un arbre, des compétences et des QCM.</td><td>Un étudiant rejoint la classe, passe les QCM et progresse jusqu'au badge.</td></tr>
+<tr><td><b>Stories</b></td><td>US1, US2, US3, US4, US5</td><td>US6 à US12, puis US13 à US16 selon le temps restant</td></tr>
+<tr><td><b>Effort</b></td><td>22 points</td><td>47 points, dont 29 pour US6 à US12</td></tr>
+<tr><td><b>Socle technique</b></td><td>Docker Compose, authentification JWT, migrations Flyway, Swagger</td><td>Règles d'accès aux parcours, historique des tentatives, tests des nouveaux services</td></tr>
+<tr><td><b>Risque principal</b></td><td>Cohérence du graphe de prérequis</td><td>Exactitude du score et des récompenses</td></tr></table>
+<p><span class="todo">[À valider : ce découpage est reconstitué d'après l'ordre réel des développements. Le remplacer par le plan remis le 2 novembre s'il est différent.]</span></p>
+<h2>2.6 Dépendances entre les stories</h2>
+<p>L'ordre de réalisation découle des données : chaque story a besoin de celle qui la précède.</p>
+<table class="w"><tr><th style="width:22mm">Story</th><th style="width:34mm">Dépend de</th><th>Raison</th></tr>
+<tr><td>US2</td><td>US1</td><td>Une classe a un propriétaire connecté.</td></tr>
+<tr><td>US3, US4, US5</td><td>US2, US3, US4</td><td>Un arbre appartient à une classe, une compétence à un arbre, un QCM à une compétence.</td></tr>
+<tr><td>US7</td><td>US5, US6</td><td>Il faut un QCM et un droit d'accès au parcours.</td></tr>
+<tr><td>US8, US9, US10</td><td>US7</td><td>La progression, les XP et le badge résultent des tentatives réussies.</td></tr>
+<tr><td>US15, US16</td><td>US8</td><td>Le suivi et l'export lisent les compétences acquises.</td></tr></table>
+<h2>2.7 Répartition prévisionnelle du travail</h2>
+<table class="w"><tr><th style="width:44mm">Lot</th><th>Contenu</th><th style="width:40mm">Responsable</th></tr>
+<tr><td>Analyse et conception</td><td>Backlog, modèle de données, diagrammes UML, maquettes</td><td><span class="todo">[à compléter]</span></td></tr>
+<tr><td>Backend</td><td>Entités, migrations, services, API REST, sécurité</td><td><span class="todo">[à compléter]</span></td></tr>
+<tr><td>Frontend</td><td>Pages, composants, formulaires, services Angular</td><td><span class="todo">[à compléter]</span></td></tr>
+<tr><td>Tests et déploiement</td><td>Tests unitaires, Docker Compose, vérification</td><td><span class="todo">[à compléter]</span></td></tr>
+<tr><td>Documentation</td><td>README, Swagger, rapport, présentation</td><td><span class="todo">[à compléter]</span></td></tr></table></section>
+
+<section class="page"><h2>2.8 Organisation inspirée de Scrum</h2>
+<p>Le projet reprend de Scrum un backlog ordonné par la valeur, des versions livrables et une Definition of Done. Il ne prétend pas appliquer tout le cadre.</p>
+<table class="w"><tr><th style="width:44mm">Pratique</th><th>Mise en œuvre</th></tr>
+<tr><td>Backlog</td><td>Fichier <code>docs/PROJECT_BACKLOG.md</code>, 21 éléments identifiés MF-01 à MF-21.</td></tr>
+<tr><td>Incréments</td><td>V1 le 18 novembre, V2 le 9 décembre.</td></tr>
+<tr><td>Branches</td><td>Une branche par fonctionnalité, par exemple <code>feature/authentication</code>, <code>feature/myclass</code>, <code>feature/tests-crud</code> et <code>feature/join-classe</code>.</td></tr>
+<tr><td>Intégration</td><td>Fusion dans <code>main</code> par Pull Request, par exemple la n<sup>o</sup> 18 pour <code>feature/join-classe</code>.</td></tr>
+<tr><td>Réunions et rétrospectives</td><td><span class="todo">[à compléter : fréquence réelle, ou « non pratiquées »]</span></td></tr></table>
+<h2>2.9 Definition of Done</h2>
+<p>Une story est considérée comme terminée quand :</p>
+<ul><li>ses critères d'acceptation sont respectés ;</li><li>les règles importantes sont contrôlées par le serveur, pas seulement par l'interface ;</li><li>l'API est documentée dans Swagger ;</li><li>les règles métier sont couvertes par des tests qui passent ;</li><li>la fonctionnalité est <b>utilisable depuis l'interface</b> ;</li><li>l'application démarre avec <code>docker compose up --build</code>.</li></ul>
+<p>Le cinquième point explique pourquoi US13 et US14 sont classées « partielles » au chapitre 4 : l'API existe, mais aucun écran ne l'utilise.</p>
+<h2>2.10 Risques anticipés</h2>
+<table class="w"><tr><th style="width:58mm">Risque</th><th>Mesure prévue</th></tr>
+<tr><td>Parcours impossible à terminer</td><td>Refus des boucles et contrôle de la compétence finale</td></tr>
+<tr><td>Triche en lisant la réponse de l'API</td><td>DTO spécifique, sans l'indication des bonnes réponses</td></tr>
+<tr><td>Accès aux parcours privés</td><td>Vérification de l'inscription à chaque requête</td></tr>
+<tr><td>Écart entre code et base de données</td><td>Migrations Flyway versionnées</td></tr></table></section>
+
+<!-- 3 -->
+<section class="page"><h1 data-t="Conception et architecture de l'application" style="margin-bottom:3mm"><span>3</span>Conception et architecture</h1>
+<h2 style="margin-bottom:1mm">3.1 Diagramme de cas d'utilisation</h2>
+<p style="margin-bottom:1mm">Le membre et le propriétaire sont des utilisateurs connectés : ils héritent de tous les cas de l'utilisateur. Passer un QCM inclut toujours la vérification de l'accès. La compétence n'est obtenue qu'en cas de réussite.</p>
+<figure style="margin:0"><img src="../docs/uml/diagramme-cas-utilisation.svg" style="height:214mm" alt="Diagramme de cas d'utilisation"><figcaption>Figure 2. Diagramme de cas d'utilisation.</figcaption></figure></section>
+
+<section class="page land"><h2 style="margin-bottom:1mm">3.2 Diagramme de classes</h2>
+<figure style="margin:0"><img src="../docs/uml/diagramme-classes.svg" style="height:147mm" alt="Diagramme de classes"><figcaption>Figure 3. Classes métier persistées. Les identifiants techniques et les dates de création et de modification sont omis.</figcaption></figure>
+<p style="font-size:9.4pt;margin-top:1.5mm">Le <b>parcours</b> (vert) décrit le cours, et <code>SkillPrerequisite</code> relie deux compétences du même arbre. Le <b>QCM</b> (orange) est une composition : supprimer un quiz supprime ses questions et leurs options. Les <b>résultats</b> (violet) sont séparés du contenu : une tentative garde les réponses, <code>UserSkill</code> et <code>UserBadge</code> enregistrent ce qui est acquis. <code>Visibility</code> vaut PUBLIC ou PRIVATE ; <code>Difficulty</code> vaut BEGINNER, INTERMEDIATE ou ADVANCED.</p></section>
+
+<section class="page"><h2 style="margin-bottom:1mm">3.3 Diagrammes de séquence</h2>
+<h3 style="margin-top:0">Scénario 1 : passer un QCM (US7, US9, US10)</h3>
+<figure style="margin:0 0 1mm"><img src="../docs/uml/diagramme-sequence-qcm.svg" style="width:160mm" alt="Séquence QCM"><figcaption>Figure 4. L'intercepteur Angular ajoute le jeton JWT ; le serveur calcule seul le score et les récompenses.</figcaption></figure>
+<h3>Scénario 2 : ajouter une compétence avec un prérequis (US4)</h3>
+<figure style="margin:0 0 1mm"><img src="../docs/uml/diagramme-sequence-competence.svg" style="width:160mm" alt="Séquence compétence"><figcaption>Figure 5. La compétence est créée d'abord, puis chaque lien est ajouté par une requête séparée.</figcaption></figure>
+<p style="font-size:9.4pt">Pour détecter une boucle, le service part du prérequis choisi et remonte ses propres prérequis. S'il atteint la compétence modifiée, le lien est refusé. Les deux requêtes étant séparées, un refus du lien laisse la compétence créée sans ce prérequis : l'interface l'indique et recharge l'arbre.</p></section>
+
+<section class="page"><h2 style="margin-bottom:1mm">3.4 Diagramme d'activité : créer un MasterTree complet</h2>
+<p style="margin-bottom:1mm">Un arbre est complet quand il a une compétence finale et un QCM pour chaque compétence. La compétence finale est définie en dernier, car aucune compétence ne peut être ajoutée ensuite.</p>
+<figure style="margin:0"><img src="../docs/uml/diagramme-activite-mastertree.svg" style="height:229mm" alt="Diagramme d'activité"><figcaption>Figure 6. Création d'un MasterTree complet (US2 à US5). Un QCM peut aussi être ajouté avant la compétence finale.</figcaption></figure></section>
+
+<section class="page"><h2>3.5 Architecture générale</h2>
+<figure style="margin-top:0"><img src="../docs/uml/schema-architecture.svg" style="width:158mm" alt="Architecture"><figcaption>Figure 7. Architecture en trois services Docker.</figcaption></figure>
+<h3>Organisation des composants</h3>
+<ul><li><b>Frontend.</b> <code>core</code> contient les services et l'intercepteur, <code>features</code> les pages (authentification, espace principal, QCM), <code>shared</code> les éléments communs. Les pages chargent les données ; les composants comme <code>quiz-question-card</code> ou <code>skill-roadmap</code> reçoivent des <code>@Input</code> et émettent des <code>@Output</code>.</li>
+<li><b>Backend.</b> Le contrôleur reçoit des DTO validés, le service applique les règles métier, le repository accède aux données. Les entités ne sortent jamais de l'API.</li>
+<li><b>Données.</b> 14 entités, dont une relation multiple stockée dans une 15<sup>e</sup> table. Neuf migrations Flyway construisent le schéma et le catalogue initial.</li></ul>
+<h3>Choix de conception et technologies</h3>
+<table class="w"><tr><th style="width:52mm">Choix</th><th>Justification</th></tr>
+<tr><td>Angular 22 avec NgModules et Signals</td><td>Demandé par le module. Les Signals gardent l'état des pages sans bibliothèque supplémentaire.</td></tr>
+<tr><td>Spring Boot 3.5, Java 25</td><td>Validation, sécurité et accès aux données dans un seul cadre cohérent.</td></tr>
+<tr><td>PostgreSQL 17 et Flyway</td><td>Les données sont fortement reliées ; les contraintes d'unicité protègent même en cas de requêtes simultanées.</td></tr>
+<tr><td>JWT et BCrypt</td><td>L'API reste sans session. Les mots de passe sont hachés.</td></tr>
+<tr><td>Droits selon la relation à la classe</td><td>Une même personne peut enseigner et apprendre avec un seul compte.</td></tr>
+<tr><td>Score et récompenses calculés par le serveur</td><td>Le navigateur ne peut pas s'attribuer une compétence.</td></tr>
+<tr><td>XP calculés, non stockés</td><td>Le total ne peut pas diverger des compétences acquises.</td></tr>
+<tr><td>Docker Compose</td><td>Même démarrage sur chaque machine. L'image de production sert Angular avec Nginx ; le fichier <code>override</code> active par défaut le serveur de développement.</td></tr></table></section>
+
+<!-- 4 -->
+<section class="page"><h1 data-t="Réalisation incrémentale, tests et validation"><span>4</span>Réalisation incrémentale, tests et validation</h1>
+<h2>4.1 Parcours de l'enseignant</h2>
+<p>Les captures viennent de l'application en fonctionnement, avec des données de démonstration. L'enseignant crée sa classe, reçoit un code, puis ouvre son arbre dans l'espace de travail.</p>
+<figure><div class="shot" style="width:150mm;height:92mm;margin:auto"><img src="images/v2-classe.png" alt="Page My Class"></div><figcaption>Figure 8. « My Class » : le code d'invitation et la liste des arbres.</figcaption></figure>
+<figure><div class="shot" style="width:112mm;height:101mm;margin:auto"><img src="images/v2-workspace.png" alt="Espace de travail"></div><figcaption>Figure 9. L'espace de travail d'un arbre complet. L'ajout est bloqué, car la compétence finale est définie.</figcaption></figure></section>
+
+<section class="page"><h2>4.2 Parcours de l'étudiant</h2>
+<p>Dans cet exemple, l'étudiant a validé deux compétences sur cinq. Les deux suivantes sont disponibles, la dernière reste verrouillée.</p>
+<div class="two"><figure><div class="shot" style="height:78mm"><img src="images/v2-parcours.png" alt="Parcours"></div><figcaption>Figure 10. Arbre de l'étudiant.</figcaption></figure>
+<figure><div class="shot" style="height:78mm"><img src="images/v2-catalogue.png" alt="Catalogue" style="height:100%;object-fit:cover;object-position:left top"></div><figcaption>Figure 11. Catalogue public.</figcaption></figure></div>
+<div class="two"><figure><div class="shot" style="height:56mm"><img src="images/v2-qcm.png" alt="QCM"></div><figcaption>Figure 12. Passage d'un QCM.</figcaption></figure>
+<figure><div class="shot" style="height:56mm"><img src="images/v2-resultat.png" alt="Résultat"></div><figcaption>Figure 13. Résultat et compétence acquise.</figcaption></figure></div>
+<div class="two"><figure><div class="shot" style="height:55mm"><img src="images/v2-profil.png" alt="Profil" style="margin-top:-22%"></div><figcaption>Figure 14. Profil après le parcours complet.</figcaption></figure>
+<div><h3 style="margin-top:0">Ce que montre ce parcours</h3><ul><li>5 compétences validées, soit 50 + 80 + 120 + 120 + 150 = <b>520 XP</b>.</li><li>Un niveau tous les 100 XP : l'étudiant est au <b>niveau 6</b>.</li><li>La réussite de la compétence finale a donné <b>un badge</b>.</li></ul></div></div></section>
+
+<section class="page"><h2>4.3 Bilan comparatif du Product Backlog</h2>
+<p>Les colonnes « V2 » et « Final » s'appuient sur l'historique Git : le code présent le 9 décembre est celui du 5 décembre (<code>18a5dc8</code>), et la version finale date du 24 décembre (<code>0f6de51</code>).</p>
+<table><tr><th>Story</th><th class="c">Prévision<br>2 nov.</th><th class="c">V1<br>18 nov.</th><th class="c">V2<br>9 déc.</th><th class="c">Final<br>24 déc.</th></tr>
+<tr><td>US1 S'inscrire et se connecter</td><td class="c">V1</td><td class="c todo">?</td><td class="c">Terminé</td><td class="c">Terminé</td></tr>
+<tr><td>US2 Créer sa classe</td><td class="c">V1</td><td class="c todo">?</td><td class="c">Terminé</td><td class="c">Terminé</td></tr>
+<tr><td>US3 Gérer ses MasterTrees</td><td class="c">V1</td><td class="c todo">?</td><td class="c">Terminé</td><td class="c">Terminé</td></tr>
+<tr><td>US4 Compétences et prérequis</td><td class="c">V1</td><td class="c todo">?</td><td class="c">Terminé</td><td class="c">Terminé</td></tr>
+<tr><td>US5 Gérer un QCM</td><td class="c">V1</td><td class="c todo">?</td><td class="c">Terminé</td><td class="c">Terminé</td></tr>
+<tr><td>US6 Rejoindre une classe</td><td class="c">V2</td><td class="c todo">?</td><td class="c">API seule</td><td class="c">Terminé</td></tr>
+<tr><td>US7 Passer un QCM</td><td class="c">V2</td><td class="c todo">?</td><td class="c">Non fait</td><td class="c">Terminé</td></tr>
+<tr><td>US8 Voir sa progression</td><td class="c">V2</td><td class="c todo">?</td><td class="c">Non fait</td><td class="c">Terminé</td></tr>
+<tr><td>US9 XP et niveaux</td><td class="c">V2</td><td class="c todo">?</td><td class="c">Non fait</td><td class="c">Terminé</td></tr>
+<tr><td>US10 Badge final</td><td class="c">V2</td><td class="c todo">?</td><td class="c">Non fait</td><td class="c">Terminé</td></tr>
+<tr><td>US11 Catalogue public</td><td class="c">V2</td><td class="c todo">?</td><td class="c">Non fait</td><td class="c">Terminé</td></tr>
+<tr><td>US12 Gérer son profil</td><td class="c">V2</td><td class="c todo">?</td><td class="c">Non fait</td><td class="c">Terminé</td></tr>
+<tr><td>US13 Quitter une classe</td><td class="c">V2</td><td class="c todo">?</td><td class="c">API seule</td><td class="c">API seule</td></tr>
+<tr><td>US14 Administrer sa classe</td><td class="c">V2</td><td class="c todo">?</td><td class="c">API seule</td><td class="c">API seule</td></tr>
+<tr><td>US15 Suivi par l'enseignant</td><td class="c">V2</td><td class="c todo">?</td><td class="c">Non fait</td><td class="c">Non fait</td></tr>
+<tr><td>US16 Export dans un CV</td><td class="c">V2</td><td class="c todo">?</td><td class="c">Non fait</td><td class="c">Non fait</td></tr></table>
+<p><span class="todo">[À compléter : la colonne V1, et la colonne « Prévision » si le plan du 2 novembre était différent. Le premier commit du dépôt date du 2 décembre : l'état du 18 novembre ne peut pas être retrouvé dans Git.]</span></p>
+<h3>Analyse des écarts</h3>
+<p>Au 9 décembre, les 5 stories de l'enseignant étaient utilisables, mais aucune story de l'étudiant ne l'était dans l'interface. La boucle d'apprentissage a été fermée dans le dernier incrément. Au total, <b>12 stories sur 16 sont terminées</b>, soit 51 points sur 69. Deux sont disponibles dans l'API seulement (5 points) et deux ne sont pas réalisées (13 points).</p></section>
+
+<section class="page"><h2>4.4 Valeur ajoutée depuis la V1</h2>
+<p>Le tableau compare les deux états présents dans Git : le 5 décembre et la version finale.</p>
+<table class="w"><tr><th style="width:38mm"></th><th>5 décembre (<code>18a5dc8</code>)</th><th>Version finale (<code>0f6de51</code>)</th></tr>
+<tr><td><b>Étudiant</b></td><td>Pas de parcours utilisable dans l'interface</td><td>Rejoindre, suivre, passer un QCM, recommencer, gagner XP et badge</td></tr>
+<tr><td><b>Accès public</b></td><td>Aucun catalogue</td><td>Catalogue filtrable avec 5 parcours et leurs QCM</td></tr>
+<tr><td><b>Profil</b></td><td>Aucun</td><td>Statistiques, badges, données personnelles, mot de passe</td></tr>
+<tr><td><b>Modèle</b></td><td>9 entités</td><td>14 entités, avec tentatives, réponses et récompenses</td></tr>
+<tr><td><b>Tests</b></td><td>77 (53 backend, 24 frontend)</td><td>171 (125 backend, 46 frontend)</td></tr></table>
+<h3>Valeur fonctionnelle</h3>
+<p>L'application passe d'un outil de création de cours à une plateforme d'apprentissage complète. Le contenu de l'enseignant a maintenant un usage, et une personne sans classe peut commencer tout de suite.</p>
+<h3>Valeur technique</h3>
+<ul><li>Les règles d'accès sont regroupées dans un service unique, <code>RoadmapAccessService</code>, utilisé par le QCM et la progression.</li><li>Un verrou en base pendant l'envoi évite d'attribuer deux fois une récompense.</li><li>Un QCM déjà tenté est figé, pour que les anciens résultats gardent leur sens.</li></ul>
+<h2>4.5 Corrections et améliorations</h2>
+<h3>Remarques de l'enseignant</h3>
+<table class="w"><tr><th>Remarque</th><th style="width:34mm">Date</th><th>Action réalisée</th></tr><tr><td><span class="todo">[à compléter]</span></td><td><span class="todo">[à compléter]</span></td><td><span class="todo">[à compléter, ou « aucune remarque »]</span></td></tr></table>
+<h3>Protections présentes dans la version finale</h3>
+<table class="w"><tr><th style="width:62mm">Risque</th><th>Protection</th></tr>
+<tr><td>Supprimer une compétence peut couper le parcours</td><td>Ses prérequis sont transférés aux compétences qui en dépendaient.</td></tr>
+<tr><td>Modifier un QCM peut fausser les tentatives passées</td><td>La modification et la suppression sont refusées après une tentative.</td></tr>
+<tr><td>Un arbre peut avoir des étapes isolées</td><td>La compétence finale doit dépendre de toutes les autres.</td></tr>
+<tr><td>Une erreur interne peut exposer des détails techniques</td><td>Une réponse d'erreur neutre masque les détails de la base et du serveur.</td></tr></table></section>
+
+<section class="page"><h2>4.6 Tests et validation</h2>
+<p>Les tests ont été exécutés le 24 décembre 2026 sur une copie propre de la version finale.</p>
+<table><tr><th>Suite</th><th>Outils</th><th class="c">Tests</th><th class="c">Réussis</th><th class="c">Échecs</th></tr><tr><td>Backend</td><td>JUnit, Mockito, Maven</td><td class="c">125</td><td class="c">125</td><td class="c">0</td></tr><tr><td>Frontend</td><td>Vitest, Angular TestBed (14 fichiers)</td><td class="c">46</td><td class="c">46</td><td class="c">0</td></tr><tr><td><b>Total</b></td><td></td><td class="c"><b>171</b></td><td class="c"><b>171</b></td><td class="c"><b>0</b></td></tr></table>
+<h3>Couverture des critères d'acceptation</h3>
+<table class="w" style="font-size:8.4pt"><tr><th style="width:12mm">Story</th><th style="width:62mm">Critère vérifié</th><th>Test backend correspondant</th></tr>
+<tr><td>US1</td><td>Mot de passe haché ; jeton renvoyé</td><td><code>registerStoresNormalizedAccountAndPasswordHash</code><br><code>loginAuthenticatesEmailAndReturnsAnAccessToken</code></td></tr>
+<tr><td>US2</td><td>Une seule classe ; code de 8 caractères</td><td><code>rejectsCreatingASecondOwnedClass</code><br><code>generatesEightUppercaseCharactersWithoutAmbiguousSymbols</code></td></tr>
+<tr><td>US3</td><td>Création réservée au propriétaire</td><td><code>createsTreeWithinOwnedClass</code>, <code>rejectsCreationByNonOwner</code></td></tr>
+<tr><td>US4</td><td>Pas de boucle ; finale reliée à toutes</td><td><code>rejectsCircularDependency</code><br><code>finalSkillMustDependOnEveryRoadmapSkill</code></td></tr>
+<tr><td>US5</td><td>4 options ; QCM figé après tentative</td><td><code>rejectsAQuestionWhenItDoesNotHaveExactlyFourOptions</code><br><code>preventsChangingQuizContentAfterAnAttemptExists</code></td></tr>
+<tr><td>US6</td><td>Code normalisé ; pas de double inscription</td><td><code>joinsWithTrimmedAndUppercasedCode…</code><br><code>preventsDuplicateEnrollment</code></td></tr>
+<tr><td>US7</td><td>90 % est un échec ; compétence verrouillée refusée ; réponses cachées</td><td><code>treatsExactlyNinetyPercentAsFailure…</code><br><code>rejectsSubmissionForALockedSkill</code><br><code>returnsOrderedLearnerQuizWithoutCorrectAnswerFields</code></td></tr>
+<tr><td>US8</td><td>Déblocage par les prérequis</td><td><code>keepsASkillLockedUntilItsPrerequisitesAreEarned</code></td></tr>
+<tr><td>US9–10</td><td>Pas de récompense en double</td><td><code>retakeDoesNotAwardAnAlreadyEarnedSkillOrBadgeAgain</code></td></tr>
+<tr><td>US11</td><td>Filtre et tri du catalogue</td><td><code>filtersByCompletionStatusAndSortsByRequestedField</code></td></tr>
+<tr><td>US12</td><td>Ancien mot de passe exigé</td><td><code>rejectsWrongCurrentPassword</code></td></tr></table>
+<h3>Validation manuelle et limites</h3>
+<p>Le parcours complet a aussi été rejoué sur l'application démarrée avec Docker Compose : deux comptes, une classe, un arbre de 5 compétences, 5 QCM, puis 520 XP et un badge. Les données ont été créées par l'API ; un QCM a été passé dans l'interface.</p>
+<p>Il n'existe pas encore de test automatisé de bout en bout, et le taux de couverture du code n'est pas mesuré.</p></section>
+
+<section class="page"><h2>4.7 Product Backlog final actualisé</h2>
+<table class="w"><tr><th style="width:15mm">ID</th><th>Élément</th><th style="width:20mm">Priorité</th><th style="width:26mm">Statut</th><th>Reste à faire</th></tr>
+<tr><td>US1–US8</td><td>Boucle complète enseignant et étudiant</td><td>Must</td><td><b>Terminé</b></td><td>–</td></tr>
+<tr><td>US9–US12</td><td>XP, badge, catalogue, profil</td><td>Should</td><td><b>Terminé</b></td><td>–</td></tr>
+<tr><td>US13</td><td>Quitter une classe</td><td>Could</td><td>Partiel</td><td>Bouton et confirmation dans la page de la classe</td></tr>
+<tr><td>US14</td><td>Administrer sa classe</td><td>Could</td><td>Partiel</td><td>Écrans de modification, de suppression, des membres et du code</td></tr>
+<tr><td>US15</td><td>Suivi par l'enseignant</td><td>Should</td><td>Non réalisé</td><td>Requête de synthèse par classe et tableau de bord</td></tr>
+<tr><td>US16</td><td>Export dans un CV</td><td>Could</td><td>Non réalisé</td><td>Génération d'un document à partir du profil</td></tr></table>
+<h3>Éléments techniques ajoutés au backlog</h3>
+<table class="w"><tr><th style="width:15mm">ID</th><th>Élément</th><th style="width:20mm">Priorité</th><th style="width:26mm">Statut</th><th>Raison</th></tr>
+<tr><td>T1</td><td>Créer un pipe Angular personnalisé</td><td>Must</td><td>Non réalisé</td><td>Critère technique du module. Exemple utile : traduire la difficulté en français.</td></tr>
+<tr><td>T2</td><td>Ajouter des gardes de route</td><td>Should</td><td>Non réalisé</td><td>L'API est protégée, mais l'interface n'empêche pas d'ouvrir une page sans être connecté.</td></tr>
+<tr><td>T3</td><td>Créer la compétence et ses liens en une requête</td><td>Should</td><td>Non réalisé</td><td>Éviter une création incomplète si un prérequis est refusé.</td></tr>
+<tr><td>T4</td><td>Tester le parcours complet de bout en bout</td><td>Could</td><td>Non réalisé</td><td>Automatiser la vérification manuelle du 4.6.</td></tr>
+<tr><td>T5</td><td>Mettre à jour <code>PROJECT_BACKLOG.md</code></td><td>Should</td><td>Non réalisé</td><td>Plusieurs statuts ne correspondent plus au code.</td></tr></table>
+<h3>Corrections après la soutenance finale</h3>
+<table class="w"><tr><th>Demande</th><th>Correction</th><th style="width:30mm">Statut</th></tr><tr><td><span class="todo">[à compléter]</span></td><td><span class="todo">[à compléter, ou « aucune correction demandée »]</span></td><td><span class="todo">[à compléter]</span></td></tr></table>
+<h3>Ordre conseillé pour la suite</h3>
+<p>T1 vient en premier, car c'est un critère obligatoire et peu coûteux. US13 et US14 suivent : l'API est prête et testée, il ne manque que les écrans. US15 apporte ensuite le plus de valeur à l'enseignant.</p></section>
+
+<!-- 5 -->
+<section class="page"><h1 data-t="Bilan du projet et retour d'expérience"><span>5</span>Bilan du projet et retour d'expérience</h1>
+<h2>5.1 Objectifs atteints et écarts</h2>
+<table class="w"><tr><th style="width:62mm">Objectif</th><th style="width:22mm">Résultat</th><th>Commentaire</th></tr>
+<tr><td>Créer une classe et la partager</td><td>Atteint</td><td>L'administration de la classe reste sans écran.</td></tr>
+<tr><td>Construire un arbre cohérent</td><td>Atteint</td><td>Boucles, doublons et étapes isolées sont refusés.</td></tr>
+<tr><td>Débloquer selon les prérequis</td><td>Atteint</td><td>La règle est contrôlée par le serveur à chaque envoi.</td></tr>
+<tr><td>Récompenser la réussite</td><td>Atteint</td><td>XP, niveaux et badge final.</td></tr>
+<tr><td>Suivre les étudiants (US15)</td><td>Non atteint</td><td>Priorité donnée à la boucle de l'étudiant, sans laquelle il n'y a rien à suivre.</td></tr>
+<tr><td>Exporter un CV (US16)</td><td>Non atteint</td><td>Classé « Could » et indépendant du reste.</td></tr></table>
+<h2>5.2 Difficultés et solutions</h2>
+<p>Ces difficultés techniques se lisent dans le code et ses tests.</p>
+<table class="w"><tr><th style="width:62mm">Difficulté</th><th>Solution</th></tr>
+<tr><td>Un prérequis peut créer une boucle indirecte, invisible pour l'enseignant</td><td>Parcours du graphe avant chaque ajout, avec un refus explicite.</td></tr>
+<tr><td>Deux envois simultanés peuvent donner deux récompenses</td><td>Verrou en base pendant l'envoi, plus une contrainte d'unicité.</td></tr>
+<tr><td>Un QCM modifié rend les anciens résultats incompréhensibles</td><td>Contenu figé dès la première tentative.</td></tr>
+<tr><td>Un parcours public dans une classe privée crée une ambiguïté d'accès</td><td>Le catalogue exige que l'arbre <b>et</b> la classe soient publics.</td></tr></table>
+<p><span class="todo">[À compléter : difficultés d'organisation ou d'apprentissage réellement rencontrées par le groupe.]</span></p>
+<h2>5.3 Contribution de chaque membre</h2>
+<table class="w"><tr><th style="width:42mm">Membre</th><th>Contribution effective</th><th style="width:32mm">Part</th></tr>
+<tr><td>Ahmed Mensi</td><td><span class="todo">[à préciser]</span> Auteur de tous les commits du dépôt.</td><td><span class="todo">[à compléter]</span></td></tr>
+<tr><td><span class="todo">[autre membre]</span></td><td><span class="todo">[à compléter, ou supprimer la ligne]</span></td><td><span class="todo">[à compléter]</span></td></tr></table></section>
+
+<section class="page"><h2>5.4 Enseignements de la démarche</h2>
+<p><span class="todo">[À relire et à adapter : ces points sont déduits du dépôt, le vécu du groupe doit les confirmer.]</span></p>
+<ul><li><b>Livrer une tranche verticale plus tôt.</b> Au 9 décembre, toute la création était prête mais rien n'était utilisable par un étudiant. Un parcours minimal, avec une compétence et un QCM, aurait donné un retour plus rapide.</li>
+<li><b>Faire de petits incréments.</b> Le dernier commit fonctionnel modifie 148 fichiers. Des commits plus petits seraient plus faciles à relire et à expliquer.</li>
+<li><b>Tenir le backlog à jour.</b> Plusieurs éléments terminés portent encore le statut « Backlog » dans le dépôt. Mettre à jour le statut dans la même Pull Request que le code éviterait cet écart.</li>
+<li><b>Définir « terminé » dès le début.</b> US13 et US14 montrent qu'une API testée n'apporte pas de valeur tant qu'aucun écran ne l'utilise.</li>
+<li><b>Tester les règles, pas seulement les écrans.</b> Le seuil de 90 % ou le refus des boucles sont décrits par des tests lisibles, qui servent aussi de documentation.</li></ul>
+<h2>5.5 Limites</h2>
+<ul><li>L'enseignant ne voit pas les résultats de ses étudiants.</li><li>Un utilisateur ne peut posséder qu'une seule classe.</li><li>L'évaluation se limite aux QCM : elle mesure des connaissances, pas une pratique.</li><li>L'interface est en anglais seulement.</li><li>Le pipe personnalisé et les gardes de route manquent côté Angular.</li></ul>
+<h2>5.6 Perspectives</h2>
+<ol><li><b>Court terme :</b> pipe personnalisé, gardes de route, écrans d'administration de la classe.</li><li><b>Moyen terme :</b> tableau de bord de l'enseignant, avec les compétences où les étudiants échouent le plus.</li><li><b>Long terme :</b> export dans un CV avec un lien de vérification, et d'autres formes d'évaluation.</li></ol>
+<h2>5.7 Conclusion</h2>
+<p>MasterForge répond à la problématique de départ : l'ordre des notions est explicite, chaque étape est validée par une évaluation et l'étudiant voit où il en est. Les huit stories indispensables sont terminées et les 171 tests passent. Le travail restant concerne surtout le suivi par l'enseignant et quelques écrans d'administration.</p>
+<h2>Références</h2>
+<ul style="font-size:9.4pt"><li>Angular, documentation officielle : angular.dev</li><li>Spring Boot et Spring Security, documentation officielle : spring.io</li><li>PostgreSQL, documentation officielle : postgresql.org/docs</li><li>Flyway, documentation : documentation.red-gate.com/flyway</li><li>K. Schwaber et J. Sutherland, <i>The Scrum Guide</i>, 2020 : scrumguides.org</li><li><span class="todo">[À compléter : autres sources et outils d'assistance utilisés, y compris l'IA, selon les règles du module]</span></li></ul></section>
+
+<script>
+// Sommaire construit à partir des titres
+let h='';document.querySelectorAll('.page').forEach((p,i)=>{if(i<2)return;p.querySelectorAll('h1,h2').forEach(t=>{const m=t.tagName=='H1',n=m?t.querySelector('span').textContent+'. '+t.dataset.t:t.textContent;h+=`<li class="${m?'m':'s'}"><span>${n}</span><i></i><span>${i+1}</span></li>`})});
+document.getElementById('toc').innerHTML=h;
+</script></body></html>

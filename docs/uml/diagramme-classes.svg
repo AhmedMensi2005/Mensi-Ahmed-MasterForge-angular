@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="900" viewBox="0 0 1520 900" font-family="'Segoe UI', Arial, sans-serif">
+<title>Diagramme de classes</title><rect width="1520" height="900" fill="#fff"/>
+<rect x="10" y="70" width="236" height="74" rx="0" fill="#fff" stroke="#2563eb" stroke-width="1.4" stroke-dasharray=""/>
+<rect x="10" y="70" width="236" height="40" rx="0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4" stroke-dasharray=""/>
+<text x="128.0" y="97" font-size="18" text-anchor="middle" fill="#1f2937" font-weight="600">ClassEnrollment</text>
+<text x="22" y="132" font-size="16" text-anchor="start" fill="#1f2937">joinedAt: Instant</text>
+<rect x="326" y="40" width="236" height="140" rx="0" fill="#fff" stroke="#2563eb" stroke-width="1.4" stroke-dasharray=""/>
+<rect x="326" y="40" width="236" height="40" rx="0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4" stroke-dasharray=""/>
+<text x="444.0" y="67" font-size="18" text-anchor="middle" fill="#1f2937" font-weight="600">LearningClass</text>
+<text x="338" y="102" font-size="16" text-anchor="start" fill="#1f2937">name: String</text>
+<text x="338" y="124" font-size="16" text-anchor="start" fill="#1f2937">description: String</text>
+<text x="338" y="146" font-size="16" text-anchor="start" fill="#1f2937">visibility: Visibility</text>
+<text x="338" y="168" font-size="16" text-anchor="start" fill="#1f2937">joinCode: String</text>
+<rect x="642" y="40" width="236" height="140" rx="0" fill="#fff" stroke="#15803d" stroke-width="1.4" stroke-dasharray=""/>
+<rect x="642" y="40" width="236" height="40" rx="0" fill="#dcfce7" stroke="#15803d" stroke-width="1.4" stroke-dasharray=""/>
+<text x="760.0" y="67" font-size="18" text-anchor="middle" fill="#1f2937" font-weight="600">MasterTree</text>
+<text x="654" y="102" font-size="16" text-anchor="start" fill="#1f2937">title: String</text>
+<text x="654" y="124" font-size="16" text-anchor="start" fill="#1f2937">description: String</text>
+<text x="654" y="146" font-size="16" text-anchor="start" fill="#1f2937">iconUrl: String</text>
+<text x="654" y="168" font-size="16" text-anchor="start" fill="#1f2937">visibility: Visibility</text>
+<rect x="958" y="40" width="236" height="184" rx="0" fill="#fff" stroke="#15803d" stroke-width="1.4" stroke-dasharray=""/>
+<rect x="958" y="40" width="236" height="40" rx="0" fill="#dcfce7" stroke="#15803d" stroke-width="1.4" stroke-dasharray=""/>
+<text x="1076.0" y="67" font-size="18" text-anchor="middle" fill="#1f2937" font-weight="600">Skill</text>
+<text x="970" y="102" font-size="16" text-anchor="start" fill="#1f2937">title: String</text>
+<text x="970" y="124" font-size="16" text-anchor="start" fill="#1f2937">description: String</text>
+<text x="970" y="146" font-size="16" text-anchor="start" fill="#1f2937">difficulty: Difficulty</text>
+<text x="970" y="168" font-size="16" text-anchor="start" fill="#1f2937">xpReward: int</text>
+<text x="970" y="190" font-size="16" text-anchor="start" fill="#1f2937">position: int</text>
+<text x="970" y="212" font-size="16" text-anchor="start" fill="#1f2937">finalMasterSkill: boolean</text>
+<rect x="1274" y="60" width="236" height="74" rx="0" fill="#fff" stroke="#15803d" stroke-width="1.4" stroke-dasharray=""/>
+<rect x="1274" y="60" width="236" height="40" rx="0" fill="#dcfce7" stroke="#15803d" stroke-width="1.4" stroke-dasharray=""/>
+<text x="1392.0" y="87" font-size="18" text-anchor="middle" fill="#1f2937" font-weight="600">SkillPrerequisite</text>
+<text x="1286" y="122" font-size="16" text-anchor="start" fill="#1f2937">createdAt: Instant</text>
+<rect x="10" y="300" width="236" height="162" rx="0" fill="#fff" stroke="#2563eb" stroke-width="1.4" stroke-dasharray=""/>
+<rect x="10" y="300" width="236" height="40" rx="0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4" stroke-dasharray=""/>
+<text x="128.0" y="327" font-size="18" text-anchor="middle" fill="#1f2937" font-weight="600">User</text>
+<text x="22" y="362" font-size="16" text-anchor="start" fill="#1f2937">name: String</text>
+<text x="22" y="384" font-size="16" text-anchor="start" fill="#1f2937">lastName: String</text>
+<text x="22" y="406" font-size="16" text-anchor="start" fill="#1f2937">username: String</text>
+<text x="22" y="428" font-size="16" text-anchor="start" fill="#1f2937">email: String</text>
+<text x="22" y="450" font-size="16" text-anchor="start" fill="#1f2937">passwordHash: String</text>
+<rect x="326" y="380" width="236" height="74" rx="0" fill="#fff" stroke="#6d28d9" stroke-width="1.4" stroke-dasharray=""/>
+<rect x="326" y="380" width="236" height="40" rx="0" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.4" stroke-dasharray=""/>
+<text x="444.0" y="407" font-size="18" text-anchor="middle" fill="#1f2937" font-weight="600">UserBadge</text>
+<text x="338" y="442" font-size="16" text-anchor="start" fill="#1f2937">earnedAt: Instant</text>
+<rect x="642" y="370" width="236" height="96" rx="0" fill="#fff" stroke="#6d28d9" stroke-width="1.4" stroke-dasharray=""/>
+<rect x="642" y="370" width="236" height="40" rx="0" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.4" stroke-dasharray=""/>
+<text x="760.0" y="397" font-size="18" text-anchor="middle" fill="#1f2937" font-weight="600">Badge</text>
+<text x="654" y="432" font-size="16" text-anchor="start" fill="#1f2937">name: String</text>
+<text x="654" y="454" font-size="16" text-anchor="start" fill="#1f2937">description: String</text>
+<rect x="1274" y="300" width="236" height="96" rx="0" fill="#fff" stroke="#c2410c" stroke-width="1.4" stroke-dasharray=""/>
+<rect x="1274" y="300" width="236" height="40" rx="0" fill="#ffedd5" stroke="#c2410c" stroke-width="1.4" stroke-dasharray=""/>
+<text x="1392.0" y="327" font-size="18" text-anchor="middle" fill="#1f2937" font-weight="600">Quiz</text>
+<text x="1286" y="362" font-size="16" text-anchor="start" fill="#1f2937">title: String</text>
+<text x="1286" y="384" font-size="16" text-anchor="start" fill="#1f2937">description: String</text>
+<rect x="642" y="530" width="236" height="74" rx="0" fill="#fff" stroke="#6d28d9" stroke-width="1.4" stroke-dasharray=""/>
+<rect x="642" y="530" width="236" height="40" rx="0" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.4" stroke-dasharray=""/>
+<text x="760.0" y="557" font-size="18" text-anchor="middle" fill="#1f2937" font-weight="600">UserSkill</text>
+<text x="654" y="592" font-size="16" text-anchor="start" fill="#1f2937">earnedAt: Instant</text>
+<rect x="1274" y="510" width="236" height="96" rx="0" fill="#fff" stroke="#c2410c" stroke-width="1.4" stroke-dasharray=""/>
+<rect x="1274" y="510" width="236" height="40" rx="0" fill="#ffedd5" stroke="#c2410c" stroke-width="1.4" stroke-dasharray=""/>
+<text x="1392.0" y="537" font-size="18" text-anchor="middle" fill="#1f2937" font-weight="600">Question</text>
+<text x="1286" y="572" font-size="16" text-anchor="start" fill="#1f2937">content: String</text>
+<text x="1286" y="594" font-size="16" text-anchor="start" fill="#1f2937">position: int</text>
+<rect x="642" y="720" width="236" height="118" rx="0" fill="#fff" stroke="#6d28d9" stroke-width="1.4" stroke-dasharray=""/>
+<rect x="642" y="720" width="236" height="40" rx="0" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.4" stroke-dasharray=""/>
+<text x="760.0" y="747" font-size="18" text-anchor="middle" fill="#1f2937" font-weight="600">QuizAttempt</text>
+<text x="654" y="782" font-size="16" text-anchor="start" fill="#1f2937">submittedAt: Instant</text>
+<text x="654" y="804" font-size="16" text-anchor="start" fill="#1f2937">scorePercentage: BigDecimal</text>
+<text x="654" y="826" font-size="16" text-anchor="start" fill="#1f2937">passed: boolean</text>
+<rect x="958" y="750" width="236" height="54" rx="0" fill="#fff" stroke="#6d28d9" stroke-width="1.4" stroke-dasharray=""/>
+<rect x="958" y="750" width="236" height="40" rx="0" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.4" stroke-dasharray=""/>
+<text x="1076.0" y="777" font-size="18" text-anchor="middle" fill="#1f2937" font-weight="600">AttemptAnswer</text>
+<rect x="1274" y="720" width="236" height="118" rx="0" fill="#fff" stroke="#c2410c" stroke-width="1.4" stroke-dasharray=""/>
+<rect x="1274" y="720" width="236" height="40" rx="0" fill="#ffedd5" stroke="#c2410c" stroke-width="1.4" stroke-dasharray=""/>
+<text x="1392.0" y="747" font-size="18" text-anchor="middle" fill="#1f2937" font-weight="600">AnswerOption</text>
+<text x="1286" y="782" font-size="16" text-anchor="start" fill="#1f2937">content: String</text>
+<text x="1286" y="804" font-size="16" text-anchor="start" fill="#1f2937">position: int</text>
+<text x="1286" y="826" font-size="16" text-anchor="start" fill="#1f2937">correct: boolean</text>
+<polyline points="246,120 326,120" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray=""/>
+<polyline points="314.0,126.0 326,120 314.0,114.0" fill="none" stroke="#475569" stroke-width="1.5"/>
+<text x="252" y="113" font-size="15" text-anchor="start" fill="#1f2937" font-weight="600" stroke="#fff" stroke-width="5" paint-order="stroke">0..*</text>
+<text x="314" y="113" font-size="15" text-anchor="end" fill="#1f2937" font-weight="600" stroke="#fff" stroke-width="5" paint-order="stroke">1</text>
+<polyline points="642,120 562,120" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray=""/>
+<polyline points="574.0,114.0 562,120 574.0,126.0" fill="none" stroke="#475569" stroke-width="1.5"/>
+<text x="636" y="113" font-size="15" text-anchor="end" fill="#1f2937" font-weight="600" stroke="#fff" stroke-width="5" paint-order="stroke">0..*</text>
+<text x="574" y="113" font-size="15" text-anchor="start" fill="#1f2937" font-weight="600" stroke="#fff" stroke-width="5" paint-order="stroke">1</text>
+<polyline points="958,120 878,120" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray=""/>
+<polyline points="890.0,114.0 878,120 890.0,126.0" fill="none" stroke="#475569" stroke-width="1.5"/>
+<text x="952" y="113" font-size="15" text-anchor="end" fill="#1f2937" font-weight="600" stroke="#fff" stroke-width="5" paint-order="stroke">0..*</text>
+<text x="890" y="113" font-size="15" text-anchor="start" fill="#1f2937" font-weight="600" stroke="#fff" stroke-width="5" paint-order="stroke">1</text>
+<polyline points="1274,90 1194,90" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray=""/>
+<polyline points="1206.0,84.0 1194,90 1206.0,96.0" fill="none" stroke="#475569" stroke-width="1.5"/>
+<text x="1268" y="83" font-size="15" text-anchor="end" fill="#1f2937" font-weight="600" stroke="#fff" stroke-width="5" paint-order="stroke">0..*</text>
+<text x="1206" y="83" font-size="15" text-anchor="start" fill="#1f2937" font-weight="600" stroke="#fff" stroke-width="5" paint-order="stroke">1</text>
+<text x="1234.0" y="109" font-size="14" text-anchor="middle" fill="#1f2937" font-style="italic" stroke="#fff" stroke-width="5" paint-order="stroke">skill</text>
+<polyline points="1274,135 1194,135" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray=""/>
+<polyline points="1206.0,129.0 1194,135 1206.0,141.0" fill="none" stroke="#475569" stroke-width="1.5"/>
+<text x="1268" y="128" font-size="15" text-anchor="end" fill="#1f2937" font-weight="600" stroke="#fff" stroke-width="5" paint-order="stroke">0..*</text>
+<text x="1206" y="128" font-size="15" text-anchor="start" fill="#1f2937" font-weight="600" stroke="#fff" stroke-width="5" paint-order="stroke">1</text>
+<text x="1234.0" y="154" font-size="14" text-anchor="middle" fill="#1f2937" font-style="italic" stroke="#fff" stroke-width="5" paint-order="stroke">prérequis</text>
+<polyline points="128,144 128,300" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray=""/>
+<polyline points="122.0,288.0 128,300 134.0,288.0" fill="none" stroke="#475569" stroke-width="1.5"/>
+<text x="136" y="162" font-size="15" text-anchor="start" fill="#1f2937" font-weight="600" stroke="#fff" stroke-width="5" paint-order="stroke">0..*</text>
+<text x="136" y="290" font-size="15" text-anchor="start" fill="#1f2937" font-weight="600" stroke="#fff" stroke-width="5" paint-order="stroke">1</text>
+<polyline points="426,180 426,325 246,325" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray=""/>
+<polyline points="258.0,319.0 246,325 258.0,331.0" fill="none" stroke="#475569" stroke-width="1.5"/>
+<text x="434" y="200" font-size="15" text-anchor="start" fill="#1f2937" font-weight="600" stroke="#fff" stroke-width="5" paint-order="stroke">0..1</text>
+<text x="260" y="318" font-size="15" text-anchor="start" fill="#1f2937" font-weight="600" stroke="#fff" stroke-width="5" paint-order="stroke">1</text>
+<text x="326" y="344" font-size="14" text-anchor="middle" fill="#1f2937" font-style="italic" stroke="#fff" stroke-width="5" paint-order="stroke">propriétaire</text>
+<polyline points="326,430 246,430" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray=""/>
+<polyline points="258.0,424.0 246,430 258.0,436.0" fill="none" stroke="#475569" stroke-width="1.5"/>
+<text x="320" y="423" font-size="15" text-anchor="end" fill="#1f2937" font-weight="600" stroke="#fff" stroke-width="5" paint-order="stroke">0..*</text>
+<text x="258" y="423" font-size="15" text-anchor="start" fill="#1f2937" font-weight="600" stroke="#fff" stroke-width="5" paint-order="stroke">1</text>
+<polyline points="562,430 642,430" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray=""/>
+<polyline points="630.0,436.0 642,430 630.0,424.0" fill="none" stroke="#475569" stroke-width="1.5"/>
+<text x="568" y="423" font-size="15" text-anchor="start" fill="#1f2937" font-weight="600" stroke="#fff" stroke-width="5" paint-order="stroke">0..*</text>
+<text x="630" y="423" font-size="15" text-anchor="end" fill="#1f2937" font-weight="600" stroke="#fff" stroke-width="5" paint-order="stroke">1</text>
+<polyline points="878,410 998,410 998,224" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray=""/>
+<polyline points="1004.0,236.0 998,224 992.0,236.0" fill="none" stroke="#475569" stroke-width="1.5"/>
+<text x="884" y="403" font-size="15" text-anchor="start" fill="#1f2937" font-weight="600" stroke="#fff" stroke-width="5" paint-order="stroke">0..1</text>
+<text x="1005" y="246" font-size="15" text-anchor="start" fill="#1f2937" font-weight="600" stroke="#fff" stroke-width="5" paint-order="stroke">1</text>
+<polyline points="878,570 1070,570 1070,224" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray=""/>
+<polyline points="1076.0,236.0 1070,224 1064.0,236.0" fill="none" stroke="#475569" stroke-width="1.5"/>
+<text x="884" y="563" font-size="15" text-anchor="start" fill="#1f2937" font-weight="600" stroke="#fff" stroke-width="5" paint-order="stroke">0..*</text>
+<text x="1077" y="246" font-size="15" text-anchor="start" fill="#1f2937" font-weight="600" stroke="#fff" stroke-width="5" paint-order="stroke">1</text>
+<polyline points="1274,330 1142,330 1142,224" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray=""/>
+<polyline points="1148.0,236.0 1142,224 1136.0,236.0" fill="none" stroke="#475569" stroke-width="1.5"/>
+<text x="1268" y="323" font-size="15" text-anchor="end" fill="#1f2937" font-weight="600" stroke="#fff" stroke-width="5" paint-order="stroke">0..1</text>
+<text x="1149" y="246" font-size="15" text-anchor="start" fill="#1f2937" font-weight="600" stroke="#fff" stroke-width="5" paint-order="stroke">1</text>
+<polyline points="642,570 160,570 160,462" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray=""/>
+<polyline points="166.0,474.0 160,462 154.0,474.0" fill="none" stroke="#475569" stroke-width="1.5"/>
+<text x="636" y="563" font-size="15" text-anchor="end" fill="#1f2937" font-weight="600" stroke="#fff" stroke-width="5" paint-order="stroke">0..*</text>
+<text x="168" y="484" font-size="15" text-anchor="start" fill="#1f2937" font-weight="600" stroke="#fff" stroke-width="5" paint-order="stroke">1</text>
+<polyline points="642,780 80,780 80,462" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray=""/>
+<polyline points="86.0,474.0 80,462 74.0,474.0" fill="none" stroke="#475569" stroke-width="1.5"/>
+<text x="636" y="773" font-size="15" text-anchor="end" fill="#1f2937" font-weight="600" stroke="#fff" stroke-width="5" paint-order="stroke">0..*</text>
+<text x="88" y="484" font-size="15" text-anchor="start" fill="#1f2937" font-weight="600" stroke="#fff" stroke-width="5" paint-order="stroke">1</text>
+<polyline points="732,604 732,720" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray=""/>
+<polyline points="726.0,708.0 732,720 738.0,708.0" fill="none" stroke="#475569" stroke-width="1.5"/>
+<text x="740" y="622" font-size="15" text-anchor="start" fill="#1f2937" font-weight="600" stroke="#fff" stroke-width="5" paint-order="stroke">0..1</text>
+<text x="740" y="710" font-size="15" text-anchor="start" fill="#1f2937" font-weight="600" stroke="#fff" stroke-width="5" paint-order="stroke">1</text>
+<text x="770" y="668.0" font-size="14" text-anchor="start" fill="#1f2937" font-style="italic" stroke="#fff" stroke-width="5" paint-order="stroke">tentative réussie</text>
+<polyline points="856,720 856,694 1170,694 1170,374 1274,374" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray=""/>
+<polyline points="1262.0,380.0 1274,374 1262.0,368.0" fill="none" stroke="#475569" stroke-width="1.5"/>
+<text x="848" y="712" font-size="15" text-anchor="end" fill="#1f2937" font-weight="600" stroke="#fff" stroke-width="5" paint-order="stroke">0..*</text>
+<text x="1262" y="367" font-size="15" text-anchor="end" fill="#1f2937" font-weight="600" stroke="#fff" stroke-width="5" paint-order="stroke">1</text>
+<polyline points="1392,510 1392,396" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray=""/>
+<polygon points="1392,396 1398.0,407.0 1392.0,418.0 1386.0,407.0" fill="#475569" stroke="#475569"/>
+<text x="1400" y="502" font-size="15" text-anchor="start" fill="#1f2937" font-weight="600" stroke="#fff" stroke-width="5" paint-order="stroke">1..*</text>
+<text x="1404" y="418" font-size="15" text-anchor="start" fill="#1f2937" font-weight="600" stroke="#fff" stroke-width="5" paint-order="stroke">1</text>
+<polyline points="1392,720 1392,606" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray=""/>
+<polygon points="1392,606 1398.0,617.0 1392.0,628.0 1386.0,617.0" fill="#475569" stroke="#475569"/>
+<text x="1400" y="712" font-size="15" text-anchor="start" fill="#1f2937" font-weight="600" stroke="#fff" stroke-width="5" paint-order="stroke">4</text>
+<text x="1404" y="628" font-size="15" text-anchor="start" fill="#1f2937" font-weight="600" stroke="#fff" stroke-width="5" paint-order="stroke">1</text>
+<polyline points="958,778 878,778" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray=""/>
+<polyline points="890.0,772.0 878,778 890.0,784.0" fill="none" stroke="#475569" stroke-width="1.5"/>
+<text x="952" y="771" font-size="15" text-anchor="end" fill="#1f2937" font-weight="600" stroke="#fff" stroke-width="5" paint-order="stroke">1..*</text>
+<text x="890" y="771" font-size="15" text-anchor="start" fill="#1f2937" font-weight="600" stroke="#fff" stroke-width="5" paint-order="stroke">1</text>
+<polyline points="1194,790 1274,790" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray=""/>
+<polyline points="1262.0,796.0 1274,790 1262.0,784.0" fill="none" stroke="#475569" stroke-width="1.5"/>
+<text x="1200" y="783" font-size="15" text-anchor="start" fill="#1f2937" font-weight="600" stroke="#fff" stroke-width="5" paint-order="stroke">0..*</text>
+<text x="1262" y="783" font-size="15" text-anchor="end" fill="#1f2937" font-weight="600" stroke="#fff" stroke-width="5" paint-order="stroke">0..*</text>
+<text x="1234.0" y="809" font-size="14" text-anchor="middle" fill="#1f2937" font-style="italic" stroke="#fff" stroke-width="5" paint-order="stroke">choix</text>
+<polyline points="1108,750 1108,720 1234,720 1234,580 1274,580" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray=""/>
+<polyline points="1262.0,586.0 1274,580 1262.0,574.0" fill="none" stroke="#475569" stroke-width="1.5"/>
+<text x="1116" y="744" font-size="15" text-anchor="start" fill="#1f2937" font-weight="600" stroke="#fff" stroke-width="5" paint-order="stroke">0..*</text>
+<text x="1264" y="573" font-size="15" text-anchor="end" fill="#1f2937" font-weight="600" stroke="#fff" stroke-width="5" paint-order="stroke">1</text>
+<rect x="20" y="866" width="18" height="18" rx="0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4" stroke-dasharray=""/>
+<text x="46" y="881" font-size="16" text-anchor="start" fill="#1f2937">Utilisateurs et classes</text>
+<rect x="235" y="866" width="18" height="18" rx="0" fill="#dcfce7" stroke="#15803d" stroke-width="1.4" stroke-dasharray=""/>
+<text x="261" y="881" font-size="16" text-anchor="start" fill="#1f2937">Parcours</text>
+<rect x="360" y="866" width="18" height="18" rx="0" fill="#ffedd5" stroke="#c2410c" stroke-width="1.4" stroke-dasharray=""/>
+<text x="386" y="881" font-size="16" text-anchor="start" fill="#1f2937">QCM</text>
+<rect x="445" y="866" width="18" height="18" rx="0" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.4" stroke-dasharray=""/>
+<text x="471" y="881" font-size="16" text-anchor="start" fill="#1f2937">Résultats de l&#x27;apprenant</text>
+<polyline points="700,875 750,875" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray=""/>
+<polyline points="738.0,881.0 750,875 738.0,869.0" fill="none" stroke="#475569" stroke-width="1.5"/>
+<text x="760" y="881" font-size="16" text-anchor="start" fill="#1f2937">association navigable</text>
+<polyline points="940,875 990,875" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray=""/>
+<polygon points="990,875 979.0,881.0 968.0,875.0 979.0,869.0" fill="#475569" stroke="#475569"/>
+<text x="1000" y="881" font-size="16" text-anchor="start" fill="#1f2937">composition</text>
+</svg>

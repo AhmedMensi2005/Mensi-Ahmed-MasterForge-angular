@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1290" viewBox="0 0 1000 1290" font-family="'Segoe UI', Arial, sans-serif">
+<title>Diagramme de cas d&#x27;utilisation</title><rect width="1000" height="1290" fill="#fff"/>
+<rect x="205" y="10" width="785" height="1232" rx="0" fill="#fff" stroke="#1f2937" stroke-width="2" stroke-dasharray=""/>
+<text x="597" y="36" font-size="19" text-anchor="middle" fill="#1f2937" font-weight="600">Plateforme MasterForge</text>
+<rect x="217" y="50" width="761" height="132" rx="8" fill="#fafafa" stroke="#cbd5e1" stroke-width="1" stroke-dasharray=""/>
+<text x="966" y="72" font-size="15" text-anchor="end" fill="#6b7280" font-weight="600">Compte</text>
+<rect x="217" y="196" width="761" height="437" rx="8" fill="#fafafa" stroke="#cbd5e1" stroke-width="1" stroke-dasharray=""/>
+<text x="966" y="218" font-size="15" text-anchor="end" fill="#2563eb" font-weight="600">Apprendre</text>
+<rect x="217" y="647" width="761" height="193" rx="8" fill="#fafafa" stroke="#cbd5e1" stroke-width="1" stroke-dasharray=""/>
+<text x="966" y="669" font-size="15" text-anchor="end" fill="#15803d" font-weight="600">Vie de la classe</text>
+<rect x="217" y="854" width="761" height="376" rx="8" fill="#fafafa" stroke="#cbd5e1" stroke-width="1" stroke-dasharray=""/>
+<text x="966" y="876" font-size="15" text-anchor="end" fill="#c2410c" font-weight="600">Créer et enseigner</text>
+<polyline points="113,105 250,86" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray=""/>
+<polyline points="113,105 250,147" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray=""/>
+<polyline points="113,400 250,232" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray=""/>
+<polyline points="113,400 250,293" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray=""/>
+<polyline points="113,400 250,354" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray=""/>
+<polyline points="113,400 250,415" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray=""/>
+<polyline points="113,400 250,476" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray=""/>
+<polyline points="113,400 250,537" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray=""/>
+<polyline points="113,400 250,598" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray=""/>
+<polyline points="113,740 250,683" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray=""/>
+<polyline points="113,740 250,744" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray=""/>
+<polyline points="113,740 250,805" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray=""/>
+<polyline points="113,1045 250,805" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray=""/>
+<polyline points="113,1045 250,890" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray=""/>
+<polyline points="113,1045 250,951" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray=""/>
+<polyline points="113,1045 250,1012" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray=""/>
+<polyline points="113,1045 250,1073" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray=""/>
+<polyline points="113,1045 250,1134" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray=""/>
+<polyline points="113,1045 250,1195" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray=""/>
+<ellipse cx="385" cy="86" rx="135" ry="25" fill="#eceff3" stroke="#6b7280" stroke-width="1.6" stroke-dasharray=""/>
+<text x="385" y="91.4" font-size="15.5" text-anchor="middle" fill="#1f2937">S&#x27;inscrire</text>
+<ellipse cx="385" cy="147" rx="135" ry="25" fill="#eceff3" stroke="#6b7280" stroke-width="1.6" stroke-dasharray=""/>
+<text x="385" y="152.4" font-size="15.5" text-anchor="middle" fill="#1f2937">Se connecter</text>
+<ellipse cx="385" cy="232" rx="135" ry="25" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" stroke-dasharray=""/>
+<text x="385" y="237.4" font-size="15.5" text-anchor="middle" fill="#1f2937">Gérer son profil</text>
+<ellipse cx="385" cy="293" rx="135" ry="25" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" stroke-dasharray=""/>
+<text x="385" y="298.4" font-size="15.5" text-anchor="middle" fill="#1f2937">Parcourir le catalogue public</text>
+<ellipse cx="385" cy="354" rx="135" ry="25" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" stroke-dasharray=""/>
+<text x="385" y="350.1" font-size="15.5" text-anchor="middle" fill="#1f2937">Suivre sa progression</text>
+<text x="385" y="368.7" font-size="15.5" text-anchor="middle" fill="#1f2937">sur un parcours</text>
+<ellipse cx="385" cy="415" rx="135" ry="25" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" stroke-dasharray=""/>
+<text x="385" y="411.1" font-size="15.5" text-anchor="middle" fill="#1f2937">Passer le QCM</text>
+<text x="385" y="429.7" font-size="15.5" text-anchor="middle" fill="#1f2937">d&#x27;une compétence</text>
+<ellipse cx="385" cy="476" rx="135" ry="25" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" stroke-dasharray=""/>
+<text x="385" y="472.1" font-size="15.5" text-anchor="middle" fill="#1f2937">Rejoindre une classe</text>
+<text x="385" y="490.7" font-size="15.5" text-anchor="middle" fill="#1f2937">avec un code</text>
+<ellipse cx="385" cy="537" rx="135" ry="25" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" stroke-dasharray=""/>
+<text x="385" y="542.4" font-size="15.5" text-anchor="middle" fill="#1f2937">Créer sa classe</text>
+<ellipse cx="385" cy="598" rx="135" ry="25" fill="#fff" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="385" y="594.1" font-size="15.5" text-anchor="middle" fill="#1f2937">Exporter ses compétences</text>
+<text x="385" y="612.7" font-size="15.5" text-anchor="middle" fill="#1f2937">dans un CV</text>
+<ellipse cx="385" cy="683" rx="135" ry="25" fill="#dcfce7" stroke="#15803d" stroke-width="1.6" stroke-dasharray=""/>
+<text x="385" y="679.1" font-size="15.5" text-anchor="middle" fill="#1f2937">Suivre les parcours privés</text>
+<text x="385" y="697.7" font-size="15.5" text-anchor="middle" fill="#1f2937">de ses classes</text>
+<ellipse cx="385" cy="744" rx="135" ry="25" fill="#dcfce7" stroke="#15803d" stroke-width="1.6" stroke-dasharray=""/>
+<text x="385" y="749.4" font-size="15.5" text-anchor="middle" fill="#1f2937">Quitter une classe *</text>
+<ellipse cx="385" cy="805" rx="135" ry="25" fill="#dcfce7" stroke="#15803d" stroke-width="1.6" stroke-dasharray=""/>
+<text x="385" y="810.4" font-size="15.5" text-anchor="middle" fill="#1f2937">Consulter les membres *</text>
+<ellipse cx="385" cy="890" rx="135" ry="25" fill="#ffedd5" stroke="#c2410c" stroke-width="1.6" stroke-dasharray=""/>
+<text x="385" y="886.1" font-size="15.5" text-anchor="middle" fill="#1f2937">Modifier ou supprimer</text>
+<text x="385" y="904.7" font-size="15.5" text-anchor="middle" fill="#1f2937">sa classe *</text>
+<ellipse cx="385" cy="951" rx="135" ry="25" fill="#ffedd5" stroke="#c2410c" stroke-width="1.6" stroke-dasharray=""/>
+<text x="385" y="947.1" font-size="15.5" text-anchor="middle" fill="#1f2937">Partager le code</text>
+<text x="385" y="965.7" font-size="15.5" text-anchor="middle" fill="#1f2937">d&#x27;invitation</text>
+<ellipse cx="385" cy="1012" rx="135" ry="25" fill="#ffedd5" stroke="#c2410c" stroke-width="1.6" stroke-dasharray=""/>
+<text x="385" y="1017.4" font-size="15.5" text-anchor="middle" fill="#1f2937">Gérer les MasterTrees</text>
+<ellipse cx="385" cy="1073" rx="135" ry="25" fill="#ffedd5" stroke="#c2410c" stroke-width="1.6" stroke-dasharray=""/>
+<text x="385" y="1069.1" font-size="15.5" text-anchor="middle" fill="#1f2937">Gérer les compétences</text>
+<text x="385" y="1087.7" font-size="15.5" text-anchor="middle" fill="#1f2937">et leurs prérequis</text>
+<ellipse cx="385" cy="1134" rx="135" ry="25" fill="#ffedd5" stroke="#c2410c" stroke-width="1.6" stroke-dasharray=""/>
+<text x="385" y="1130.1" font-size="15.5" text-anchor="middle" fill="#1f2937">Gérer le QCM</text>
+<text x="385" y="1148.7" font-size="15.5" text-anchor="middle" fill="#1f2937">d&#x27;une compétence</text>
+<ellipse cx="385" cy="1195" rx="135" ry="25" fill="#fff" stroke="#c2410c" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="385" y="1191.1" font-size="15.5" text-anchor="middle" fill="#1f2937">Suivre la progression</text>
+<text x="385" y="1209.7" font-size="15.5" text-anchor="middle" fill="#1f2937">des étudiants</text>
+<ellipse cx="820" cy="354" rx="135" ry="25" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" stroke-dasharray=""/>
+<text x="820" y="350.1" font-size="15.5" text-anchor="middle" fill="#1f2937">Vérifier l&#x27;accès</text>
+<text x="820" y="368.7" font-size="15.5" text-anchor="middle" fill="#1f2937">et les prérequis</text>
+<polyline points="512,405 689,362" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 5"/>
+<polyline points="678.8,370.7 689,362 675.9,359.0" fill="none" stroke="#475569" stroke-width="1.5"/>
+<text x="600.5" y="369.5" font-size="14" text-anchor="middle" fill="#1f2937" font-style="italic" stroke="#fff" stroke-width="5" paint-order="stroke">«include»</text>
+<ellipse cx="820" cy="415" rx="135" ry="25" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" stroke-dasharray=""/>
+<text x="820" y="411.1" font-size="15.5" text-anchor="middle" fill="#1f2937">Obtenir la compétence</text>
+<text x="820" y="429.7" font-size="15.5" text-anchor="middle" fill="#1f2937">et ses XP</text>
+<polyline points="685,415 520,415" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 5"/>
+<polyline points="532.0,409.0 520,415 532.0,421.0" fill="none" stroke="#475569" stroke-width="1.5"/>
+<text x="602.5" y="407.0" font-size="14" text-anchor="middle" fill="#1f2937" font-style="italic" stroke="#fff" stroke-width="5" paint-order="stroke">«extend» [&gt; 90 %]</text>
+<ellipse cx="820" cy="537" rx="135" ry="25" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" stroke-dasharray=""/>
+<text x="820" y="542.4" font-size="15.5" text-anchor="middle" fill="#1f2937">Obtenir un badge</text>
+<polyline points="820,512 820,440" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 5"/>
+<polyline points="826.0,452.0 820,440 814.0,452.0" fill="none" stroke="#475569" stroke-width="1.5"/>
+<text x="820.0" y="476.0" font-size="14" text-anchor="middle" fill="#1f2937" font-style="italic" stroke="#fff" stroke-width="5" paint-order="stroke"></text>
+<text x="832" y="481.0" font-size="14" text-anchor="start" fill="#1f2937" font-style="italic" stroke="#fff" stroke-width="5" paint-order="stroke">«extend» [finale]</text>
+<ellipse cx="820" cy="951" rx="135" ry="25" fill="#ffedd5" stroke="#c2410c" stroke-width="1.6" stroke-dasharray=""/>
+<text x="820" y="956.4" font-size="15.5" text-anchor="middle" fill="#1f2937">Régénérer le code *</text>
+<polyline points="685,951 520,951" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 5"/>
+<polyline points="532.0,945.0 520,951 532.0,957.0" fill="none" stroke="#475569" stroke-width="1.5"/>
+<text x="602.5" y="943.0" font-size="14" text-anchor="middle" fill="#1f2937" font-style="italic" stroke="#fff" stroke-width="5" paint-order="stroke">«extend»</text>
+<g fill="none" stroke="#1f2937" stroke-width="2"><circle cx="85" cy="81" r="12" fill="#fff"/><path d="M85 93V125M65 105H105M85 125L69 149M85 125L101 149"/></g>
+<text x="85" y="169" font-size="16" text-anchor="middle" fill="#1f2937" font-weight="600" stroke="#fff" stroke-width="5" paint-order="stroke">Visiteur</text>
+<text x="85" y="188" font-size="14" text-anchor="middle" fill="#64748b" stroke="#fff" stroke-width="5" paint-order="stroke">non connecté</text>
+<g fill="none" stroke="#1f2937" stroke-width="2"><circle cx="85" cy="376" r="12" fill="#fff"/><path d="M85 388V420M65 400H105M85 420L69 444M85 420L101 444"/></g>
+<text x="85" y="464" font-size="16" text-anchor="middle" fill="#1f2937" font-weight="600" stroke="#fff" stroke-width="5" paint-order="stroke">Utilisateur</text>
+<text x="85" y="483" font-size="14" text-anchor="middle" fill="#64748b" stroke="#fff" stroke-width="5" paint-order="stroke">connecté (JWT)</text>
+<g fill="none" stroke="#1f2937" stroke-width="2"><circle cx="85" cy="716" r="12" fill="#fff"/><path d="M85 728V760M65 740H105M85 760L69 784M85 760L101 784"/></g>
+<text x="85" y="804" font-size="16" text-anchor="middle" fill="#1f2937" font-weight="600" stroke="#fff" stroke-width="5" paint-order="stroke">Membre</text>
+<text x="85" y="823" font-size="14" text-anchor="middle" fill="#64748b" stroke="#fff" stroke-width="5" paint-order="stroke">étudiant d&#x27;une classe</text>
+<g fill="none" stroke="#1f2937" stroke-width="2"><circle cx="85" cy="1021" r="12" fill="#fff"/><path d="M85 1033V1065M65 1045H105M85 1065L69 1089M85 1065L101 1089"/></g>
+<text x="85" y="1109" font-size="16" text-anchor="middle" fill="#1f2937" font-weight="600" stroke="#fff" stroke-width="5" paint-order="stroke">Propriétaire</text>
+<text x="85" y="1128" font-size="14" text-anchor="middle" fill="#64748b" stroke="#fff" stroke-width="5" paint-order="stroke">enseignant</text>
+<polyline points="85,702 85,492" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray=""/>
+<polygon points="94.0,509.0 85,492 76.0,509.0" fill="#fff" stroke="#475569" stroke-width="1.5"/>
+<polyline points="57,1045 14,1045 14,400 57,400" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray=""/>
+<polygon points="40.0,409.0 57,400 40.0,391.0" fill="#fff" stroke="#475569" stroke-width="1.5"/>
+<ellipse cx="34" cy="1266" rx="22" ry="10" fill="#dcfce7" stroke="#15803d"/><ellipse cx="235" cy="1266" rx="22" ry="10" fill="#fff" stroke="#15803d" stroke-dasharray="5 3"/>
+<text x="64" y="1271" font-size="15" text-anchor="start" fill="#1f2937">réalisé</text>
+<text x="265" y="1271" font-size="15" text-anchor="start" fill="#1f2937">prévu, non réalisé</text>
+<text x="430" y="1271" font-size="15" text-anchor="start" fill="#1f2937">* réalisé dans l&#x27;API, sans écran dans l&#x27;interface</text>
+</svg>

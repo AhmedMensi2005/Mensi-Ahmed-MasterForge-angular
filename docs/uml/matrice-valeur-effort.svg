@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" font-family="'Segoe UI', Arial, sans-serif">
+<title>Matrice valeur / effort</title><rect width="1000" height="560" fill="#fff"/>
+<rect x="70" y="14" width="455.0" height="245.0" rx="0" fill="#dcfce7" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray=""/>
+<rect x="525.0" y="14" width="455.0" height="245.0" rx="0" fill="#dbeafe" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray=""/>
+<rect x="70" y="259.0" width="455.0" height="245.0" rx="0" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray=""/>
+<rect x="525.0" y="259.0" width="455.0" height="245.0" rx="0" fill="#ffedd5" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray=""/>
+<text x="82" y="38" font-size="16" text-anchor="start" fill="#475569" font-weight="600">Gains rapides</text>
+<text x="968" y="38" font-size="16" text-anchor="end" fill="#475569" font-weight="600">Projets majeurs</text>
+<text x="82" y="492" font-size="16" text-anchor="start" fill="#475569" font-weight="600">Compléments</text>
+<text x="968" y="492" font-size="16" text-anchor="end" fill="#475569" font-weight="600">À différer</text>
+<rect x="253.0" y="60.25" width="56" height="30" rx="15" fill="#fff" stroke="#2563eb" stroke-width="1.8" stroke-dasharray=""/>
+<text x="281.0" y="81.25" font-size="15" text-anchor="middle" fill="#1f2937" font-weight="600">US1</text>
+<rect x="315.0" y="60.25" width="56" height="30" rx="15" fill="#fff" stroke="#2563eb" stroke-width="1.8" stroke-dasharray=""/>
+<text x="343.0" y="81.25" font-size="15" text-anchor="middle" fill="#1f2937" font-weight="600">US2</text>
+<rect x="377.0" y="60.25" width="56" height="30" rx="15" fill="#fff" stroke="#2563eb" stroke-width="1.8" stroke-dasharray=""/>
+<text x="405.0" y="81.25" font-size="15" text-anchor="middle" fill="#1f2937" font-weight="600">US3</text>
+<rect x="830.0" y="60.25" width="56" height="30" rx="15" fill="#fff" stroke="#2563eb" stroke-width="1.8" stroke-dasharray=""/>
+<text x="858.0" y="81.25" font-size="15" text-anchor="middle" fill="#1f2937" font-weight="600">US4</text>
+<rect x="892.0" y="60.25" width="56" height="30" rx="15" fill="#fff" stroke="#2563eb" stroke-width="1.8" stroke-dasharray=""/>
+<text x="920.0" y="81.25" font-size="15" text-anchor="middle" fill="#1f2937" font-weight="600">US7</text>
+<rect x="629.8000000000001" y="60.25" width="56" height="30" rx="15" fill="#fff" stroke="#2563eb" stroke-width="1.8" stroke-dasharray=""/>
+<text x="657.8000000000001" y="81.25" font-size="15" text-anchor="middle" fill="#1f2937" font-weight="600">US5</text>
+<rect x="691.8000000000001" y="60.25" width="56" height="30" rx="15" fill="#fff" stroke="#2563eb" stroke-width="1.8" stroke-dasharray=""/>
+<text x="719.8000000000001" y="81.25" font-size="15" text-anchor="middle" fill="#1f2937" font-weight="600">US8</text>
+<rect x="315.0" y="182.75" width="56" height="30" rx="15" fill="#fff" stroke="#2563eb" stroke-width="1.8" stroke-dasharray=""/>
+<text x="343.0" y="203.75" font-size="15" text-anchor="middle" fill="#1f2937" font-weight="600">US6</text>
+<rect x="133.0" y="305.25" width="56" height="30" rx="15" fill="#fff" stroke="#2563eb" stroke-width="1.8" stroke-dasharray=""/>
+<text x="161.0" y="326.25" font-size="15" text-anchor="middle" fill="#1f2937" font-weight="600">US9</text>
+<rect x="253.0" y="305.25" width="56" height="30" rx="15" fill="#fff" stroke="#2563eb" stroke-width="1.8" stroke-dasharray=""/>
+<text x="281.0" y="326.25" font-size="15" text-anchor="middle" fill="#1f2937" font-weight="600">US10</text>
+<rect x="315.0" y="305.25" width="56" height="30" rx="15" fill="#fff" stroke="#2563eb" stroke-width="1.8" stroke-dasharray=""/>
+<text x="343.0" y="326.25" font-size="15" text-anchor="middle" fill="#1f2937" font-weight="600">US12</text>
+<rect x="377.0" y="305.25" width="56" height="30" rx="15" fill="#fff" stroke="#2563eb" stroke-width="1.8" stroke-dasharray=""/>
+<text x="405.0" y="326.25" font-size="15" text-anchor="middle" fill="#1f2937" font-weight="600">US14</text>
+<rect x="660.8000000000001" y="182.75" width="56" height="30" rx="15" fill="#fff" stroke="#2563eb" stroke-width="1.8" stroke-dasharray=""/>
+<text x="688.8000000000001" y="203.75" font-size="15" text-anchor="middle" fill="#1f2937" font-weight="600">US11</text>
+<rect x="133.0" y="427.75" width="56" height="30" rx="15" fill="#fff" stroke="#2563eb" stroke-width="1.8" stroke-dasharray=""/>
+<text x="161.0" y="448.75" font-size="15" text-anchor="middle" fill="#1f2937" font-weight="600">US13</text>
+<rect x="861.0" y="182.75" width="56" height="30" rx="15" fill="#fff" stroke="#6d28d9" stroke-width="1.8" stroke-dasharray="5 3"/>
+<text x="889.0" y="203.75" font-size="15" text-anchor="middle" fill="#1f2937" font-weight="600">US15</text>
+<rect x="660.8000000000001" y="305.25" width="56" height="30" rx="15" fill="#fff" stroke="#6d28d9" stroke-width="1.8" stroke-dasharray="5 3"/>
+<text x="688.8000000000001" y="326.25" font-size="15" text-anchor="middle" fill="#1f2937" font-weight="600">US16</text>
+<text x="161.0" y="526" font-size="15" text-anchor="middle" fill="#1f2937">2</text>
+<text x="343.0" y="526" font-size="15" text-anchor="middle" fill="#1f2937">3</text>
+<text x="688.8000000000001" y="526" font-size="15" text-anchor="middle" fill="#1f2937">5</text>
+<text x="889.0" y="526" font-size="15" text-anchor="middle" fill="#1f2937">8</text>
+<text x="56" y="447.75" font-size="15" text-anchor="middle" fill="#1f2937">2</text>
+<text x="56" y="325.25" font-size="15" text-anchor="middle" fill="#1f2937">3</text>
+<text x="56" y="202.75" font-size="15" text-anchor="middle" fill="#1f2937">4</text>
+<text x="56" y="80.25" font-size="15" text-anchor="middle" fill="#1f2937">5</text>
+<text x="525.0" y="546" font-size="15" text-anchor="middle" fill="#1f2937" font-weight="600">Effort estimé (points)</text>
+<text transform="translate(26,259.0) rotate(-90)" font-size="15" font-weight="600" text-anchor="middle" fill="#1f2937">Valeur utilisateur (1 à 5)</text>
+</svg>
