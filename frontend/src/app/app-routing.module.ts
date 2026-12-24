@@ -3,9 +3,19 @@ import { RouterModule, Routes } from '@angular/router';
 
 const routes: Routes = [
   {
-    path: 'suggestions',
-    loadChildren: () => import('./features/main/suggestions.module')
-      .then((module) => module.SuggestionsModule),
+    path: 'joined-classes/:classId/skill-trees/:masterTreeId',
+    pathMatch: 'full',
+    redirectTo: '/main/classes/:classId/skill-trees/:masterTreeId',
+  },
+  {
+    path: 'joined-classes/:classId',
+    pathMatch: 'full',
+    redirectTo: '/main/classes/:classId',
+  },
+  {
+    path: 'joined-classes',
+    pathMatch: 'full',
+    redirectTo: '/main/classes',
   },
   {
     path: 'main',

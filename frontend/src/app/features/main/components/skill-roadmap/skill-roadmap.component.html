@@ -31,16 +31,20 @@
       class="roadmap-node"
       [class.roadmap-node--final]="node.skill.finalMasterSkill"
       [class.roadmap-node--selected]="node.skill.id === selectedSkillId"
+      [class.roadmap-node--earned]="skillStatus(node.skill.id) === 'EARNED'"
+      [class.roadmap-node--available]="skillStatus(node.skill.id) === 'AVAILABLE'"
+      [class.roadmap-node--locked]="skillStatus(node.skill.id) === 'LOCKED'"
       role="button"
       tabindex="0"
-      [attr.aria-label]="node.skill.title + (node.skill.finalMasterSkill ? ', final master skill' : ', ' + node.skill.difficulty)"
+      [attr.aria-label]="nodeAriaLabel(node.skill)"
       [attr.aria-pressed]="node.skill.id === selectedSkillId"
       (click)="skillSelected.emit(node.skill)"
       (keydown)="onNodeKeydown($event, node.skill)"
     >
       <rect [attr.x]="node.x" [attr.y]="node.y" [attr.width]="node.width" [attr.height]="node.height"></rect>
-      <text class="node-position" [attr.x]="node.x + 13" [attr.y]="node.y + 18">{{ node.skill.finalMasterSkill ? 'FINAL MASTER SKILL' : 'SKILL / ' + node.skill.position }}</text>
-      <text class="node-title" [attr.x]="node.x + 13" [attr.y]="node.y + 43">{{ node.skill.title }}</text>
+      <title>{{ node.skill.title }}</title>
+      <text class="node-position" [attr.x]="node.x + 13" [attr.y]="node.y + 18">{{ nodePositionLabel(node.skill) }}</text>
+      <text class="node-title" [attr.x]="node.x + 13" [attr.y]="node.y + 43">{{ nodeTitle(node.skill) }}</text>
       <text class="node-meta" [attr.x]="node.x + 13" [attr.y]="node.y + 63">{{ node.skill.difficulty }} · {{ node.skill.xpReward }} XP</text>
     </g>
   </svg>

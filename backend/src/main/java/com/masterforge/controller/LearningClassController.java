@@ -62,7 +62,10 @@ public class LearningClassController {
 
     @GetMapping("/joined")
     @Operation(summary = "List joined classes", description = "Lists classes the current user joined as a member.")
-    @ApiResponse(responseCode = "200", description = "A page of joined classes.")
+    @ApiResponses({
+        @ApiResponse(responseCode = "200", description = "A page of joined classes."),
+        @ApiResponse(responseCode = "401", description = "Authentication is required.")
+    })
     public Page<LearningClassResponse> listJoined(
             Authentication authentication,
             @ParameterObject @PageableDefault(size = 20, sort = "name") Pageable pageable) {
@@ -73,6 +76,7 @@ public class LearningClassController {
     @Operation(summary = "Get a class", description = "Returns public classes and private classes the current user owns or joined.")
     @ApiResponses({
         @ApiResponse(responseCode = "200", description = "Class details. The join code is present only for its owner."),
+        @ApiResponse(responseCode = "401", description = "Authentication is required."),
         @ApiResponse(responseCode = "403", description = "The current user cannot access this private class."),
         @ApiResponse(responseCode = "404", description = "Class not found.")
     })
@@ -130,6 +134,7 @@ public class LearningClassController {
     @Operation(summary = "List class members", description = "Lists members for the owner or an enrolled member.")
     @ApiResponses({
         @ApiResponse(responseCode = "200", description = "A page of public member profiles."),
+        @ApiResponse(responseCode = "401", description = "Authentication is required."),
         @ApiResponse(responseCode = "403", description = "Only class owners and members can view members."),
         @ApiResponse(responseCode = "404", description = "Class not found.")
     })
@@ -146,6 +151,7 @@ public class LearningClassController {
     @ApiResponses({
         @ApiResponse(responseCode = "201", description = "The user joined the class."),
         @ApiResponse(responseCode = "400", description = "Join code format is invalid."),
+        @ApiResponse(responseCode = "401", description = "Authentication is required."),
         @ApiResponse(responseCode = "404", description = "No class has this join code."),
         @ApiResponse(responseCode = "409", description = "The user owns this class or is already enrolled.")
     })
@@ -160,6 +166,7 @@ public class LearningClassController {
     @Operation(summary = "Leave a class", description = "Removes the authenticated user's enrollment.")
     @ApiResponses({
         @ApiResponse(responseCode = "204", description = "Membership removed."),
+        @ApiResponse(responseCode = "401", description = "Authentication is required."),
         @ApiResponse(responseCode = "404", description = "Class or membership not found.")
     })
     public void leave(

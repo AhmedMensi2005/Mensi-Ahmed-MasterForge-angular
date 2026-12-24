@@ -9,6 +9,8 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface SkillRepository extends JpaRepository<Skill, Long> {
+
+    long countByMasterTreeId(Long masterTreeId);
     @Query("select skill.masterTree.id from Skill skill where skill.id = :skillId")
     Optional<Long> findMasterTreeIdById(@Param("skillId") Long skillId);
 

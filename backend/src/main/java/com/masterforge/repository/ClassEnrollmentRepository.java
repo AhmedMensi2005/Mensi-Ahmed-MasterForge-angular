@@ -9,6 +9,8 @@ public interface ClassEnrollmentRepository extends JpaRepository<ClassEnrollment
 
     boolean existsByUserIdAndLearningClassId(Long userId, Long learningClassId);
 
+    long countByUserId(Long userId);
+
     boolean existsByLearningClassId(Long learningClassId);
 
     Page<ClassEnrollment> findAllByLearningClassId(Long learningClassId, Pageable pageable);

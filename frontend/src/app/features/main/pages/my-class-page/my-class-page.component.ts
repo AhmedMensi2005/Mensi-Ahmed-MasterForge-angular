@@ -7,7 +7,7 @@ import { ApiService } from '../../../../core/services/api.service';
 import { AuthService } from '../../../../core/services/auth.service';
 import { ClassVisibility, LearningClassResponse } from '../../models/learning-class.model';
 import { MasterTreeRequest, MasterTreeResponse } from '../../models/master-tree.model';
-import { MyClassService } from '../../services/my-class.service';
+import { MyClassService } from '../../../../core/services/my-class.service';
 import { SkillTreeFormValue } from '../../components/skill-tree-form/skill-tree-form.component';
 
 @Component({

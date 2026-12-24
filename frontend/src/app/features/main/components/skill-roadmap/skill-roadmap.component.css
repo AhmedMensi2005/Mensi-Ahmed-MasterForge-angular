@@ -7,6 +7,16 @@
 .roadmap-node { cursor: pointer; }
 .roadmap-node:focus-visible rect { stroke: #71803f; stroke-width: 4; }
 .roadmap-node--final rect { fill: var(--mf-graphite); stroke: var(--mf-electric-lime); stroke-width: 2; }
+.roadmap-node--final.roadmap-node--available rect { fill: var(--mf-graphite); stroke: var(--mf-electric-lime); stroke-width: 3; }
+.roadmap-node--earned:not(.roadmap-node--final) rect { fill: #e6efcf; stroke: #71803f; stroke-width: 2; }
+.roadmap-node--available rect { fill: var(--mf-paper); stroke: #8fae46; stroke-width: 3; }
+.roadmap-node--locked rect { fill: #e7eae5; stroke: #9da6a0; }
+.roadmap-node--locked .node-title, .roadmap-node--locked .node-meta { fill: #68726d; }
+.roadmap-node--final.roadmap-node--earned rect { fill: var(--mf-electric-lime); stroke: var(--mf-graphite); }
+.roadmap-node--final.roadmap-node--earned .node-position, .roadmap-node--final.roadmap-node--earned .node-title { fill: var(--mf-graphite); }
+.roadmap-node--final.roadmap-node--earned .node-meta { fill: var(--mf-dark-surface); }
+.roadmap-node--final.roadmap-node--locked rect { fill: #68726d; stroke: #aab2ac; }
+.roadmap-node--final.roadmap-node--locked .node-position, .roadmap-node--final.roadmap-node--locked .node-title, .roadmap-node--final.roadmap-node--locked .node-meta { fill: var(--mf-off-white); }
 .roadmap-node--selected rect { stroke: #71803f; stroke-width: 4; }
 .node-position { fill: #71803f; font: 700 8px var(--mf-font-body); letter-spacing: 1px; }
 .node-title { fill: var(--mf-graphite); font: 600 14px var(--mf-font-display); }

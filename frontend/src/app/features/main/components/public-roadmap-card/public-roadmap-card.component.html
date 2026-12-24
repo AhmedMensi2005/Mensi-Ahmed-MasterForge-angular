@@ -1,0 +1,35 @@
+<article class="roadmap-card">
+  <header class="roadmap-card__top">
+    <span class="roadmap-card__number">{{ number }}</span>
+    <span class="roadmap-card__tag">PUBLIC ROADMAP</span>
+  </header>
+
+  <div class="roadmap-card__body">
+    <h3>{{ roadmap.title }}</h3>
+    <p>{{ roadmap.description || 'No description has been added for this roadmap.' }}</p>
+  </div>
+
+  <div class="roadmap-card__progress">
+    <div class="roadmap-card__progress-copy">
+      <strong>{{ roadmap.progressPercentage }}%</strong>
+      <span>{{ statusLabel }} · {{ roadmap.earnedSkillCount }} / {{ roadmap.skillCount }} skill{{ roadmap.skillCount === 1 ? '' : 's' }}</span>
+    </div>
+    <div
+      class="roadmap-card__progress-track"
+      role="progressbar"
+      [attr.aria-label]="roadmap.title + ' completion'"
+      [attr.aria-valuenow]="roadmap.progressPercentage"
+      aria-valuemin="0"
+      aria-valuemax="100"
+    >
+      <span [style.width.%]="roadmap.progressPercentage"></span>
+    </div>
+  </div>
+
+  <footer class="roadmap-card__footer">
+    <span>{{ roadmap.skillCount }} skill{{ roadmap.skillCount === 1 ? '' : 's' }}</span>
+    <button type="button" (click)="openRoadmap()">
+      Open roadmap <span aria-hidden="true">↗</span>
+    </button>
+  </footer>
+</article>

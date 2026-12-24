@@ -238,8 +238,6 @@
 
 .skill-trees-heading h2 { margin: 6px 0 0; font: 600 27px / 1.1 var(--mf-font-display); letter-spacing: -0.045em; }
 .skill-trees-tools { display: flex; align-items: center; gap: 18px; }
-.suggestions-link { color: var(--mf-secondary-grey); font-size: 10px; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-.suggestions-link:hover { color: var(--mf-graphite); }
 .skill-trees-heading .primary-button:disabled { background: var(--mf-dark-surface); color: #c2cbc4; cursor: not-allowed; }
 .delete-dialog__body { padding: 22px 26px 26px; }
 .delete-dialog__body > p:first-child { margin: 0; color: var(--mf-secondary-grey); font-size: 13px; }

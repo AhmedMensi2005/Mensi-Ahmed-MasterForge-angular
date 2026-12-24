@@ -1,0 +1,26 @@
+<article class="question-card">
+  <div class="question-heading">
+    <span class="question-kicker">QUESTION {{ question.order }}</span>
+    <span class="selection-hint">Select one or more answers</span>
+  </div>
+
+  <h2>{{ question.content }}</h2>
+
+  <fieldset class="option-list" [disabled]="disabled">
+    <legend class="sr-only">Answer options</legend>
+    <label
+      class="option-row"
+      *ngFor="let option of question.options; trackBy: trackOption"
+      [class.option-row--selected]="isSelected(option.id)"
+    >
+      <input
+        type="checkbox"
+        [checked]="isSelected(option.id)"
+        [disabled]="disabled"
+        (change)="toggle(option.id)"
+      />
+      <span class="option-marker" aria-hidden="true">{{ optionLabel(option.order) }}</span>
+      <span class="option-text">{{ option.content }}</span>
+    </label>
+  </fieldset>
+</article>

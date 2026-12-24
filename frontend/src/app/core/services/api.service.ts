@@ -31,16 +31,27 @@ export class ApiService {
     if (!(error instanceof HttpErrorResponse)) return fallback;
     if (error.status === 0) return 'Unable to reach the MasterForge API. Check that the backend is running.';
 
+    const genericStatusTexts = new Set([
+      'Bad Request',
+      'Conflict',
+      'Forbidden',
+      'Internal Server Error',
+      'Not Found',
+      'Unauthorized',
+    ]);
+    const isUsefulMessage = (value: unknown): value is string =>
+      typeof value === 'string' && value.trim().length > 0 && !genericStatusTexts.has(value.trim());
+
     const body = error.error as {
       detail?: unknown;
       message?: unknown;
       error?: unknown;
       title?: unknown;
     } | string | null;
-    if (typeof body === 'string' && body.trim()) return body;
+    if (isUsefulMessage(body)) return body;
     if (body && typeof body === 'object') {
       for (const value of [body.detail, body.message, body.error, body.title]) {
-        if (typeof value === 'string' && value.trim()) return value;
+        if (isUsefulMessage(value)) return value;
       }
     }
     return fallback;

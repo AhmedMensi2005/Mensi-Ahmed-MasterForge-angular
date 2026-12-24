@@ -2,13 +2,22 @@
   <header class="page-intro">
     <p class="eyebrow">YOUR LEARNING SPACE <span>/</span> ACCOUNT</p>
     <h1>Profile</h1>
-    <p>Your learning identity and a snapshot of what you’ve built so far.</p>
+    <p>Your learning identity, real progress and account settings in one place.</p>
   </header>
+
   <ng-container *ngIf="auth.currentUser() as user; else profileUnavailable">
     <section class="profile-card" aria-label="Student profile">
       <div class="profile-avatar" aria-hidden="true">{{ auth.initials() }}</div>
-      <div class="profile-main"><p class="eyebrow">STUDENT PROFILE</p><h2>{{ auth.displayName() }}</h2><p>{{ user.email }}</p><span class="member-pill"><i aria-hidden="true"></i> Signed in</span></div>
-      <div class="profile-since"><span>MEMBER SINCE</span><strong>{{ user.createdAt | date:'MMMM y' }}</strong></div>
+      <div class="profile-main">
+        <p class="eyebrow">STUDENT PROFILE</p>
+        <h2>{{ auth.displayName() }}</h2>
+        <p>{{ user.email }} <span class="profile-username">· &#64;{{ user.username }}</span></p>
+        <span class="member-pill"><i aria-hidden="true"></i> Signed in</span>
+      </div>
+      <div class="profile-since">
+        <span>MEMBER SINCE</span>
+        <strong>{{ user.createdAt | date:'MMMM y' }}</strong>
+      </div>
     </section>
   </ng-container>
   <ng-template #profileUnavailable>
@@ -17,8 +26,202 @@
       <p>{{ auth.isAuthenticated() ? 'Loading your profile…' : 'Sign in to view your profile.' }} <a *ngIf="!auth.isAuthenticated()" routerLink="/auth/login">Sign in</a></p>
     </aside>
   </ng-template>
-  <section class="profile-stats" aria-label="Learning statistics">
-    <article *ngFor="let statistic of statistics"><span>{{ statistic.label }}</span><strong>{{ statistic.value }}</strong><small>{{ statistic.detail }}</small></article>
+
+  <p *ngIf="loading()" class="page-status" role="status">Loading your learning snapshot…</p>
+
+  <section *ngIf="loadError()" class="message-panel" role="alert">
+    <p>{{ loadError() }}</p>
+    <button type="button" class="secondary-button" (click)="loadProfile()">Try again</button>
   </section>
-  <aside class="profile-note"><span class="note-mark" aria-hidden="true">i</span><p><strong>Profile settings are coming next.</strong><br>This starter profile uses sample information while account features are being designed.</p></aside>
+
+  <section class="profile-stats" aria-label="Learning KPIs">
+    <article *ngFor="let kpi of kpis(); let first = first" [class.profile-stats__highlight]="first">
+      <span>{{ kpi.label }}</span>
+      <strong>{{ kpi.value }}</strong>
+      <small>{{ kpi.detail }}</small>
+    </article>
+  </section>
+
+  <section *ngIf="overview() as data" class="xp-panel" aria-labelledby="xp-heading">
+    <div class="xp-panel__copy">
+      <p class="eyebrow">EXPERIENCE</p>
+      <h2 id="xp-heading">Level {{ data.xp.level }}</h2>
+      <p>XP comes from the rewards of skills you have earned. Every {{ data.xp.xpForNextLevel }} XP unlocks the next level.</p>
+    </div>
+    <div class="xp-panel__score">
+      <div class="xp-total">
+        <strong>{{ data.xp.totalXp }}</strong>
+        <span>total XP</span>
+      </div>
+      <div class="progress-copy">
+        <span>{{ data.xp.xpIntoLevel }} / {{ data.xp.xpForNextLevel }} XP</span>
+        <span>Next: Level {{ data.xp.level + 1 }}</span>
+      </div>
+      <div
+        class="progress-track"
+        role="progressbar"
+        aria-label="Progress to the next level"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        [attr.aria-valuenow]="data.xp.levelProgressPercentage"
+        [attr.aria-valuetext]="data.xp.xpIntoLevel + ' of ' + data.xp.xpForNextLevel + ' XP to the next level'"
+      >
+        <span [style.width.%]="data.xp.levelProgressPercentage"></span>
+      </div>
+    </div>
+  </section>
+
+  <section *ngIf="overview() as data" class="content-section" aria-labelledby="badges-heading">
+    <header class="section-heading">
+      <div>
+        <p class="eyebrow">ACHIEVEMENTS</p>
+        <h2 id="badges-heading">Badges <span>{{ data.badges.length }}</span></h2>
+      </div>
+      <p>MasterSkill milestones you have unlocked along your roadmaps.</p>
+    </header>
+
+    <div *ngIf="data.badges.length > 0; else emptyBadges" class="badge-grid">
+      <article *ngFor="let badge of data.badges; trackBy: trackBadge" class="badge-card">
+        <div class="badge-mark" aria-hidden="true">{{ badge.name.charAt(0) }}</div>
+        <div class="badge-copy">
+          <p class="badge-skill">{{ badge.masterSkillTitle }}</p>
+          <h3>{{ badge.name }}</h3>
+          <p>{{ badge.description || 'Awarded for completing a MasterSkill.' }}</p>
+          <time [attr.datetime]="badge.earnedAt">Earned {{ badge.earnedAt | date:'MMM d, y' }}</time>
+        </div>
+      </article>
+    </div>
+
+    <ng-template #emptyBadges>
+      <div class="empty-panel">
+        <div>
+          <p class="eyebrow">NO BADGES YET</p>
+          <h3>Complete a MasterSkill to unlock your first badge.</h3>
+          <p>Open a public roadmap, earn its skills and complete the final mastery QCM.</p>
+        </div>
+        <a class="text-link" routerLink="/main/master">Explore roadmaps <span aria-hidden="true">↗</span></a>
+      </div>
+    </ng-template>
+  </section>
+
+  <section *ngIf="auth.currentUser() as user; else signedOutSettings" class="content-section" aria-labelledby="settings-heading">
+    <header class="section-heading">
+      <div>
+        <p class="eyebrow">ACCOUNT</p>
+        <h2 id="settings-heading">Settings</h2>
+      </div>
+      <p>Manage your learning identity and account password.</p>
+    </header>
+
+    <div class="settings-grid">
+      <form class="settings-card" [formGroup]="profileForm" (ngSubmit)="saveProfile()" novalidate>
+        <header class="settings-card__heading">
+          <h3>Profile details</h3>
+          <p>Update the name and username attached to your account.</p>
+        </header>
+
+        <div class="form-grid">
+          <label>
+            First name
+            <input type="text" formControlName="name" autocomplete="given-name">
+          </label>
+          <label>
+            Last name
+            <input type="text" formControlName="lastName" autocomplete="family-name">
+          </label>
+          <label class="form-field--full">
+            Username
+            <input type="text" formControlName="username" autocomplete="username">
+            <small>3–50 characters using letters, numbers, dots, dashes or underscores.</small>
+          </label>
+          <label class="form-field--full">
+            Email
+            <input type="email" [value]="user.email" disabled>
+            <small>Email is your sign-in address and cannot be changed here.</small>
+          </label>
+        </div>
+
+        <p class="field-error" *ngIf="profileForm.controls.name.touched && profileForm.controls.name.invalid">
+          Enter your first name (max 100 characters).
+        </p>
+        <p class="field-error" *ngIf="profileForm.controls.lastName.touched && profileForm.controls.lastName.invalid">
+          Enter your last name (max 100 characters).
+        </p>
+        <p class="field-error" *ngIf="profileForm.controls.username.touched && profileForm.controls.username.invalid">
+          Use 3–50 characters: letters, numbers, dots, dashes or underscores.
+        </p>
+        <p class="form-message form-message--error" *ngIf="detailsError()" role="alert">{{ detailsError() }}</p>
+        <p class="form-message form-message--success" *ngIf="detailsSuccess()" role="status">{{ detailsSuccess() }}</p>
+
+        <div class="form-actions">
+          <button type="submit" class="primary-button" [disabled]="detailsSaving()">
+            {{ detailsSaving() ? 'Saving…' : 'Save details' }}
+          </button>
+          <button
+            type="button"
+            class="secondary-button"
+            (click)="resetProfileDetails()"
+            [disabled]="detailsSaving() || profileForm.pristine"
+          >Reset</button>
+        </div>
+      </form>
+
+      <form class="settings-card" [formGroup]="passwordForm" (ngSubmit)="changePassword()" novalidate>
+        <header class="settings-card__heading">
+          <h3>Password</h3>
+          <p>Use at least 8 characters. You will stay signed in after changing it.</p>
+        </header>
+
+        <div class="form-grid">
+          <label class="form-field--full">
+            Current password
+            <input type="password" formControlName="currentPassword" autocomplete="current-password">
+          </label>
+          <label class="form-field--full">
+            New password
+            <input type="password" formControlName="newPassword" autocomplete="new-password">
+            <small>Between 8 and 72 characters.</small>
+          </label>
+          <label class="form-field--full">
+            Confirm new password
+            <input type="password" formControlName="confirmPassword" autocomplete="new-password">
+          </label>
+        </div>
+
+        <p class="field-error" *ngIf="passwordForm.controls.currentPassword.touched && passwordForm.controls.currentPassword.invalid">
+          Enter your current password.
+        </p>
+        <p class="field-error" *ngIf="passwordForm.controls.newPassword.touched && passwordForm.controls.newPassword.invalid">
+          Use 8 to 72 characters for the new password.
+        </p>
+        <p class="field-error" *ngIf="passwordForm.controls.confirmPassword.touched && passwordForm.controls.confirmPassword.invalid">
+          Confirm your new password.
+        </p>
+        <p class="field-error" *ngIf="passwordForm.controls.confirmPassword.touched && passwordForm.hasError('passwordMismatch')">
+          The new passwords do not match.
+        </p>
+        <p class="form-message form-message--error" *ngIf="passwordError()" role="alert">{{ passwordError() }}</p>
+        <p class="form-message form-message--success" *ngIf="passwordSuccess()" role="status">{{ passwordSuccess() }}</p>
+
+        <div class="form-actions">
+          <button type="submit" class="primary-button" [disabled]="passwordSaving()">
+            {{ passwordSaving() ? 'Updating…' : 'Update password' }}
+          </button>
+          <button
+            type="button"
+            class="secondary-button"
+            (click)="resetPasswordForm()"
+            [disabled]="passwordSaving() || passwordForm.pristine"
+          >Clear</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <ng-template #signedOutSettings>
+    <aside class="profile-note">
+      <span class="note-mark" aria-hidden="true">i</span>
+      <p><strong>Sign in to manage your profile settings.</strong><br>Account details, password controls and live KPIs are available for signed-in learners.</p>
+    </aside>
+  </ng-template>
 </div>
