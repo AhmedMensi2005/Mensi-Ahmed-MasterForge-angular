@@ -93,4 +93,14 @@ public class User {
     public Instant getCreatedAt() {
         return createdAt;
     }
+
+    public void updateProfile(String name, String lastName, String username) {
+        this.name = name;
+        this.lastName = lastName;
+        this.username = username;
+    }
+
+    public void updatePasswordHash(String passwordHash) {
+        this.passwordHash = passwordHash;
+    }
 }

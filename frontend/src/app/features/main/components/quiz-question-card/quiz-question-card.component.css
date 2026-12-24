@@ -1,0 +1,118 @@
+.question-card {
+  padding: clamp(20px, 3vw, 30px);
+  border: 1px solid var(--mf-graphite);
+  background: var(--mf-paper);
+}
+
+.question-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.question-kicker {
+  color: var(--mf-secondary-grey);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .09em;
+}
+
+.selection-hint {
+  color: var(--mf-secondary-grey);
+  font-size: 10px;
+}
+
+.question-card h2 {
+  margin: 0 0 22px;
+  font: 600 clamp(22px, 3vw, 34px)/1.12 var(--mf-font-display);
+  letter-spacing: -.04em;
+  overflow-wrap: anywhere;
+}
+
+.option-list {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.option-row {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 13px 14px;
+  border: 1px solid var(--mf-line);
+  background: var(--mf-off-white);
+  cursor: pointer;
+  transition: border-color .15s ease, background .15s ease, box-shadow .15s ease;
+}
+
+.option-row:hover {
+  border-color: var(--mf-graphite);
+}
+
+.option-row--selected {
+  border-color: #8fae46;
+  background: #f3f7e9;
+  box-shadow: inset 3px 0 0 #8fae46;
+}
+
+.option-row input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: #435225;
+  cursor: pointer;
+}
+
+.option-marker {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border: 1px solid var(--mf-line);
+  background: var(--mf-paper);
+  color: var(--mf-secondary-grey);
+  font: 600 11px var(--mf-font-display);
+}
+
+.option-row--selected .option-marker {
+  border-color: #8fae46;
+  color: #435225;
+}
+
+.option-text {
+  min-width: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.option-list:disabled .option-row {
+  cursor: not-allowed;
+  opacity: .7;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 560px) {
+  .question-heading {
+    align-items: start;
+    flex-direction: column;
+    gap: 5px;
+  }
+}

@@ -1,0 +1,72 @@
+<div class="mf-page class-detail-page">
+  <a class="back-link" routerLink="/main/classes">Back to joined classes</a>
+
+  <p *ngIf="loading()" class="page-status" role="status">Loading class details…</p>
+
+  <section *ngIf="error()" class="message-panel" role="alert">
+    <p>{{ error() }}</p>
+    <button type="button" class="text-button" (click)="loadClassDetail()">Try again</button>
+  </section>
+
+  <ng-container *ngIf="!loading() && classroom() as classItem">
+    <header class="detail-heading">
+      <div>
+        <p class="page-context">JOINED CLASS / {{ classItem.visibility === 'PRIVATE' ? 'PRIVATE' : 'PUBLIC' }}</p>
+        <h1>{{ classItem.name }}</h1>
+        <p class="class-description">{{ classItem.description || 'No description has been added for this class.' }}</p>
+      </div>
+      <div class="tree-count" aria-label="SkillTree count">
+        <strong>{{ skillTrees().length }}</strong>
+        <span>SkillTrees</span>
+      </div>
+    </header>
+
+    <section class="trees-section" aria-labelledby="trees-title">
+      <div class="section-heading">
+        <div>
+          <p class="page-context">LEARNING PATHS</p>
+          <h2 id="trees-title">SkillTrees in this class</h2>
+        </div>
+        <span class="section-count">{{ skillTrees().length }} {{ skillTrees().length === 1 ? 'PATH' : 'PATHS' }}</span>
+      </div>
+
+      <section *ngIf="skillTrees().length === 0" class="empty-trees">
+        <h3>No SkillTrees yet</h3>
+        <p>The class owner has not added a learning path here yet.</p>
+      </section>
+
+      <div class="tree-grid" *ngIf="skillTrees().length > 0">
+        <article class="tree-card" *ngFor="let summary of skillTrees()">
+          <div class="tree-card__topline">
+            <span>SKILLTREE</span>
+            <span *ngIf="summary.tree.visibility === 'PUBLIC'">PUBLIC</span>
+          </div>
+          <h3>{{ summary.tree.title }}</h3>
+          <p class="tree-description">{{ summary.tree.description || 'No description has been added for this SkillTree.' }}</p>
+
+          <dl class="tree-stats">
+            <div><dt>Skills</dt><dd>{{ summary.totalSkills ?? 'Unavailable' }}</dd></div>
+            <div><dt>Earned</dt><dd>{{ summary.earnedSkills ?? 'Unavailable' }}</dd></div>
+          </dl>
+
+          <div *ngIf="summary.progressAvailable && summary.progressPercentage !== null" class="tree-progress">
+            <div class="tree-progress__label"><span>Your progress</span><strong>{{ summary.progressPercentage }}%</strong></div>
+            <div class="progress-track" role="progressbar" [attr.aria-label]="summary.tree.title + ' learner progress'" aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="summary.progressPercentage">
+              <span [style.width.%]="summary.progressPercentage"></span>
+            </div>
+          </div>
+          <p *ngIf="!summary.progressAvailable" class="data-note">Learner progress is unavailable right now.</p>
+
+          <div class="final-skill">
+            <span>FINAL MASTERSKILL</span>
+            <strong *ngIf="summary.finalMasterSkillTitle">{{ summary.finalMasterSkillTitle }}</strong>
+            <strong *ngIf="summary.finalSkillDetailsAvailable && !summary.finalMasterSkillTitle">Not designated</strong>
+            <strong *ngIf="!summary.finalSkillDetailsAvailable">Details unavailable</strong>
+          </div>
+
+          <a class="roadmap-button" [routerLink]="['/main/classes', classItem.id, 'skill-trees', summary.tree.id]">Open roadmap</a>
+        </article>
+      </div>
+    </section>
+  </ng-container>
+</div>

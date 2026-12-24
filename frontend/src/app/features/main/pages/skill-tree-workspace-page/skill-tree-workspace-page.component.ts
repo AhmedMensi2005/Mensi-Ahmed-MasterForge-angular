@@ -8,8 +8,8 @@ import { TestService } from '../../../../core/services/test.service';
 import { MasterTreeResponse } from '../../models/master-tree.model';
 import { CreateQuizRequest, QuizResponse } from '../../../qcm/models/quiz.model';
 import { SkillPrerequisiteLink, SkillRequest, SkillResponse } from '../../models/skill.model';
-import { MyClassService } from '../../services/my-class.service';
-import { SkillService } from '../../services/skill.service';
+import { MyClassService } from '../../../../core/services/my-class.service';
+import { SkillService } from '../../../../core/services/skill.service';
 import { SkillFormValue } from '../../components/skill-form/skill-form.component';
 
 @Component({

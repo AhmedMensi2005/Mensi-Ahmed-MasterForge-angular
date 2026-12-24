@@ -1,24 +1,108 @@
 <div class="mf-page master-page">
   <header class="page-heading">
-    <div><p class="eyebrow">YOUR LEARNING SPACE / GENERAL MASTER</p><h1>General Master</h1><p>Explore foundational skills and continue where you left off.</p></div>
-    <a class="compare-link" routerLink="/suggestions">Compare design ideas <span aria-hidden="true">↗</span></a>
-  </header>
-  <section class="skills-section" aria-labelledby="skills-heading">
-    <header class="section-heading">
-      <h2 id="skills-heading">Skills <span>{{ skills.length }}</span></h2>
-    </header>
-    <div class="skill-grid" [class.skill-grid--rows]="appearance.skillCardStyle() === 'rows'">
-      <app-skill-card *ngFor="let skill of skills"
-        [variant]="appearance.skillCardStyle()"
-        [title]="skill.title"
-        [description]="skill.description"
-        [category]="skill.category"
-        [number]="skill.number"
-        [progress]="skill.progress"
-        [status]="skill.state"
-        (open)="selectSkill($event)">
-      </app-skill-card>
+    <div>
+      <p class="eyebrow">YOUR LEARNING SPACE / GENERAL MASTER</p>
+      <h1>General Master</h1>
+      <p>Discover public learning roadmaps and start building skills.</p>
     </div>
-    <p class="selection-message" *ngIf="selectedSkill()" aria-live="polite">{{ selectedSkill() }} selected. Lesson details will be added in a later feature.</p>
+  </header>
+
+  <section class="roadmaps-section" aria-labelledby="roadmaps-heading">
+    <form class="catalog-toolbar" [formGroup]="filterForm" aria-label="Search, filter and sort public roadmaps">
+      <div class="toolbar-field toolbar-search">
+        <label for="roadmap-search">Search</label>
+        <input
+          id="roadmap-search"
+          type="search"
+          formControlName="search"
+          placeholder="Search title or description"
+          autocomplete="off"
+        >
+      </div>
+      <div class="toolbar-field toolbar-status">
+        <label for="roadmap-status">Progress status</label>
+        <select id="roadmap-status" formControlName="status">
+          <option value="">All statuses</option>
+          <option value="NOT_STARTED">Not started</option>
+          <option value="IN_PROGRESS">In progress</option>
+          <option value="COMPLETED">Completed</option>
+        </select>
+      </div>
+      <div class="toolbar-field toolbar-count">
+        <label for="roadmap-min-skills">Min skills</label>
+        <input
+          id="roadmap-min-skills"
+          type="number"
+          min="0"
+          inputmode="numeric"
+          formControlName="minSkills"
+          placeholder="Any"
+        >
+      </div>
+      <div class="toolbar-field toolbar-count">
+        <label for="roadmap-max-skills">Max skills</label>
+        <input
+          id="roadmap-max-skills"
+          type="number"
+          min="0"
+          inputmode="numeric"
+          formControlName="maxSkills"
+          placeholder="Any"
+        >
+      </div>
+      <div class="toolbar-field toolbar-sort">
+        <label for="roadmap-sort">Sort by</label>
+        <select id="roadmap-sort" formControlName="sort">
+          <option value="progress,desc">Most completed</option>
+          <option value="progress,asc">Least completed</option>
+          <option value="title,asc">Title A–Z</option>
+          <option value="title,desc">Title Z–A</option>
+          <option value="createdAt,desc">Newest first</option>
+          <option value="createdAt,asc">Oldest first</option>
+        </select>
+      </div>
+      <button
+        type="button"
+        class="clear-button"
+        (click)="resetFilters()"
+        [disabled]="!hasActiveFilters()"
+      >Clear filters</button>
+    </form>
+
+    <header class="section-heading">
+      <div>
+        <p class="eyebrow">PUBLIC CATALOG</p>
+        <h2 id="roadmaps-heading">Public roadmaps <span>{{ roadmaps().length }}</span></h2>
+      </div>
+    </header>
+
+    <p *ngIf="loading()" class="page-status" role="status">Loading public roadmaps…</p>
+
+    <section *ngIf="error()" class="message-panel" role="alert">
+      <p>{{ error() }}</p>
+      <button type="button" class="text-button" (click)="loadRoadmaps()">Try again</button>
+    </section>
+
+    <section *ngIf="!loading() && !error() && roadmaps().length === 0" class="empty-state">
+      <ng-container *ngIf="hasActiveFilters(); else emptyCatalog">
+        <p class="eyebrow">NO MATCHES</p>
+        <h2>No roadmap matches these filters.</h2>
+        <p>Try a different search term, progress status or skill-count range to see more of the catalog.</p>
+      </ng-container>
+      <ng-template #emptyCatalog>
+        <p class="eyebrow">NOTHING PUBLISHED YET</p>
+        <h2>No public roadmap is available yet.</h2>
+        <p>Publish a PUBLIC roadmap in one of your classes to make it available here.</p>
+      </ng-template>
+    </section>
+
+    <div *ngIf="!loading() && !error() && roadmaps().length > 0" class="roadmap-grid">
+      <app-public-roadmap-card
+        *ngFor="let roadmap of roadmaps(); let i = index; trackBy: trackRoadmap"
+        [roadmap]="roadmap"
+        [index]="i"
+        (openRequested)="openRoadmap($event)"
+      ></app-public-roadmap-card>
+    </div>
   </section>
 </div>

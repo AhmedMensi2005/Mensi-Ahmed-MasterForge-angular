@@ -26,12 +26,16 @@ Avoid generic dashboards, unnecessary gradients, excessive rounding or shadows, 
 
 ## Routes
 
-- `/main/master` — General Master.
+- `/main/master` — General Master: public roadmap catalog with backend-driven search, progress-status and skill-count filters, sorting (most completed first by default), and a completion progress bar on each card. Each card opens the dedicated playable roadmap page.
+- `/main/master/roadmaps/:masterTreeId` — Playable General Master roadmap with learner progress and skill selection.
+- `/main/master/roadmaps/:masterTreeId/skills/:skillId/quiz` — Learner QCM attempt launched from General Master.
 - `/main/myclass` — My Class, the authenticated user's owned-class workspace.
-- `/main/classes` — Classes.
-- `/main/profile` — Profile.
+- `/main/classes` — Joined Classes, the learner's enrolled classes.
+- `/main/classes/:classId` — Joined class details and SkillTrees.
+- `/main/classes/:classId/skill-trees/:masterTreeId` — Learner SkillTree roadmap and progress.
+- `/main/classes/:classId/skill-trees/:masterTreeId/skills/:skillId/quiz` — Learner QCM attempt for one skill.
+- `/main/profile` — Profile with live learning KPIs, XP level progression, earned badges, and account settings forms for profile details and password changes.
 - `/main/myclass/skill-trees/:id` — SkillTree workspace.
-- `/suggestions` — compare SkillTree listing concepts and General Master card styles. It is a root-level lazy-loaded route in `suggestions.module.ts`, outside the `/main` route tree.
 - `/auth/login` and `/auth/register` — client-side form previews only.
 
 The root URL redirects to `/main/master`. Keep route definitions, links, and this list in sync.

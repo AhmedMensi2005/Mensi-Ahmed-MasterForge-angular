@@ -1,0 +1,85 @@
+<div class="mf-page learner-roadmap-page">
+  <a class="back-link" [routerLink]="backLink()">{{ generalMaster ? 'Back to General Master' : 'Back to class' }}</a>
+
+  <p *ngIf="loading()" class="page-status" role="status">Loading your SkillTree progress…</p>
+
+  <section *ngIf="error()" class="message-panel" role="alert">
+    <p>{{ error() }}</p>
+    <button type="button" class="text-button" (click)="loadRoadmap()">Try again</button>
+  </section>
+
+  <ng-container *ngIf="!loading() && tree() as skillTree">
+    <header class="roadmap-heading">
+      <div>
+        <p class="page-context">{{ generalMaster ? 'GENERAL MASTER' : classroom()?.name }} / LEARNING ROADMAP</p>
+        <h1>{{ skillTree.title }}</h1>
+        <p class="roadmap-description">{{ skillTree.description || 'Follow the prerequisite path and earn each skill.' }}</p>
+      </div>
+      <div class="overall-progress">
+        <strong>{{ progress()?.progressPercentage }}%</strong>
+        <span>tree complete</span>
+        <small>{{ progress()?.earnedSkillCount }} of {{ progress()?.totalSkills }} skills earned</small>
+      </div>
+    </header>
+
+    <div class="roadmap-layout">
+      <section class="roadmap-panel" aria-labelledby="roadmap-title">
+        <div class="panel-heading">
+          <div><p class="page-context">PREREQUISITE MAP</p><h2 id="roadmap-title">Your path to mastery</h2></div>
+          <div class="state-legend" aria-label="Skill states">
+            <span><i class="legend-dot legend-dot--earned"></i>Earned</span>
+            <span><i class="legend-dot legend-dot--available"></i>Available</span>
+            <span><i class="legend-dot legend-dot--locked"></i>Locked</span>
+          </div>
+        </div>
+        <div class="roadmap-viewport">
+          <app-skill-roadmap
+            [skills]="roadmap()?.skills ?? []"
+            [links]="roadmap()?.links ?? []"
+            [skillStatuses]="skillStatuses()"
+            [selectedSkillId]="selectedSkillId()"
+            (skillSelected)="selectSkill($event)"
+          ></app-skill-roadmap>
+        </div>
+      </section>
+
+      <aside class="skill-detail-panel" aria-labelledby="skill-detail-title">
+        <p class="page-context">SELECTED SKILL</p>
+        <ng-container *ngIf="selectedSkill() as skill; else noSkillSelected">
+          <h2 id="skill-detail-title">{{ skill.title }}</h2>
+          <p class="selected-description">{{ skill.description || 'No description has been added for this skill.' }}</p>
+          <span class="state-label" [class.state-label--earned]="selectedProgressItem()?.status === 'EARNED'" [class.state-label--available]="selectedProgressItem()?.status === 'AVAILABLE'" [class.state-label--locked]="selectedProgressItem()?.status === 'LOCKED'">
+            {{ selectedProgressItem()?.status || 'State unavailable' }}
+          </span>
+
+          <dl class="skill-meta">
+            <div><dt>Difficulty</dt><dd>{{ skill.difficulty }}</dd></div>
+            <div><dt>Position</dt><dd>{{ skill.position }}</dd></div>
+            <div *ngIf="skill.finalMasterSkill"><dt>Milestone</dt><dd>Final MasterSkill</dd></div>
+          </dl>
+
+          <section *ngIf="selectedProgressItem()?.status === 'LOCKED'" class="locked-reason">
+            <h3>Prerequisites to earn first</h3>
+            <ul *ngIf="missingPrerequisites().length > 0; else otherLockReason">
+              <li *ngFor="let prerequisite of missingPrerequisites()">{{ prerequisite.title }}</li>
+            </ul>
+            <ng-template #otherLockReason><p>This skill is locked by its current learning requirements.</p></ng-template>
+          </section>
+
+          <section *ngIf="selectedProgressItem()?.status === 'AVAILABLE' || selectedProgressItem()?.status === 'EARNED'" class="qcm-entry">
+            <div>
+              <p class="page-context">ASSESSMENT</p>
+              <h3>{{ selectedProgressItem()?.status === 'EARNED' ? 'Retake this skill check' : 'Skill check' }}</h3>
+              <p>{{ selectedProgressItem()?.status === 'EARNED' ? 'This skill is already earned. You can retake its QCM for practice.' : 'Open the QCM for this skill to try earning it.' }}</p>
+            </div>
+            <a class="qcm-button" [routerLink]="quizLink(skill.id)">{{ selectedProgressItem()?.status === 'EARNED' ? 'Retake QCM' : 'Open QCM' }}</a>
+          </section>
+        </ng-container>
+        <ng-template #noSkillSelected>
+          <h2 id="skill-detail-title">Choose a skill</h2>
+          <p>Select a roadmap node to view its state and prerequisites.</p>
+        </ng-template>
+      </aside>
+    </div>
+  </ng-container>
+</div>

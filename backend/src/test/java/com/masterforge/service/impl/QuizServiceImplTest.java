@@ -23,6 +23,8 @@ import com.masterforge.entity.User;
 import com.masterforge.enums.Difficulty;
 import com.masterforge.enums.Visibility;
 import com.masterforge.mapper.QuizMapper;
+import com.masterforge.repository.MasterTreeRepository;
+import com.masterforge.repository.QuizAttemptRepository;
 import com.masterforge.repository.QuizRepository;
 import com.masterforge.repository.SkillRepository;
 import com.masterforge.repository.UserRepository;
@@ -39,6 +41,8 @@ import org.springframework.web.server.ResponseStatusException;
 @ExtendWith(MockitoExtension.class)
 class QuizServiceImplTest {
     @Mock private QuizRepository quizRepository;
+    @Mock private QuizAttemptRepository attemptRepository;
+    @Mock private MasterTreeRepository masterTreeRepository;
     @Mock private SkillRepository skillRepository;
     @Mock private UserRepository userRepository;
 
@@ -46,14 +50,17 @@ class QuizServiceImplTest {
     private User owner;
     private User member;
     private Skill skill;
+    private MasterTree tree;
 
     @BeforeEach
     void setUp() {
-        service = new QuizServiceImpl(quizRepository, skillRepository, userRepository, new QuizMapper());
+        service = new QuizServiceImpl(quizRepository, attemptRepository, masterTreeRepository,
+                skillRepository, userRepository, new QuizMapper());
         owner = user(1L, "owner@example.com");
         member = user(2L, "member@example.com");
         LearningClass learningClass = new LearningClass(owner, "Java", null, Visibility.PRIVATE, "MF7K9P2X");
-        MasterTree tree = new MasterTree(learningClass, owner, "Java Roadmap", null, null, Visibility.PRIVATE);
+        tree = new MasterTree(learningClass, owner, "Java Roadmap", null, null, Visibility.PRIVATE);
+        ReflectionTestUtils.setField(tree, "id", 20L);
         skill = new Skill(tree, "Java Basics", null, Difficulty.BEGINNER, 10, 1, false);
         ReflectionTestUtils.setField(skill, "id", 30L);
     }
@@ -189,6 +196,7 @@ class QuizServiceImplTest {
         quiz.addQuestion(oldQuestion);
         when(userRepository.findByEmailIgnoreCase(owner.getEmail())).thenReturn(Optional.of(owner));
         when(quizRepository.findById(80L)).thenReturn(Optional.of(quiz));
+        givenQuizHasNoAttempts();
         when(quizRepository.saveAndFlush(any(Quiz.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
         var response = service.update(80L, updateRequest(), owner.getEmail());
@@ -225,6 +233,7 @@ class QuizServiceImplTest {
         UpdateQuizRequest invalid = new UpdateQuizRequest("Invalid", null, List.of(question(1), question(1)));
         when(userRepository.findByEmailIgnoreCase(owner.getEmail())).thenReturn(Optional.of(owner));
         when(quizRepository.findById(80L)).thenReturn(Optional.of(quiz));
+        givenQuizHasNoAttempts();
 
         ResponseStatusException exception = assertThrows(ResponseStatusException.class,
                 () -> service.update(80L, invalid, owner.getEmail()));
@@ -247,6 +256,7 @@ class QuizServiceImplTest {
         quiz.addQuestion(question);
         when(userRepository.findByEmailIgnoreCase(owner.getEmail())).thenReturn(Optional.of(owner));
         when(quizRepository.findById(80L)).thenReturn(Optional.of(quiz));
+        givenQuizHasNoAttempts();
 
         service.delete(80L, owner.getEmail());
 
@@ -268,6 +278,40 @@ class QuizServiceImplTest {
         assertEquals(403, exception.getStatusCode().value());
         verify(quizRepository, never()).delete(any(Quiz.class));
         verify(quizRepository, never()).flush();
+    }
+
+    @Test
+    void preventsChangingQuizContentAfterAnAttemptExists() {
+        Quiz quiz = new Quiz(skill, "Old title", "Old description");
+        ReflectionTestUtils.setField(quiz, "id", 80L);
+        when(userRepository.findByEmailIgnoreCase(owner.getEmail())).thenReturn(Optional.of(owner));
+        when(quizRepository.findById(80L)).thenReturn(Optional.of(quiz));
+        when(masterTreeRepository.findByIdForUpdate(20L)).thenReturn(Optional.of(tree));
+        when(attemptRepository.existsByQuizId(80L)).thenReturn(true);
+
+        ResponseStatusException exception = assertThrows(ResponseStatusException.class,
+                () -> service.update(80L, updateRequest(), owner.getEmail()));
+
+        assertEquals(409, exception.getStatusCode().value());
+        assertEquals("Old title", quiz.getTitle());
+        verify(quizRepository, never()).flush();
+        verify(quizRepository, never()).saveAndFlush(any());
+    }
+
+    @Test
+    void preventsDeletingQuizContentAfterAnAttemptExists() {
+        Quiz quiz = new Quiz(skill, "Java Quiz", null);
+        ReflectionTestUtils.setField(quiz, "id", 80L);
+        when(userRepository.findByEmailIgnoreCase(owner.getEmail())).thenReturn(Optional.of(owner));
+        when(quizRepository.findById(80L)).thenReturn(Optional.of(quiz));
+        when(masterTreeRepository.findByIdForUpdate(20L)).thenReturn(Optional.of(tree));
+        when(attemptRepository.existsByQuizId(80L)).thenReturn(true);
+
+        ResponseStatusException exception = assertThrows(ResponseStatusException.class,
+                () -> service.delete(80L, owner.getEmail()));
+
+        assertEquals(409, exception.getStatusCode().value());
+        verify(quizRepository, never()).delete(any(Quiz.class));
     }
 
     @Test
@@ -304,5 +348,10 @@ class QuizServiceImplTest {
         User user = new User("Test", "User", "user" + id, email, "hash");
         ReflectionTestUtils.setField(user, "id", id);
         return user;
+    }
+
+    private void givenQuizHasNoAttempts() {
+        when(masterTreeRepository.findByIdForUpdate(20L)).thenReturn(Optional.of(tree));
+        when(attemptRepository.existsByQuizId(80L)).thenReturn(false);
     }
 }

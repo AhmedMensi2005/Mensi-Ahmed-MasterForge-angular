@@ -1,6 +1,6 @@
 # MasterForge Frontend
 
-Angular frontend for the MasterForge learning platform. The current UI includes the General Master skill overview, joined classes, profile, a separate page for previewing and choosing the main page's skill-card style, and validated login/register form previews.
+Angular frontend for the MasterForge learning platform. The current UI includes the General Master skill overview, joined classes, profile, and validated login/register forms.
 
 ## Run locally
 
@@ -19,7 +19,6 @@ Open `http://localhost:4200`.
 - `/main/master` — General Master.
 - `/main/classes` — joined classes.
 - `/main/profile` — profile.
-- `/main/suggestions` — preview and select the General Master skill-card style.
 - `/auth/login` and `/auth/register` — login and registration forms connected to the backend API.
 
 ## Authentication API

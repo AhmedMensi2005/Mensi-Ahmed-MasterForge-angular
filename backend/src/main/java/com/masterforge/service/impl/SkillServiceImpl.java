@@ -155,8 +155,13 @@ public class SkillServiceImpl implements SkillService {
         if (!inheritedLinks.isEmpty()) {
             prerequisiteRepository.saveAllAndFlush(inheritedLinks);
         }
-        skillRepository.delete(skill);
-        skillRepository.flush();
+        try {
+            skillRepository.delete(skill);
+            skillRepository.flush();
+        } catch (DataIntegrityViolationException exception) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                    "This skill cannot be deleted because it has a Quiz, recorded attempts, or earned progress.");
+        }
     }
 
     @Override

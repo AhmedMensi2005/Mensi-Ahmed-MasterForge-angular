@@ -1,0 +1,134 @@
+:host { display: block; min-width: 0; }
+
+.roadmap-card {
+  display: flex;
+  min-height: 258px;
+  height: 100%;
+  flex-direction: column;
+  border: 1px solid var(--mf-graphite);
+  background: var(--mf-paper);
+  color: var(--mf-graphite);
+}
+
+.roadmap-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 15px;
+  border-bottom: 1px solid var(--mf-line);
+}
+
+.roadmap-card__number {
+  color: #65783c;
+  font: 600 21px/1 var(--mf-font-display);
+  letter-spacing: -.04em;
+}
+
+.roadmap-card__tag {
+  color: var(--mf-secondary-grey);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .1em;
+}
+
+.roadmap-card__body {
+  flex: 1;
+  padding: 19px 15px 17px;
+}
+
+.roadmap-card__body h3 {
+  margin: 0 0 9px;
+  font: 600 clamp(21px, 2.2vw, 27px)/1.06 var(--mf-font-display);
+  letter-spacing: -.045em;
+  overflow-wrap: anywhere;
+}
+
+.roadmap-card__body p {
+  margin: 0;
+  color: var(--mf-secondary-grey);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.roadmap-card__progress {
+  padding: 0 15px 16px;
+}
+
+.roadmap-card__progress-copy {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 7px;
+  color: var(--mf-secondary-grey);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+
+.roadmap-card__progress-copy strong {
+  flex: 0 0 auto;
+  color: #65783c;
+  font: 600 19px/1 var(--mf-font-display);
+  letter-spacing: -.04em;
+}
+
+.roadmap-card__progress-copy span {
+  min-width: 0;
+  text-align: right;
+}
+
+.roadmap-card__progress-track {
+  overflow: hidden;
+  height: 6px;
+  background: #d8dfcf;
+}
+
+.roadmap-card__progress-track span {
+  display: block;
+  height: 100%;
+  background: #8fae46;
+  transition: width .2s ease;
+}
+
+.roadmap-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 15px;
+  border-top: 1px solid var(--mf-line);
+}
+
+.roadmap-card__footer > span {
+  color: var(--mf-secondary-grey);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.roadmap-card__footer button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 0;
+  border: 0;
+  border-bottom: 1px solid var(--mf-secondary-grey);
+  background: transparent;
+  color: var(--mf-graphite);
+  font: 600 11px var(--mf-font-body);
+  cursor: pointer;
+}
+
+.roadmap-card__footer button:hover {
+  border-color: var(--mf-graphite);
+}
+
+.roadmap-card__footer button:focus-visible {
+  outline: 2px solid var(--mf-graphite);
+  outline-offset: 3px;
+}
+
+.roadmap-card__footer button span {
+  color: #71823b;
+}
